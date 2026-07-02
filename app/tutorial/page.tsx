@@ -18,7 +18,7 @@ export const metadata: Metadata = {
     type: "website",
     images: [
       {
-        url: "/brand/og_tutorial.png",
+        url: "/brand/og_tutorial1.png",
         width: 1200,
         height: 630,
         alt: "Tutorial Bet Barão by d. Rosa"
@@ -30,7 +30,7 @@ export const metadata: Metadata = {
     title: "Bet Barão by d. Rosa — Tutorial",
     description:
       "Aprenda como participar do bolão da família Silva, agregados e amigos.",
-    images: ["/brand/og_tutorial.png"]
+    images: ["/brand/og_tutorial1.png"]
   }
 };
 
