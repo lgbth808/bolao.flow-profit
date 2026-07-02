@@ -696,21 +696,6 @@ export function PublicPool({ initialData }: { initialData: PublicPoolData }) {
     <main
       className="public-brand-bg min-h-screen bg-fixed"
     >
-      <header className="border-b border-canary/60 bg-white/92 backdrop-blur">
-        <div className="mx-auto flex max-w-5xl justify-center px-4 py-3 lg:px-6">
-          <a href="/apostas" className="inline-flex items-center justify-center">
-            <Image
-              src="/brand/logos/logo_horizontal.png"
-              alt="Bet Barão by d. Rosa"
-              width={240}
-              height={120}
-              className="h-16 w-auto object-contain sm:h-20"
-              priority
-            />
-          </a>
-        </div>
-      </header>
-
       {hasLoadedSavedPlayer && !player ? (
         <section className="mx-auto max-w-3xl px-4 py-8">
           <div className="rounded-lg border border-line bg-white p-5 shadow-panel">
@@ -756,9 +741,9 @@ export function PublicPool({ initialData }: { initialData: PublicPoolData }) {
               <a
                 href="/"
                 onClick={switchPlayer}
-                className="inline-flex h-9 items-center rounded-md border border-line bg-white px-3 text-xs font-semibold text-ink transition hover:border-field hover:text-field"
-              >
-                Trocar jogador
+              className="inline-flex h-9 items-center rounded-md border border-line bg-white px-3 text-xs font-semibold text-ink transition hover:border-field hover:text-field"
+            >
+                Trocar palpiteiro
               </a>
             ) : null}
           </div>
@@ -949,8 +934,7 @@ export function PublicPool({ initialData }: { initialData: PublicPoolData }) {
                       </div>
                       <p className="mt-2 rounded-md border border-field/20 bg-white px-3 py-2 text-xs font-semibold leading-relaxed text-ink sm:text-sm">
                         <span className="font-black">Regra:</span>{" "}
-                        {game.predictionRule} Você verá os palpites dos demais
-                        participantes 10 minutos antes do jogo.
+                        {game.predictionRule}
                       </p>
                       <div className="mt-3 rounded-lg border border-field/15 bg-white/85 p-3">
                         <div className="mb-3 flex items-center justify-between gap-3">
@@ -1072,13 +1056,13 @@ export function PublicPool({ initialData }: { initialData: PublicPoolData }) {
                                     }}
                                     className="h-8 rounded-md border border-line bg-white px-3 text-xs font-semibold text-ink transition hover:border-field hover:text-field disabled:text-coal/35"
                                   >
-                                    Editar aposta
+                                    Editar
                                   </button>
                                   <button
                                     type="button"
                                     disabled={isBusy}
                                     onClick={() => openPixInstructions(game.id)}
-                                    className="h-8 rounded-md border border-canary/50 bg-canary/20 px-3 text-xs font-semibold text-ink transition hover:border-canary hover:bg-canary/30 disabled:text-coal/35"
+                                    className="h-8 rounded-md border border-field/30 bg-field px-3 text-xs font-semibold text-white transition hover:bg-field/90 disabled:bg-field/30 disabled:text-white/70"
                                   >
                                     Pagar
                                   </button>
@@ -1108,7 +1092,7 @@ export function PublicPool({ initialData }: { initialData: PublicPoolData }) {
                                 Palpites gerais
                               </p>
                               <p className="mt-1 text-xs font-semibold text-coal/60">
-                                Palpites serão exibidos 10 minutos antes do jogo.
+                                Palpites gerais do jogo.
                               </p>
                             </div>
                             <div className="flex flex-wrap items-center gap-2 text-xs font-semibold">

@@ -5,7 +5,10 @@ import { getOpponentFlag } from "@/lib/flags";
 import { normalizeCurrencyInput } from "@/lib/money";
 import { prisma } from "@/lib/prisma";
 import { finalizeGamePrizeSnapshot } from "@/lib/prize";
-import { sendNewGameMessageToPlayers } from "@/lib/whatsapp";
+import {
+  sendGameFinalizedMessages,
+  sendNewGameMessageToPlayers
+} from "@/lib/whatsapp";
 
 export const dynamic = "force-dynamic";
 
@@ -83,6 +86,7 @@ export async function POST(request: Request) {
 
     if (game.finishedAt) {
       await finalizeGamePrizeSnapshot(game.id, game.finishedAt);
+      await sendGameFinalizedMessages(game.id);
     }
 
     const whatsappResult = await sendNewGameMessageToPlayers(game);

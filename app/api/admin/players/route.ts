@@ -5,7 +5,10 @@ import {
   normalizeWhatsapp
 } from "@/lib/phone";
 import { prisma } from "@/lib/prisma";
-import { sendAdminPlayerCreatedMessage } from "@/lib/whatsapp";
+import {
+  sendAdminPlayerCreatedMessage,
+  sendNewParticipantMessageToPoolMembers
+} from "@/lib/whatsapp";
 
 export const dynamic = "force-dynamic";
 
@@ -42,7 +45,10 @@ export async function POST(request: Request) {
       include: { pool: true }
     });
 
-    const whatsappResult = await sendAdminPlayerCreatedMessage(player);
+    const [whatsappResult, participantResult] = await Promise.all([
+      sendAdminPlayerCreatedMessage(player),
+      sendNewParticipantMessageToPoolMembers(player)
+    ]);
 
     return ok(
       {
@@ -54,7 +60,7 @@ export async function POST(request: Request) {
           poolId: player.poolId,
           poolName: player.pool?.name ?? null
         },
-        whatsappWarning: whatsappResult.warning ?? null
+        whatsappWarning: whatsappResult.warning ?? participantResult.warning ?? null
       },
       201
     );

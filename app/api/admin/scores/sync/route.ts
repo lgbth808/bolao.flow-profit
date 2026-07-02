@@ -1,6 +1,7 @@
 import { z } from "zod";
 import { fail, ok } from "@/lib/api";
 import { syncEligibleGameScores, syncGameScoreById } from "@/lib/score-sync";
+import { sendPredictionClosingReminderMessages } from "@/lib/whatsapp";
 
 export const dynamic = "force-dynamic";
 
@@ -25,11 +26,17 @@ export async function POST(request: Request) {
       });
     }
 
-    return ok({
-      results: await syncEligibleGameScores({
+    const [results, whatsappReminders] = await Promise.all([
+      syncEligibleGameScores({
         ignoreInterval: input.force,
         allowFinalized: input.force
-      })
+      }),
+      sendPredictionClosingReminderMessages()
+    ]);
+
+    return ok({
+      results,
+      whatsappReminders
     });
   } catch (error) {
     return fail(

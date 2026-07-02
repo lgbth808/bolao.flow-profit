@@ -22,7 +22,7 @@ export const metadata: Metadata = {
     siteName: "Bet Barão by d. Rosa",
     images: [
       {
-        url: "/brand/logos/logo_principal.png",
+        url: "/brand/og_image.png",
         width: 1200,
         height: 630,
         alt: "Bet Barão by d. Rosa, o bolão da família Silva"
@@ -35,7 +35,7 @@ export const metadata: Metadata = {
     card: "summary_large_image",
     title: "Bet Barão by d. Rosa",
     description: "O bolão da família Silva, agregados e amigos.",
-    images: ["/brand/logos/logo_principal.png"]
+    images: ["/brand/og_image.png"]
   },
   appleWebApp: {
     title: "Bet Barão",

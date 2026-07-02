@@ -66,7 +66,7 @@ type AdminSection =
 
 type AdminModal = "pool" | "game" | null;
 type PaymentFilter = "TODOS" | "PAGO" | "PENDENTE";
-type PlayerSort = "NOME" | "BOLAO" | "MOVIMENTO";
+type PlayerSort = "PENDENCIAS" | "NOME" | "BOLAO" | "MOVIMENTO";
 
 const LEGACY_PREDICTION_RULE =
   "Vale apenas para palpites de 1º e 2º tempos.";
@@ -332,7 +332,7 @@ export function AdminPanel({ initialData }: { initialData: AdminPoolData }) {
   const [financeGameId, setFinanceGameId] = useState("");
   const [financePaymentFilter, setFinancePaymentFilter] =
     useState<PaymentFilter>("TODOS");
-  const [playerSort, setPlayerSort] = useState<PlayerSort>("NOME");
+  const [playerSort, setPlayerSort] = useState<PlayerSort>("PENDENCIAS");
   const [predictionSearch, setPredictionSearch] = useState("");
   const [predictionGameId, setPredictionGameId] = useState("");
   const [predictionPaymentFilter, setPredictionPaymentFilter] =
@@ -383,8 +383,41 @@ export function AdminPanel({ initialData }: { initialData: AdminPoolData }) {
     predictionSearch
   ]);
 
+  const playerFinanceSummary = useMemo(() => {
+    const summary = new Map<string, { total: number; pending: number }>();
+
+    for (const entry of data.adminFinanceEntries) {
+      const current = summary.get(entry.playerId) ?? { total: 0, pending: 0 };
+
+      summary.set(entry.playerId, {
+        total: current.total + 1,
+        pending: current.pending + (entry.isPaid ? 0 : 1)
+      });
+    }
+
+    return summary;
+  }, [data.adminFinanceEntries]);
+
   const sortedAdminPlayers = useMemo(() => {
     return [...data.adminPlayers].sort((first, second) => {
+      const firstSummary =
+        playerFinanceSummary.get(first.id) ?? { total: 0, pending: 0 };
+      const secondSummary =
+        playerFinanceSummary.get(second.id) ?? { total: 0, pending: 0 };
+
+      if (playerSort === "PENDENCIAS") {
+        const firstHasPending = firstSummary.pending > 0 ? 1 : 0;
+        const secondHasPending = secondSummary.pending > 0 ? 1 : 0;
+
+        if (firstHasPending !== secondHasPending) {
+          return secondHasPending - firstHasPending;
+        }
+
+        if (firstSummary.pending !== secondSummary.pending) {
+          return secondSummary.pending - firstSummary.pending;
+        }
+      }
+
       if (playerSort === "BOLAO") {
         const poolComparison = (first.poolName ?? "").localeCompare(
           second.poolName ?? "",
@@ -397,21 +430,14 @@ export function AdminPanel({ initialData }: { initialData: AdminPoolData }) {
       }
 
       if (playerSort === "MOVIMENTO") {
-        const firstCount = data.adminFinanceEntries.filter(
-          (entry) => entry.playerId === first.id
-        ).length;
-        const secondCount = data.adminFinanceEntries.filter(
-          (entry) => entry.playerId === second.id
-        ).length;
-
-        if (firstCount !== secondCount) {
-          return secondCount - firstCount;
+        if (firstSummary.total !== secondSummary.total) {
+          return secondSummary.total - firstSummary.total;
         }
       }
 
       return first.name.localeCompare(second.name, "pt-BR");
     });
-  }, [data.adminFinanceEntries, data.adminPlayers, playerSort]);
+  }, [data.adminPlayers, playerFinanceSummary, playerSort]);
 
   async function refresh() {
     const response = await fetch("/api/admin", { cache: "no-store" });
@@ -1932,6 +1958,7 @@ export function AdminPanel({ initialData }: { initialData: AdminPoolData }) {
               <WhatsappInput
                 name="whatsapp"
                 required
+                showCountryHint={false}
               />
             </Field>
             <Field label="Bolão">
@@ -1959,6 +1986,7 @@ export function AdminPanel({ initialData }: { initialData: AdminPoolData }) {
               Classificação
             </span>
             {[
+              ["PENDENCIAS", "Pendências"],
               ["NOME", "Nome"],
               ["BOLAO", "Bolão"],
               ["MOVIMENTO", "Movimentação"]
@@ -1986,6 +2014,9 @@ export function AdminPanel({ initialData }: { initialData: AdminPoolData }) {
             ) : null}
             {sortedAdminPlayers.map((player) => {
               const playerFinanceEntries = financeEntriesForPlayer(player.id);
+              const playerFinanceStatus =
+                playerFinanceSummary.get(player.id) ?? { total: 0, pending: 0 };
+              const hasPendingPayments = playerFinanceStatus.pending > 0;
 
               return (
               <details
@@ -2007,8 +2038,17 @@ export function AdminPanel({ initialData }: { initialData: AdminPoolData }) {
                   <span className="font-semibold text-coal/75">
                     {player.poolName ?? "Ainda sem bolão"}
                   </span>
-                  <span className="rounded-md bg-mist px-2.5 py-1 text-xs font-black text-coal/70">
-                    {playerFinanceEntries.length} lançamento(s)
+                  <span
+                    className={`rounded-md border px-2.5 py-1 text-xs font-black ${
+                      hasPendingPayments
+                        ? "border-red-200 bg-red-50 text-red-700"
+                        : "border-field/25 bg-field/10 text-field"
+                    }`}
+                  >
+                    {playerFinanceStatus.total} lançamento(s)
+                    {hasPendingPayments
+                      ? ` · ${playerFinanceStatus.pending} pendente(s)`
+                      : " · regular"}
                   </span>
                   <span className="rounded-md border border-line bg-white px-2.5 py-1 text-xs font-black text-field">
                     Detalhes

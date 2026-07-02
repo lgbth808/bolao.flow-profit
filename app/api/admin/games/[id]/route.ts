@@ -8,6 +8,7 @@ import {
   clearFinalPrizeSnapshotData,
   finalizeGamePrizeSnapshot
 } from "@/lib/prize";
+import { sendGameFinalizedMessages } from "@/lib/whatsapp";
 
 export const dynamic = "force-dynamic";
 
@@ -96,6 +97,7 @@ export async function PATCH(
 
     if (game.finishedAt) {
       await finalizeGamePrizeSnapshot(game.id, game.finishedAt);
+      await sendGameFinalizedMessages(game.id);
     }
 
     return ok({ game });

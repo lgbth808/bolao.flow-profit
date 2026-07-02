@@ -1,10 +1,14 @@
+import { Prisma } from "@prisma/client";
 import { prisma } from "./prisma";
 import { getSetting, setSetting } from "./settings";
 import { formatBrasiliaDateTime } from "./datetime";
 import { normalizeWhatsapp } from "./phone";
+import { parseFinalizedWinners } from "./prize";
 
 export const WHATSAPP_CONFIG_SETTING = "whatsappEvolutionConfig";
 export const WHATSAPP_NOTIFICATION_RULES_SETTING = "whatsappNotificationRules";
+const WHATSAPP_NOTIFICATION_LOG_PREFIX = "whatsappNotification:";
+const OFFICIAL_SITE_URL = "https://bolao.flow-profit.com";
 
 export type WhatsappConfig = {
   baseUrl: string;
@@ -25,6 +29,10 @@ type WhatsappPlayer = {
   id: string;
   name: string;
   whatsapp: string;
+  poolId?: string | null;
+  pool?: {
+    name?: string | null;
+  } | null;
 };
 
 type WhatsappGame = {
@@ -37,6 +45,7 @@ type WhatsappGame = {
 };
 
 type WhatsappPrediction = {
+  id?: string;
   brazilGoals: number;
   opponentGoals: number;
 };
@@ -50,12 +59,20 @@ export type WhatsappNotificationRuleKey =
   | "predictionUpdated"
   | "predictionDeleted"
   | "predictionAdminDeleted"
+  | "paymentPending"
   | "predictionPaid"
+  | "individualPrize"
+  | "newParticipant"
   | "newGame"
+  | "newPool"
   | "testMessage"
   | "adminPlayerCreated"
   | "predictionsUnlocked"
-  | "resultPublished";
+  | "resultPublished"
+  | "winnersPublished"
+  | "predictionMilestone"
+  | "reminder6h"
+  | "reminder1h";
 
 export type WhatsappNotificationRule = {
   enabled: boolean;
@@ -81,7 +98,12 @@ type TemplateContext = Partial<
     | "siteUrl"
     | "instanceName"
     | "brandName"
-    | "testMessage",
+    | "testMessage"
+    | "poolName"
+    | "scoreLabel"
+    | "winnersLabel"
+    | "milestone"
+    | "closingWindow",
     string
   >
 >;
@@ -96,7 +118,12 @@ const TEMPLATE_PLACEHOLDERS = [
   "siteUrl",
   "instanceName",
   "brandName",
-  "testMessage"
+  "testMessage",
+  "poolName",
+  "scoreLabel",
+  "winnersLabel",
+  "milestone",
+  "closingWindow"
 ];
 
 const WHATSAPP_RULE_DEFINITIONS: Array<{
@@ -120,10 +147,8 @@ Seu palpite foi registrado com sucesso.
 Jogo:
 {gameLabel}
 
-Acesse o bolão:
 {siteUrl}
-
-Boa sorte!`
+`
   },
   {
     key: "predictionUpdated",
@@ -138,10 +163,8 @@ Seu palpite foi atualizado com sucesso.
 Jogo:
 {gameLabel}
 
-Acesse o bolão:
 {siteUrl}
-
-Boa sorte!`
+`
   },
   {
     key: "predictionDeleted",
@@ -156,9 +179,8 @@ Seu palpite foi excluído.
 Jogo:
 {gameLabel}
 
-Você pode fazer um novo palpite até 10 minutos antes do jogo.
+Você pode fazer um novo palpite até o fechamento das apostas.
 
-Acesse o bolão:
 {siteUrl}`
   },
   {
@@ -174,7 +196,21 @@ Um palpite seu foi excluído pelo admin do bolão.
 Jogo:
 {gameLabel}
 
-Acesse o bolão:
+{siteUrl}`
+  },
+  {
+    key: "paymentPending",
+    label: "Pagamento pendente",
+    trigger: "Jogador registra um palpite ainda sem baixa de pagamento",
+    implemented: true,
+    enabled: true,
+    template: `Olá, {playerName}!
+
+Seu palpite foi registrado e aguarda confirmação de pagamento.
+
+Jogo:
+{gameLabel}
+
 {siteUrl}`
   },
   {
@@ -190,10 +226,36 @@ Pagamento confirmado pelo admin. Seu palpite está registrado.
 Jogo:
 {gameLabel}
 
-Acesse o bolão:
 {siteUrl}
+`
+  },
+  {
+    key: "individualPrize",
+    label: "Premiação individual",
+    trigger: "Resultado finalizado e jogador está entre os ganhadores",
+    implemented: true,
+    enabled: true,
+    template: `Olá, {playerName}!
 
-Boa sorte!`
+Você está entre os ganhadores deste jogo.
+
+Jogo:
+{gameLabel}
+
+Resultado oficial:
+{scoreLabel}
+
+{siteUrl}`
+  },
+  {
+    key: "newParticipant",
+    label: "Novo participante",
+    trigger: "Admin cadastra um palpiteiro no bolão",
+    implemented: true,
+    enabled: true,
+    template: `{playerName} entrou no bolão {poolName}.
+
+{siteUrl}`
   },
   {
     key: "newGame",
@@ -211,12 +273,20 @@ Jogo:
 Data e hora:
 {kickoffAt}
 
-Faça seu palpite até 10 minutos antes do início.
+Faça seu palpite até o fechamento das apostas.
 
-Participe do bolão:
 {siteUrl}
+`
+  },
+  {
+    key: "newPool",
+    label: "Novo bolão disponível",
+    trigger: "Planejado: admin cadastra um bolão",
+    implemented: false,
+    enabled: false,
+    template: `Planejado: avisar quando um novo bolão estiver disponível.
 
-Boa sorte!`
+{siteUrl}`
   },
   {
     key: "testMessage",
@@ -226,7 +296,6 @@ Boa sorte!`
     enabled: true,
     template: `Teste do WhatsApp: {testMessage}
 
-Acesse o bolão:
 {siteUrl}`
   },
   {
@@ -241,7 +310,6 @@ Seu acesso foi cadastrado pelo admin do bolão.
 
 Entre com este WhatsApp e crie sua senha de 4 números no primeiro acesso.
 
-Acessar o bolão:
 {siteUrl}`
   },
   {
@@ -250,15 +318,86 @@ Acessar o bolão:
     trigger: "Planejado: apostas fecham e palpites ficam visíveis",
     implemented: false,
     enabled: false,
-    template: `Planejado: avisar quando os palpites forem liberados para {gameLabel}.`
+    template: `Planejado: avisar quando os palpites forem liberados para {gameLabel}.
+
+{siteUrl}`
   },
   {
     key: "resultPublished",
     label: "Resultado publicado",
-    trigger: "Planejado: placar final e rateio publicados",
-    implemented: false,
-    enabled: false,
-    template: `Planejado: avisar quando o resultado de {gameLabel} for publicado.`
+    trigger: "Placar oficial é salvo/publicado",
+    implemented: true,
+    enabled: true,
+    template: `Resultado publicado.
+
+Jogo:
+{gameLabel}
+
+Resultado oficial:
+{scoreLabel}
+
+{siteUrl}`
+  },
+  {
+    key: "winnersPublished",
+    label: "Ganhadores",
+    trigger: "Resultado finalizado e ganhadores calculados",
+    implemented: true,
+    enabled: true,
+    template: `Ganhadores definidos.
+
+Jogo:
+{gameLabel}
+
+Resultado oficial:
+{scoreLabel}
+
+{winnersLabel}
+
+{siteUrl}`
+  },
+  {
+    key: "predictionMilestone",
+    label: "Marco de palpites",
+    trigger: "Total de palpites do jogo chega a 11, 22, 33...",
+    implemented: true,
+    enabled: true,
+    template: `O bolão chegou a {milestone} palpites carregados.
+
+Jogo:
+{gameLabel}
+
+{siteUrl}`
+  },
+  {
+    key: "reminder6h",
+    label: "Lembrete 6h antes do fechamento",
+    trigger: "Cron/sync encontra palpiteiro do bolão sem palpite no jogo",
+    implemented: true,
+    enabled: true,
+    template: `Olá, {playerName}!
+
+Faltam {closingWindow} para fechar os palpites.
+
+Jogo:
+{gameLabel}
+
+{siteUrl}`
+  },
+  {
+    key: "reminder1h",
+    label: "Lembrete 1h antes do fechamento",
+    trigger: "Cron/sync encontra palpiteiro do bolão sem palpite no jogo",
+    implemented: true,
+    enabled: true,
+    template: `Olá, {playerName}!
+
+Faltam {closingWindow} para fechar os palpites.
+
+Jogo:
+{gameLabel}
+
+{siteUrl}`
   }
 ];
 
@@ -486,6 +625,36 @@ function firstWarning(results: WhatsappSendResult[]) {
   return results.find((result) => result.warning)?.warning;
 }
 
+function summarizeResults(results: WhatsappSendResult[]) {
+  return {
+    sent: results.some((result) => result.sent),
+    skipped: results.every((result) => result.skipped),
+    warning: firstWarning(results)
+  } as WhatsappSendResult;
+}
+
+async function claimWhatsappNotification(dedupeKey: string) {
+  try {
+    await prisma.appSetting.create({
+      data: {
+        key: `${WHATSAPP_NOTIFICATION_LOG_PREFIX}${dedupeKey}`,
+        value: new Date().toISOString()
+      }
+    });
+
+    return true;
+  } catch (error) {
+    if (
+      error instanceof Prisma.PrismaClientKnownRequestError &&
+      error.code === "P2002"
+    ) {
+      return false;
+    }
+
+    throw error;
+  }
+}
+
 function templateContext(
   config: WhatsappConfig,
   player?: WhatsappPlayer,
@@ -496,8 +665,9 @@ function templateContext(
     brandName: "bet Barão by d. Rosa",
     adminName: "Admin do bolão",
     instanceName: config.instanceName,
-    siteUrl: config.siteUrl,
+    siteUrl: OFFICIAL_SITE_URL,
     playerName: player?.name ?? "",
+    poolName: player?.pool?.name ?? "",
     opponent: game?.opponent ?? "",
     opponentFlag: game?.opponentFlag ?? "",
     gameLabel: game ? gameLabel(game) : "",
@@ -528,6 +698,39 @@ async function sendWhatsappRuleMessage(
   const rule = rules[ruleKey];
 
   if (!definition?.implemented || !rule?.enabled) {
+    return { sent: false, skipped: true } as WhatsappSendResult;
+  }
+
+  const body = renderTemplate(rule.template, context).trim();
+
+  return sendWhatsappMessage(phone, `${WHATSAPP_BRAND_HEADER}\n\n${body}`);
+}
+
+async function sendDedupedWhatsappRuleMessage(
+  ruleKey: WhatsappNotificationRuleKey,
+  phone: string,
+  context: TemplateContext,
+  dedupeKey: string
+) {
+  const rules = await getWhatsappNotificationRules();
+  const definition = WHATSAPP_RULE_DEFINITIONS.find(
+    (item) => item.key === ruleKey
+  );
+  const rule = rules[ruleKey];
+
+  if (!definition?.implemented || !rule?.enabled) {
+    return { sent: false, skipped: true } as WhatsappSendResult;
+  }
+
+  const config = await getWhatsappConfig();
+
+  if (!hasSendConfig(config) || !formatWhatsappNumber(phone)) {
+    return { sent: false, skipped: true } as WhatsappSendResult;
+  }
+
+  const claimed = await claimWhatsappNotification(dedupeKey);
+
+  if (!claimed) {
     return { sent: false, skipped: true } as WhatsappSendResult;
   }
 
@@ -597,14 +800,280 @@ export async function sendPredictionPaidMessage(
   game: WhatsappGame,
   prediction: WhatsappPrediction
 ) {
-  void prediction;
   const config = await getWhatsappConfig();
 
-  return sendWhatsappRuleMessage(
+  return sendDedupedWhatsappRuleMessage(
     "predictionPaid",
     player.whatsapp,
-    templateContext(config, player, game)
+    templateContext(config, player, game),
+    `paymentConfirmed:${prediction.id ?? game.id}:${player.id}`
   );
+}
+
+export async function sendPaymentPendingMessage(
+  player: WhatsappPlayer,
+  game: WhatsappGame,
+  prediction: WhatsappPrediction
+) {
+  const config = await getWhatsappConfig();
+
+  return sendDedupedWhatsappRuleMessage(
+    "paymentPending",
+    player.whatsapp,
+    templateContext(config, player, game),
+    `paymentPending:${prediction.id ?? game.id}:${player.id}`
+  );
+}
+
+async function playersForPool(poolId: string, excludePlayerId?: string) {
+  return prisma.player.findMany({
+    where: {
+      poolId,
+      ...(excludePlayerId ? { id: { not: excludePlayerId } } : {})
+    },
+    orderBy: [{ name: "asc" }, { createdAt: "asc" }]
+  });
+}
+
+async function sendPoolMessage(
+  ruleKey: WhatsappNotificationRuleKey,
+  players: WhatsappPlayer[],
+  contextForPlayer: (player: WhatsappPlayer) => TemplateContext,
+  dedupeBase: string
+) {
+  const results = await Promise.all(
+    players.map((player) =>
+      sendDedupedWhatsappRuleMessage(
+        ruleKey,
+        player.whatsapp,
+        contextForPlayer(player),
+        `${dedupeBase}:${player.id}`
+      )
+    )
+  );
+
+  return summarizeResults(results);
+}
+
+export async function sendNewParticipantMessageToPoolMembers(
+  player: WhatsappPlayer
+) {
+  if (!player.poolId) {
+    return { sent: false, skipped: true } as WhatsappSendResult;
+  }
+
+  const config = await getWhatsappConfig();
+  const players = await playersForPool(player.poolId, player.id);
+  const poolName = player.pool?.name ?? "Bolão";
+
+  return sendPoolMessage(
+    "newParticipant",
+    players,
+    () =>
+      templateContext(config, player, undefined, {
+        poolName
+      }),
+    `newParticipant:${player.id}`
+  );
+}
+
+export async function sendPredictionMilestoneMessage(gameId: string) {
+  const [game, totalPredictions] = await Promise.all([
+    prisma.game.findUnique({
+      where: { id: gameId },
+      select: {
+        id: true,
+        poolId: true,
+        opponent: true,
+        opponentFlag: true,
+        kickoffAt: true
+      }
+    }),
+    prisma.prediction.count({ where: { gameId } })
+  ]);
+
+  if (!game?.poolId || totalPredictions === 0 || totalPredictions % 11 !== 0) {
+    return { sent: false, skipped: true } as WhatsappSendResult;
+  }
+
+  const config = await getWhatsappConfig();
+  const players = await playersForPool(game.poolId);
+
+  return sendPoolMessage(
+    "predictionMilestone",
+    players,
+    (player) =>
+      templateContext(config, player, game, {
+        milestone: String(totalPredictions)
+      }),
+    `predictionMilestone:${game.id}:${totalPredictions}`
+  );
+}
+
+export async function sendGameFinalizedMessages(gameId: string) {
+  const game = await prisma.game.findUnique({
+    where: { id: gameId },
+    select: {
+      id: true,
+      poolId: true,
+      opponent: true,
+      opponentFlag: true,
+      kickoffAt: true,
+      brazilScore: true,
+      opponentScore: true,
+      finalizedWinningScoreLabel: true,
+      finalizedWinnersJson: true
+    }
+  });
+
+  if (!game?.poolId || game.brazilScore === null || game.opponentScore === null) {
+    return { sent: false, skipped: true } as WhatsappSendResult;
+  }
+
+  const config = await getWhatsappConfig();
+  const scoreLabel =
+    game.finalizedWinningScoreLabel ?? `${game.brazilScore} x ${game.opponentScore}`;
+  const winners = parseFinalizedWinners(game.finalizedWinnersJson);
+  const winnersLabel =
+    winners.length > 0
+      ? `Ganhadores: ${winners
+          .map((winner) => `${winner.name} (${winner.predictionLabel})`)
+          .join(", ")}.`
+      : "Sem ganhadores com placar exato neste jogo.";
+  const players = await playersForPool(game.poolId);
+  const resultContext = (player: WhatsappPlayer) =>
+    templateContext(config, player, game, {
+      scoreLabel,
+      winnersLabel
+    });
+  const [resultMessages, winnerMessages, individualPrizeMessages] =
+    await Promise.all([
+      sendPoolMessage(
+        "resultPublished",
+        players,
+        resultContext,
+        `resultPublished:${game.id}`
+      ),
+      sendPoolMessage(
+        "winnersPublished",
+        players,
+        resultContext,
+        `winnersPublished:${game.id}`
+      ),
+      Promise.all(
+        winners.map((winner) =>
+          sendDedupedWhatsappRuleMessage(
+            "individualPrize",
+            winner.whatsapp,
+            templateContext(
+              config,
+              {
+                id: winner.playerId,
+                name: winner.name,
+                whatsapp: winner.whatsapp,
+                poolId: game.poolId
+              },
+              game,
+              {
+                scoreLabel,
+                winnersLabel
+              }
+            ),
+            `individualPrize:${game.id}:${winner.whatsapp}`
+          )
+        )
+      ).then(summarizeResults)
+    ]);
+
+  return summarizeResults([
+    resultMessages,
+    winnerMessages,
+    individualPrizeMessages
+  ]);
+}
+
+function lockAtForGame(kickoffAt: Date) {
+  return new Date(kickoffAt.getTime() - 10 * 60_000);
+}
+
+function isReminderDue(target: Date, now: Date) {
+  const diff = now.getTime() - target.getTime();
+
+  return diff >= 0 && diff <= 15 * 60_000;
+}
+
+export async function sendPredictionClosingReminderMessages(now = new Date()) {
+  const games = await prisma.game.findMany({
+    where: {
+      poolId: { not: null },
+      status: "ABERTO",
+      finishedAt: null
+    },
+    select: {
+      id: true,
+      poolId: true,
+      opponent: true,
+      opponentFlag: true,
+      kickoffAt: true
+    },
+    orderBy: [{ kickoffAt: "asc" }]
+  });
+  const config = await getWhatsappConfig();
+  const results: WhatsappSendResult[] = [];
+
+  for (const game of games) {
+    if (!game.poolId) {
+      continue;
+    }
+
+    const lockAt = lockAtForGame(game.kickoffAt);
+    const windows = [
+      {
+        hours: 6,
+        ruleKey: "reminder6h" as const,
+        label: "6 horas"
+      },
+      {
+        hours: 1,
+        ruleKey: "reminder1h" as const,
+        label: "1 hora"
+      }
+    ];
+
+    for (const reminder of windows) {
+      const target = new Date(lockAt.getTime() - reminder.hours * 60 * 60_000);
+
+      if (!isReminderDue(target, now)) {
+        continue;
+      }
+
+      const players = await prisma.player.findMany({
+        where: {
+          poolId: game.poolId,
+          predictions: {
+            none: {
+              gameId: game.id
+            }
+          }
+        },
+        orderBy: [{ name: "asc" }, { createdAt: "asc" }]
+      });
+
+      results.push(
+        await sendPoolMessage(
+          reminder.ruleKey,
+          players,
+          (player) =>
+            templateContext(config, player, game, {
+              closingWindow: reminder.label
+            }),
+          `predictionReminder:${game.id}:${reminder.hours}h`
+        )
+      );
+    }
+  }
+
+  return summarizeResults(results);
 }
 
 export async function sendNewGameMessageToPlayers(game: WhatsappGame) {

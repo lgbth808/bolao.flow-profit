@@ -3,6 +3,7 @@ import { getApiFootballKey } from "./settings";
 import { prisma } from "./prisma";
 import { finalizeGamePrizeSnapshot } from "./prize";
 import type { GameStatusValue } from "./pool-rules";
+import { sendGameFinalizedMessages } from "./whatsapp";
 
 export const SCORE_SYNC_INTERVAL_MS = 5 * 60_000;
 export const SCORE_SYNC_WINDOW_MS = 2 * 60 * 60 * 1000;
@@ -662,6 +663,7 @@ async function syncGameScore(
 
     if (parsed.isFinal) {
       await finalizeGamePrizeSnapshot(updatedGame.id, now);
+      await sendGameFinalizedMessages(updatedGame.id);
     }
 
     return {
