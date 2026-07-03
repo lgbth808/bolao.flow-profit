@@ -802,7 +802,7 @@ export function PublicPool({ initialData }: { initialData: PublicPoolData }) {
                       Nenhuma comunidade cadastrada para este WhatsApp.
                     </div>
                   ) : (
-                    <div className="grid gap-3 sm:grid-cols-2">
+                    <div className="grid gap-3 grid-cols-2">
                       {communityOptions.map((community) => {
                         const isSelected = selectedPoolId === community.poolId;
 
@@ -810,25 +810,22 @@ export function PublicPool({ initialData }: { initialData: PublicPoolData }) {
                           <button
                             key={community.poolId}
                             type="button"
-                            onClick={() => handlePoolChange(community.poolId)}
-                            className={`flex min-h-[8.5rem] flex-col items-center justify-center rounded-lg border bg-white/95 px-4 py-4 text-center shadow-sm transition hover:-translate-y-0.5 hover:border-field hover:shadow-panel ${
+                            onClick={() => {
+                              handlePoolChange(community.poolId);
+                              window.setTimeout(() => choosePool(), 0);
+                            }}
+                            className={`flex min-h-[9rem] flex-col items-center justify-center rounded-lg border bg-white/95 px-4 py-4 text-center shadow-sm transition hover:-translate-y-0.5 hover:border-field hover:shadow-panel ${
                               isSelected
                                 ? "border-field ring-2 ring-field/20"
                                 : "border-line"
                             }`}
                           >
-                            <span className="relative block h-20 w-20">
+                            <span className="relative block h-24 w-24">
                               <img
                                 src={communityLogoPath(community.brandKey)}
                                 alt={community.brandName}
                                 className="h-full w-full object-contain"
                               />
-                            </span>
-                            <span className="mt-3 text-sm font-black uppercase tracking-[0.08em] text-ink">
-                              {community.brandName}
-                            </span>
-                            <span className="mt-1 text-xs font-semibold text-coal/60">
-                              {community.poolName}
                             </span>
                           </button>
                         );
