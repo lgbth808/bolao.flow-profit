@@ -44,8 +44,16 @@ function LoginBrandMark({ hostPool }: { hostPool: PoolHostResolution }) {
   return (
     <div className="relative h-[7rem] w-[18rem] max-w-[82vw]">
       <Image
-        src="/brand/logos/logo_texto.png"
-        alt="Bet Barão by d. Rosa"
+        src={
+          hostPool.key === "amigos-sodoido"
+            ? "/assets/brand/sodoidos/logo/vertical/COLOQUE_O_NOME_EXATO_DO_ARQUIVO"
+            : "/brand/logos/logo_texto.png"
+        }
+        alt={
+          hostPool.key === "amigos-sodoido"
+            ? "Bet Amigos SóDoidos"
+            : "Bet Barão by d. Rosa"
+        }
         fill
         priority
         sizes="18rem"
