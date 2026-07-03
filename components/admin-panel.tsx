@@ -1150,11 +1150,184 @@ export function AdminPanel({ initialData }: { initialData: AdminPoolData }) {
           <section id="admin-eventos" className="rounded-lg border border-line bg-white p-5 shadow-panel lg:col-span-2">
             <h2 className="text-xl font-semibold text-ink">Eventos</h2>
             <p className="mt-1 text-sm text-coal/70">
-              Cadastre eventos dentro de cada comunidade, como World Cup 2026, Brasileirão 2026, Olimpíadas LA28 ou eleições.
+              Crie o evento global e publique nas comunidades com financeiro, PIX, valor e regra específica por comunidade.
             </p>
-            <div className="mt-5 rounded-md border border-dashed border-line bg-mist/60 p-4 text-sm text-coal/70">
-              Estrutura criada. Próximo passo: formulário de criação, edição e vínculo com Disputas.
-            </div>
+
+            <form
+              className="mt-5 grid gap-5"
+              onSubmit={async (event) => {
+                event.preventDefault();
+
+                const form = event.currentTarget;
+                const formData = new FormData(form);
+
+                const communities = data.adminPools.map((pool) => ({
+                  poolId: pool.id,
+                  enabled: formData.get(`eventCommunity:${pool.id}`) === "on",
+                  financialOwnerName: String(formData.get(`eventFinancialOwner:${pool.id}`) ?? ""),
+                  pixKey: String(formData.get(`eventPixKey:${pool.id}`) ?? ""),
+                  defaultEntryFee: String(formData.get(`eventEntryFee:${pool.id}`) ?? ""),
+                  defaultPrizeRule: String(formData.get(`eventCommunityRule:${pool.id}`) ?? "")
+                }));
+
+                await readApi(
+                  await fetch("/api/admin/events", {
+                    method: "POST",
+                    headers: { "content-type": "application/json" },
+                    body: JSON.stringify({
+                      name: String(formData.get("eventName") ?? ""),
+                      description: String(formData.get("eventDescription") ?? ""),
+                      category: String(formData.get("eventCategory") ?? "ESPORTE"),
+                      startsAt: String(formData.get("eventStartsAt") ?? ""),
+                      endsAt: String(formData.get("eventEndsAt") ?? ""),
+                      status: String(formData.get("eventStatus") ?? "ATIVO"),
+                      apiProvider: String(formData.get("eventApiProvider") ?? ""),
+                      apiLeagueId: String(formData.get("eventApiLeagueId") ?? ""),
+                      apiSeason: String(formData.get("eventApiSeason") ?? ""),
+                      defaultPrizeRule: String(formData.get("eventDefaultRule") ?? ""),
+                      communities
+                    })
+                  })
+                );
+
+                form.reset();
+                window.location.reload();
+              }}
+            >
+              <div className="rounded-lg border border-line bg-mist/40 p-4">
+                <h3 className="text-base font-black text-ink">Evento global</h3>
+
+                <div className="mt-4 grid gap-3 md:grid-cols-2">
+                  <Field label="Nome do evento">
+                    <TextInput name="eventName" placeholder="Ex.: World Cup 2026" required />
+                  </Field>
+
+                  <Field label="Categoria">
+                    <SelectInput name="eventCategory" defaultValue="ESPORTE">
+                      <option value="ESPORTE">Esporte</option>
+                      <option value="POLITICA">Política</option>
+                      <option value="PREDICAO">Predição</option>
+                      <option value="ENTRETENIMENTO">Entretenimento</option>
+                      <option value="ECONOMIA">Economia</option>
+                    </SelectInput>
+                  </Field>
+
+                  <Field label="Data inicial">
+                    <TextInput name="eventStartsAt" type="date" />
+                  </Field>
+
+                  <Field label="Data final">
+                    <TextInput name="eventEndsAt" type="date" />
+                  </Field>
+
+                  <Field label="Status">
+                    <SelectInput name="eventStatus" defaultValue="ATIVO">
+                      <option value="ATIVO">Ativo</option>
+                      <option value="RASCUNHO">Rascunho</option>
+                      <option value="ENCERRADO">Encerrado</option>
+                    </SelectInput>
+                  </Field>
+
+                  <Field label="Tipo de integração/API">
+                    <SelectInput name="eventApiProvider" defaultValue="MANUAL">
+                      <option value="MANUAL">Manual</option>
+                      <option value="API_FOOTBALL">API-Football</option>
+                      <option value="TENNIS">Tênis / futura API</option>
+                      <option value="F1">Fórmula 1 / futura API</option>
+                      <option value="CUSTOM">Custom</option>
+                    </SelectInput>
+                  </Field>
+
+                  <Field label="League ID / competição externa">
+                    <TextInput name="eventApiLeagueId" placeholder="Ex.: 1, 4, 71..." />
+                  </Field>
+
+                  <Field label="Temporada/API season">
+                    <TextInput name="eventApiSeason" placeholder="Ex.: 2026" />
+                  </Field>
+
+                  <Field label="Descrição" asLabel={false}>
+                    <textarea
+                      name="eventDescription"
+                      className="min-h-[72px] rounded-md border border-line px-3 py-2 text-sm font-normal text-ink outline-none transition focus:border-field focus:ring-2 focus:ring-field/15 md:col-span-2"
+                      placeholder="Descrição interna do evento."
+                    />
+                  </Field>
+
+                  <Field label="Regra padrão para todas as comunidades" asLabel={false}>
+                    <textarea
+                      name="eventDefaultRule"
+                      className="min-h-[88px] rounded-md border border-line px-3 py-2 text-sm font-normal text-ink outline-none transition focus:border-field focus:ring-2 focus:ring-field/15 md:col-span-2"
+                      placeholder="Ex.: Placar final inclui tempo normal + prorrogação quando aplicável."
+                    />
+                  </Field>
+                </div>
+              </div>
+
+              <div className="rounded-lg border border-line bg-white p-4">
+                <h3 className="text-base font-black text-ink">Publicar em comunidades</h3>
+                <p className="mt-1 text-sm text-coal/70">
+                  Cada comunidade pode ter valor, PIX, responsável financeiro e regra específica.
+                </p>
+
+                <div className="mt-4 grid gap-4">
+                  {data.adminPools.map((pool) => (
+                    <details key={pool.id} className="rounded-lg border border-canary/70 bg-mist/40 p-4" open>
+                      <summary className="cursor-pointer text-sm font-black text-ink">
+                        <label className="inline-flex items-center gap-2">
+                          <input
+                            name={`eventCommunity:${pool.id}`}
+                            type="checkbox"
+                            className="h-4 w-4 accent-field"
+                          />
+                          Publicar em {pool.name}
+                        </label>
+                      </summary>
+
+                      <div className="mt-4 grid gap-3 md:grid-cols-2">
+                        <Field label="Responsável financeiro">
+                          <TextInput
+                            name={`eventFinancialOwner:${pool.id}`}
+                            placeholder="Nome de quem recebe"
+                          />
+                        </Field>
+
+                        <Field label="PIX">
+                          <TextInput
+                            name={`eventPixKey:${pool.id}`}
+                            placeholder="Chave PIX desta comunidade"
+                          />
+                        </Field>
+
+                        <Field label="Valor padrão">
+                          <TextInput
+                            name={`eventEntryFee:${pool.id}`}
+                            placeholder="Ex.: 40,00"
+                            inputMode="decimal"
+                          />
+                        </Field>
+
+                        <Field label="Regra específica opcional" asLabel={false}>
+                          <textarea
+                            name={`eventCommunityRule:${pool.id}`}
+                            className="min-h-[72px] rounded-md border border-line px-3 py-2 text-sm font-normal text-ink outline-none transition focus:border-field focus:ring-2 focus:ring-field/15"
+                            placeholder="Se vazio, usa a regra padrão do evento."
+                          />
+                        </Field>
+                      </div>
+                    </details>
+                  ))}
+                </div>
+              </div>
+
+              <button
+                type="submit"
+                disabled={isBusy}
+                className="w-fit rounded-md bg-field px-5 py-3 text-sm font-black text-white shadow-sm transition hover:-translate-y-0.5 hover:shadow-panel disabled:cursor-not-allowed disabled:bg-coal/30"
+              >
+                Criar evento
+              </button>
+            </form>
           </section>
         ) : null}
 
