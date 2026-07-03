@@ -1042,17 +1042,19 @@ export function AdminPanel({ initialData }: { initialData: AdminPoolData }) {
             </form>
           </div>
         </div>
-        <nav className="mx-auto flex max-w-7xl gap-2 overflow-x-auto px-4 pb-4 text-sm font-semibold lg:px-6">
+        <nav className="mx-auto grid max-w-7xl gap-3 overflow-x-auto px-4 pb-4 text-sm font-semibold lg:px-6">
           {[
-            ["communities", "Comunidades"],
-            ["api", "API-Football"],
-            ["whatsapp", "WhatsApp"],
-            ["games", "Disputas"],
-            ["players", "Palpiteiros"],
-            ["finance", "Financeiro"],
-            ["predictions", "Palpites"],
-            ["audit", "Auditoria"]
-          ].map(([section, label]) => (
+            ["Estrutura", [["communities", "Comunidades"], ["games", "Disputas"]]],
+            ["Operação", [["players", "Palpiteiros"], ["predictions", "Palpites"]]],
+            ["Financeiro", [["finance", "Financeiro"]]],
+            ["Auditoria", [["audit", "Auditoria"]]],
+            ["Integrações", [["api", "API-Football"], ["whatsapp", "WhatsApp"]]]
+          ].map(([group, items]) => (
+            <div key={group as string} className="flex shrink-0 items-center gap-2">
+              <span className="rounded-md bg-white/80 px-2 py-1 text-xs font-black uppercase tracking-[0.08em] text-coal/55">
+                {group as string}
+              </span>
+              {(items as string[][]).map(([section, label]) => (
             <button
               key={section}
               type="button"
@@ -1065,6 +1067,8 @@ export function AdminPanel({ initialData }: { initialData: AdminPoolData }) {
             >
               {label}
             </button>
+              ))}
+            </div>
           ))}
         </nav>
       </header>
@@ -1072,9 +1076,9 @@ export function AdminPanel({ initialData }: { initialData: AdminPoolData }) {
       <div className="mx-auto grid max-w-7xl gap-5 px-4 py-6 lg:grid-cols-[0.95fr_1.35fr] lg:px-6">
         {activeSection === "communities" ? (
         <section id="admin-boloes" className="rounded-lg border border-line bg-white p-5 shadow-panel lg:col-span-2">
-          <h2 className="text-xl font-semibold text-ink">Bolões</h2>
+          <h2 className="text-xl font-semibold text-ink">Comunidades</h2>
           <p className="mt-1 text-sm text-coal/70">
-            Separe apostas por grupo de amigos e defina o PIX de cada bolão.
+            Cadastre comunidades, identidade visual, domínio, logos e PIX padrão.
           </p>
 
             <button
@@ -1089,7 +1093,7 @@ export function AdminPanel({ initialData }: { initialData: AdminPoolData }) {
           <div className="mt-5 grid gap-3">
             {data.adminPools.length === 0 ? (
               <div className="rounded-md border border-line bg-mist/70 p-4 text-sm text-coal/70">
-                Nenhum bolão cadastrado.
+                Nenhuma comunidade cadastrada.
               </div>
             ) : null}
             {data.adminPools.map((pool) => (
