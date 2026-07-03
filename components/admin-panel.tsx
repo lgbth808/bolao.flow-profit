@@ -300,7 +300,7 @@ function ScoreFields({ game }: { game?: AdminGame }) {
 
 export function AdminPanel({ initialData }: { initialData: AdminPoolData }) {
   const [data, setData] = useState(initialData);
-  const [activeSection, setActiveSection] = useState<AdminSection>("pools");
+  const [activeSection, setActiveSection] = useState<AdminSection>("communities");
   const [activeModal, setActiveModal] = useState<AdminModal>(null);
   const [apiKey, setApiKey] = useState("");
   const [fixtureCandidates, setFixtureCandidates] = useState<FixtureCandidate[]>([]);
@@ -1070,7 +1070,7 @@ export function AdminPanel({ initialData }: { initialData: AdminPoolData }) {
       </header>
 
       <div className="mx-auto grid max-w-7xl gap-5 px-4 py-6 lg:grid-cols-[0.95fr_1.35fr] lg:px-6">
-        {activeSection === "pools" ? (
+        {activeSection === "communities" ? (
         <section id="admin-boloes" className="rounded-lg border border-line bg-white p-5 shadow-panel lg:col-span-2">
           <h2 className="text-xl font-semibold text-ink">Bolões</h2>
           <p className="mt-1 text-sm text-coal/70">
