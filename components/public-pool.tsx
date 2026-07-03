@@ -724,6 +724,7 @@ export function PublicPool({ initialData }: { initialData: PublicPoolData }) {
   return (
     <main
       className="public-brand-bg min-h-screen bg-fixed"
+      data-brand={data.brandKey}
     >
       {hasLoadedSavedPlayer && !player ? (
         <section className="mx-auto max-w-3xl px-4 py-8">

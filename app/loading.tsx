@@ -7,7 +7,10 @@ export default function Loading() {
   const isAmigos = hostPool.key === "amigos-sodoido";
 
   return (
-    <main className="login-brand-bg flex min-h-screen items-center justify-center px-4">
+    <main
+      data-brand={hostPool.key}
+      className="login-brand-bg flex min-h-screen items-center justify-center px-4"
+    >
       <div className="rounded-lg border border-canary/70 bg-white/95 px-6 py-5 text-center shadow-panel backdrop-blur">
         {isAmigos ? (
           <div className="mx-auto flex h-16 w-44 flex-col items-center justify-center rounded-lg border border-canary/70 bg-white text-center">

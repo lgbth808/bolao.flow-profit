@@ -161,7 +161,10 @@ export function PlayerEntry({ hostPool }: { hostPool: PoolHostResolution }) {
   }
 
   return (
-    <main className="login-brand-bg flex min-h-[100svh] items-start px-4 pb-[calc(1rem+env(safe-area-inset-bottom))] pt-24 sm:min-h-screen sm:items-center sm:py-8">
+    <main
+      data-brand={hostPool.key}
+      className="login-brand-bg flex min-h-[100svh] items-start px-4 pb-[calc(1rem+env(safe-area-inset-bottom))] pt-24 sm:min-h-screen sm:items-center sm:py-8"
+    >
       <div
         data-login-decor
         aria-hidden="true"
