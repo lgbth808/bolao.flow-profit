@@ -27,29 +27,16 @@ const PLAYER_STORAGE_KEY = "bolao-d-rosa-do-brassssillll-player";
 const SELECTED_POOL_STORAGE_KEY = "bolao-d-rosa-do-brassssillll-pool";
 const SWITCH_PLAYER_STORAGE_KEY = "bolao-d-rosa-switch-player";
 
-function LoginBrandMark({ hostPool }: { hostPool: PoolHostResolution }) {
-  if (hostPool.key === "amigos-sodoido") {
-    return (
-      <div className="flex h-[5.6rem] flex-col items-center justify-center rounded-lg border border-canary/70 bg-white/95 px-5 text-center shadow-sm">
-        <span className="text-[0.7rem] font-black uppercase text-field">
-          Bolão
-        </span>
-        <span className="text-xl font-black leading-tight text-ink">
-          Amigos SóDoido
-        </span>
-      </div>
-    );
-  }
-
+function LoginBrandMark() {
   return (
-    <Image
-      src="/brand/logos/logo_principal.png"
-      alt=""
-      width={252}
-      height={168}
-      className="h-[5.6rem] w-auto object-contain drop-shadow-sm"
-      priority
-    />
+    <div className="flex h-[6rem] flex-col items-center justify-center rounded-xl border border-canary/70 bg-white/95 px-6 text-center shadow-sm">
+      <span className="text-3xl font-black leading-none text-ink">
+        BET
+      </span>
+      <span className="mt-1 text-sm font-black uppercase tracking-[0.12em] text-field">
+        Bolão dos Amigos
+      </span>
+    </div>
   );
 }
 
@@ -162,7 +149,7 @@ export function PlayerEntry({ hostPool }: { hostPool: PoolHostResolution }) {
 
   return (
     <main
-      data-brand={hostPool.key}
+      data-brand="generic"
       className="login-brand-bg flex min-h-[100svh] items-start px-4 pb-[calc(1rem+env(safe-area-inset-bottom))] pt-24 sm:min-h-screen sm:items-center sm:py-8"
     >
       <div
@@ -170,14 +157,14 @@ export function PlayerEntry({ hostPool }: { hostPool: PoolHostResolution }) {
         aria-hidden="true"
         className="pointer-events-none absolute inset-x-0 top-3 z-0 flex h-28 items-start justify-center overflow-hidden sm:hidden"
       >
-        <LoginBrandMark hostPool={hostPool} />
+        <LoginBrandMark />
       </div>
 
       <section className="mx-auto flex w-full max-w-6xl justify-center sm:min-h-[calc(100vh-3rem)] sm:items-center lg:justify-end">
         <div className="w-full max-w-sm rounded-lg border border-canary/80 bg-white p-4 shadow-panel sm:max-w-md sm:bg-white/95 sm:p-7 lg:translate-y-8">
           <div className="text-center">
             <p className="text-[0.68rem] font-black uppercase leading-tight text-field sm:text-xs">
-              {hostPool.loginEyebrow}
+              BET — BOLÃO DOS AMIGOS
             </p>
             <h1 className="mt-2 text-2xl font-black leading-tight text-ink sm:text-4xl">
               Acesso do palpiteiro
