@@ -1078,7 +1078,7 @@ export function AdminPanel({ initialData }: { initialData: AdminPoolData }) {
 
       <div className="mx-auto grid max-w-7xl gap-5 px-4 py-6 lg:grid-cols-[0.95fr_1.35fr] lg:px-6">
         {activeSection === "communities" ? (
-        <section id="admin-boloes" className="rounded-lg border border-line bg-white p-5 shadow-panel lg:col-span-2">
+        <section id="admin-boloes" className="rounded-lg border border-line bg-white p-4 shadow-panel lg:col-span-2">
           <h2 className="text-xl font-semibold text-ink">Comunidades</h2>
           <p className="mt-1 text-sm text-coal/70">
             Cadastre comunidades, identidade visual, domínio, logos e PIX padrão.
@@ -1095,7 +1095,7 @@ export function AdminPanel({ initialData }: { initialData: AdminPoolData }) {
 
           <div className="mt-5 grid gap-3">
             {data.adminPools.length === 0 ? (
-              <div className="rounded-md border border-line bg-mist/70 p-4 text-sm text-coal/70">
+              <div className="rounded-md border border-line bg-mist/70 p-3 text-sm text-coal/70">
                 Nenhuma comunidade cadastrada.
               </div>
             ) : null}
@@ -1147,7 +1147,7 @@ export function AdminPanel({ initialData }: { initialData: AdminPoolData }) {
         ) : null}
 
         {activeSection === "events" ? (
-          <section id="admin-eventos" className="rounded-lg border border-line bg-white p-5 shadow-panel lg:col-span-2">
+          <section id="admin-eventos" className="rounded-lg border border-line bg-white p-4 shadow-panel lg:col-span-2">
             <h2 className="text-xl font-semibold text-ink">Eventos</h2>
             <p className="mt-1 text-sm text-coal/70">
               Crie o evento global e publique nas comunidades com financeiro, PIX, valor e regra específica por comunidade.
@@ -1272,7 +1272,7 @@ export function AdminPanel({ initialData }: { initialData: AdminPoolData }) {
 
                 <div className="mt-4 grid gap-4">
                   {data.adminPools.map((pool) => (
-                    <details key={pool.id} className="rounded-lg border border-canary/70 bg-mist/40 p-4" open>
+                    <details key={pool.id} className="rounded-lg border border-canary/70 bg-mist/40 p-4">
                       <summary className="cursor-pointer text-sm font-black text-ink">
                         <label className="inline-flex items-center gap-2">
                           <input
@@ -1332,19 +1332,19 @@ export function AdminPanel({ initialData }: { initialData: AdminPoolData }) {
         ) : null}
 
         {activeSection === "contestTypes" ? (
-          <section id="admin-tipos-disputa" className="rounded-lg border border-line bg-white p-5 shadow-panel lg:col-span-2">
+          <section id="admin-tipos-disputa" className="rounded-lg border border-line bg-white p-4 shadow-panel lg:col-span-2">
             <h2 className="text-xl font-semibold text-ink">Tipos de disputa</h2>
             <p className="mt-1 text-sm text-coal/70">
               Categorias genéricas para futebol, corrida, atletismo, política, predição e outros formatos.
             </p>
-            <div className="mt-5 rounded-md border border-dashed border-line bg-mist/60 p-4 text-sm text-coal/70">
+            <div className="mt-5 rounded-md border border-dashed border-line bg-mist/60 p-3 text-sm text-coal/70">
               Estrutura visual criada. Próximo passo: cadastro de tipos.
             </div>
           </section>
         ) : null}
 
         {activeSection === "api" ? (
-        <section id="admin-api" className="rounded-lg border border-line bg-white p-5 shadow-panel lg:col-span-2">
+        <section id="admin-api" className="rounded-lg border border-line bg-white p-4 shadow-panel lg:col-span-2">
           <h2 className="text-xl font-semibold text-ink">API-Football</h2>
           <p className="mt-1 text-sm text-coal/70">
             A chave fica salva no MVP local. Em produção, use backend/serverless
@@ -1633,7 +1633,7 @@ export function AdminPanel({ initialData }: { initialData: AdminPoolData }) {
         ) : null}
 
         {activeSection === "whatsapp" ? (
-        <section id="admin-whatsapp" className="rounded-lg border border-line bg-white p-5 shadow-panel lg:col-span-2">
+        <section id="admin-whatsapp" className="rounded-lg border border-line bg-white p-4 shadow-panel lg:col-span-2">
           <h2 className="text-xl font-semibold text-ink">
             WhatsApp / Evolution API
           </h2>
@@ -1758,7 +1758,7 @@ export function AdminPanel({ initialData }: { initialData: AdminPoolData }) {
             </p>
           </div>
 
-          <div className="mt-4 rounded-md border border-line bg-white p-4 text-sm shadow-sm">
+          <div className="mt-4 rounded-md border border-line bg-white p-3 text-sm shadow-sm">
             <h3 className="font-semibold text-ink">
               Identidade oficial no WhatsApp
             </h3>
@@ -1792,7 +1792,7 @@ export function AdminPanel({ initialData }: { initialData: AdminPoolData }) {
             </p>
           </div>
 
-          <div className="mt-4 rounded-md border border-line bg-field/5 p-4 text-sm">
+          <div className="mt-4 rounded-md border border-line bg-field/5 p-3 text-sm">
             <div className="flex flex-col gap-3 md:flex-row md:items-start md:justify-between">
               <div>
                 <h3 className="font-semibold text-ink">
@@ -1846,7 +1846,7 @@ export function AdminPanel({ initialData }: { initialData: AdminPoolData }) {
         ) : null}
 
         {activeSection === "games" ? (
-        <section id="admin-jogos" className="rounded-lg border border-line bg-white p-5 shadow-panel lg:col-span-2">
+        <section id="admin-jogos" className="rounded-lg border border-line bg-white p-4 shadow-panel lg:col-span-2">
           <div className="flex flex-col gap-1">
             <h2 className="text-xl font-semibold text-ink">Disputas</h2>
             <p className="text-sm text-coal/70">
@@ -1864,7 +1864,7 @@ export function AdminPanel({ initialData }: { initialData: AdminPoolData }) {
 
           <div className="mt-5 grid gap-4">
             {data.adminGames.length === 0 ? (
-              <div className="rounded-md border border-line bg-mist/70 p-4 text-sm text-coal/70">
+              <div className="rounded-md border border-line bg-mist/70 p-3 text-sm text-coal/70">
                 Nenhum jogo cadastrado.
               </div>
             ) : null}
@@ -2014,7 +2014,7 @@ export function AdminPanel({ initialData }: { initialData: AdminPoolData }) {
                   </div>
                 </div>
 
-                <div className="mt-3 rounded-md border border-line bg-mist/60 px-3 py-3 text-sm">
+                <div className="mt-3 rounded-md border border-line bg-mist/60 px-3 py-2 text-sm">
                   <div className="flex flex-wrap items-start justify-between gap-3">
                     <div>
                       <p className="font-semibold text-ink">
@@ -2142,7 +2142,7 @@ export function AdminPanel({ initialData }: { initialData: AdminPoolData }) {
         ) : null}
 
         {activeSection === "players" ? (
-        <section id="admin-jogadores" className="rounded-lg border border-line bg-white p-5 shadow-panel lg:col-span-2">
+        <section id="admin-jogadores" className="rounded-lg border border-line bg-white p-4 shadow-panel lg:col-span-2">
           <div className="flex flex-col gap-1">
             <h2 className="text-xl font-semibold text-ink">Palpiteiros</h2>
             <p className="text-sm text-coal/70">
@@ -2212,7 +2212,7 @@ export function AdminPanel({ initialData }: { initialData: AdminPoolData }) {
 
           <div className="mt-3 grid gap-2">
             {data.adminPlayers.length === 0 ? (
-              <div className="rounded-md border border-line bg-mist/70 p-4 text-sm text-coal/70">
+              <div className="rounded-md border border-line bg-mist/70 p-3 text-sm text-coal/70">
                 Nenhum palpiteiro cadastrado.
               </div>
             ) : null}
@@ -2227,7 +2227,7 @@ export function AdminPanel({ initialData }: { initialData: AdminPoolData }) {
                 key={player.id}
                 className="group rounded-lg border border-line bg-white shadow-sm"
               >
-                <summary className="grid cursor-pointer gap-2 rounded-lg px-3 py-3 text-sm marker:hidden md:grid-cols-[1.1fr_1fr_1fr_auto_auto] md:items-center">
+                <summary className="grid cursor-pointer gap-2 rounded-lg px-3 py-2 text-sm marker:hidden md:grid-cols-[1.1fr_1fr_1fr_auto_auto] md:items-center">
                   <div className="min-w-0">
                     <p className="truncate text-base font-black text-ink">
                       {player.name}
@@ -2346,7 +2346,7 @@ export function AdminPanel({ initialData }: { initialData: AdminPoolData }) {
         ) : null}
 
         {activeSection === "finance" ? (
-        <section id="admin-financeiro" className="rounded-lg border border-line bg-white p-5 shadow-panel lg:col-span-2">
+        <section id="admin-financeiro" className="rounded-lg border border-line bg-white p-4 shadow-panel lg:col-span-2">
           <div className="flex flex-col gap-1">
             <h2 className="text-xl font-semibold text-ink">Financeiro por aposta</h2>
             <p className="text-sm text-coal/70">
@@ -2409,22 +2409,22 @@ export function AdminPanel({ initialData }: { initialData: AdminPoolData }) {
             <table className="min-w-full border-separate border-spacing-0 text-left text-sm">
               <thead>
                 <tr className="bg-mist text-xs uppercase text-coal/65">
-                  <th className="rounded-l-md border-y border-l border-line px-3 py-3 font-semibold">
+                  <th className="rounded-l-md border-y border-l border-line px-3 py-2 font-semibold">
                     Apostador
                   </th>
-                  <th className="border-y border-line px-3 py-3 font-semibold">
+                  <th className="border-y border-line px-3 py-2 font-semibold">
                     WhatsApp
                   </th>
-                  <th className="border-y border-line px-3 py-3 font-semibold">
+                  <th className="border-y border-line px-3 py-2 font-semibold">
                     Jogo
                   </th>
-                  <th className="border-y border-line px-3 py-3 font-semibold">
+                  <th className="border-y border-line px-3 py-2 font-semibold">
                     Palpite
                   </th>
-                  <th className="border-y border-line px-3 py-3 font-semibold">
+                  <th className="border-y border-line px-3 py-2 font-semibold">
                     Valor
                   </th>
-                  <th className="rounded-r-md border-y border-r border-line px-3 py-3 font-semibold">
+                  <th className="rounded-r-md border-y border-r border-line px-3 py-2 font-semibold">
                     Baixa
                   </th>
                 </tr>
@@ -2439,24 +2439,24 @@ export function AdminPanel({ initialData }: { initialData: AdminPoolData }) {
                 ) : null}
                 {filteredFinanceEntries.map((entry) => (
                   <tr key={entry.id}>
-                    <td className="border-b border-line px-3 py-3 font-semibold text-ink">
+                    <td className="border-b border-line px-3 py-2 font-semibold text-ink">
                       {entry.playerName}
                     </td>
-                    <td className="border-b border-line px-3 py-3 text-coal/75">
+                    <td className="border-b border-line px-3 py-2 text-coal/75">
                       {entry.playerWhatsapp}
                     </td>
-                    <td className="border-b border-line px-3 py-3 text-coal/75">
+                    <td className="border-b border-line px-3 py-2 text-coal/75">
                       {entry.gameLabel}
                     </td>
-                    <td className="border-b border-line px-3 py-3 text-coal/75">
+                    <td className="border-b border-line px-3 py-2 text-coal/75">
                       <span className="inline-flex rounded-md bg-mist px-2.5 py-1 text-xs font-semibold text-coal/50 blur-[1.5px]">
                         Palpite oculto
                       </span>
                     </td>
-                    <td className="border-b border-line px-3 py-3 font-semibold text-field">
+                    <td className="border-b border-line px-3 py-2 font-semibold text-field">
                       {entry.amountFormatted}
                     </td>
-                    <td className="border-b border-line px-3 py-3">
+                    <td className="border-b border-line px-3 py-2">
                       <div className="flex flex-wrap items-center gap-2">
                         <span
                           className={`rounded-md px-2.5 py-1 text-xs font-semibold ${
@@ -2491,7 +2491,7 @@ export function AdminPanel({ initialData }: { initialData: AdminPoolData }) {
         ) : null}
 
         {activeSection === "predictions" ? (
-        <section id="admin-palpites" className="rounded-lg border border-line bg-white p-5 shadow-panel lg:col-span-2">
+        <section id="admin-palpites" className="rounded-lg border border-line bg-white p-4 shadow-panel lg:col-span-2">
           <div className="flex flex-col gap-1">
             <h2 className="text-xl font-semibold text-ink">Todos os palpites</h2>
             <p className="text-sm text-coal/70">
@@ -2554,25 +2554,25 @@ export function AdminPanel({ initialData }: { initialData: AdminPoolData }) {
             <table className="min-w-full border-separate border-spacing-0 text-left text-sm">
               <thead>
                 <tr className="bg-mist text-xs uppercase text-coal/65">
-                  <th className="rounded-l-md border-y border-l border-line px-3 py-3 font-semibold">
+                  <th className="rounded-l-md border-y border-l border-line px-3 py-2 font-semibold">
                     Jogador
                   </th>
-                  <th className="border-y border-line px-3 py-3 font-semibold">
+                  <th className="border-y border-line px-3 py-2 font-semibold">
                     WhatsApp
                   </th>
-                  <th className="border-y border-line px-3 py-3 font-semibold">
+                  <th className="border-y border-line px-3 py-2 font-semibold">
                     Jogo
                   </th>
-                  <th className="border-y border-line px-3 py-3 font-semibold">
+                  <th className="border-y border-line px-3 py-2 font-semibold">
                     Palpite
                   </th>
-                  <th className="border-y border-line px-3 py-3 font-semibold">
+                  <th className="border-y border-line px-3 py-2 font-semibold">
                     Pagamento
                   </th>
-                  <th className="border-y border-line px-3 py-3 font-semibold">
+                  <th className="border-y border-line px-3 py-2 font-semibold">
                     Atualizado
                   </th>
-                  <th className="rounded-r-md border-y border-r border-line px-3 py-3 font-semibold">
+                  <th className="rounded-r-md border-y border-r border-line px-3 py-2 font-semibold">
                     Ações
                   </th>
                 </tr>
@@ -2587,23 +2587,23 @@ export function AdminPanel({ initialData }: { initialData: AdminPoolData }) {
                 ) : null}
                 {filteredAdminPredictions.map((prediction) => (
                   <tr key={prediction.id}>
-                    <td className="border-b border-line px-3 py-3 font-semibold text-ink">
+                    <td className="border-b border-line px-3 py-2 font-semibold text-ink">
                       {prediction.playerName}
                     </td>
-                    <td className="border-b border-line px-3 py-3 text-coal/75">
+                    <td className="border-b border-line px-3 py-2 text-coal/75">
                       {prediction.playerWhatsapp}
                     </td>
-                    <td className="border-b border-line px-3 py-3 text-coal/75">
+                    <td className="border-b border-line px-3 py-2 text-coal/75">
                       {prediction.gameLabel}
                     </td>
-                    <td className="border-b border-line px-3 py-3">
+                    <td className="border-b border-line px-3 py-2">
                       <span className="rounded-md bg-field/10 px-2.5 py-1 text-xs font-semibold text-field">
                         <span className="inline-flex rounded-md bg-mist px-2.5 py-1 text-xs font-semibold text-coal/50 blur-[1.5px]">
                         Palpite oculto
                       </span>
                       </span>
                     </td>
-                    <td className="border-b border-line px-3 py-3">
+                    <td className="border-b border-line px-3 py-2">
                       <span
                         className={`rounded-md px-2.5 py-1 text-xs font-semibold ${
                           prediction.isPaid
@@ -2614,10 +2614,10 @@ export function AdminPanel({ initialData }: { initialData: AdminPoolData }) {
                         {prediction.isPaid ? "Pago" : "Aguardando pagamento"}
                       </span>
                     </td>
-                    <td className="border-b border-line px-3 py-3 text-coal/65">
+                    <td className="border-b border-line px-3 py-2 text-coal/65">
                       {formatDateTime(prediction.updatedAt)}
                     </td>
-                    <td className="border-b border-line px-3 py-3">
+                    <td className="border-b border-line px-3 py-2">
                       <button
                         type="button"
                         disabled={isBusy}
@@ -2640,7 +2640,7 @@ export function AdminPanel({ initialData }: { initialData: AdminPoolData }) {
         ) : null}
 
         {activeSection === "audit" ? (
-        <section id="admin-auditoria" className="rounded-lg border border-line bg-white p-5 shadow-panel lg:col-span-2">
+        <section id="admin-auditoria" className="rounded-lg border border-line bg-white p-4 shadow-panel lg:col-span-2">
           <div className="flex flex-col gap-1">
             <h2 className="text-xl font-semibold text-ink">Trilha de auditoria dos palpites</h2>
             <p className="text-sm text-coal/70">
@@ -2652,25 +2652,25 @@ export function AdminPanel({ initialData }: { initialData: AdminPoolData }) {
             <table className="min-w-full border-separate border-spacing-0 text-left text-sm">
               <thead>
                 <tr className="bg-mist text-xs uppercase text-coal/65">
-                  <th className="rounded-l-md border-y border-l border-line px-3 py-3 font-semibold">
+                  <th className="rounded-l-md border-y border-l border-line px-3 py-2 font-semibold">
                     Horário
                   </th>
-                  <th className="border-y border-line px-3 py-3 font-semibold">
+                  <th className="border-y border-line px-3 py-2 font-semibold">
                     Ação
                   </th>
-                  <th className="border-y border-line px-3 py-3 font-semibold">
+                  <th className="border-y border-line px-3 py-2 font-semibold">
                     Jogador
                   </th>
-                  <th className="border-y border-line px-3 py-3 font-semibold">
+                  <th className="border-y border-line px-3 py-2 font-semibold">
                     WhatsApp
                   </th>
-                  <th className="border-y border-line px-3 py-3 font-semibold">
+                  <th className="border-y border-line px-3 py-2 font-semibold">
                     Jogo
                   </th>
-                  <th className="border-y border-line px-3 py-3 font-semibold">
+                  <th className="border-y border-line px-3 py-2 font-semibold">
                     Antes
                   </th>
-                  <th className="rounded-r-md border-y border-r border-line px-3 py-3 font-semibold">
+                  <th className="rounded-r-md border-y border-r border-line px-3 py-2 font-semibold">
                     Depois
                   </th>
                 </tr>
@@ -2685,27 +2685,27 @@ export function AdminPanel({ initialData }: { initialData: AdminPoolData }) {
                 ) : null}
                 {data.predictionAudits.map((audit) => (
                   <tr key={audit.id}>
-                    <td className="border-b border-line px-3 py-3 text-coal/65">
+                    <td className="border-b border-line px-3 py-2 text-coal/65">
                       {formatDateTime(audit.createdAt)}
                     </td>
-                    <td className="border-b border-line px-3 py-3">
+                    <td className="border-b border-line px-3 py-2">
                       <span className="rounded-md bg-ink px-2.5 py-1 text-xs font-semibold text-white">
                         {auditActionLabel(audit.action)}
                       </span>
                     </td>
-                    <td className="border-b border-line px-3 py-3 font-semibold text-ink">
+                    <td className="border-b border-line px-3 py-2 font-semibold text-ink">
                       {audit.playerName}
                     </td>
-                    <td className="border-b border-line px-3 py-3 text-coal/75">
+                    <td className="border-b border-line px-3 py-2 text-coal/75">
                       {audit.playerWhatsapp}
                     </td>
-                    <td className="border-b border-line px-3 py-3 text-coal/75">
+                    <td className="border-b border-line px-3 py-2 text-coal/75">
                       {audit.gameLabel}
                     </td>
-                    <td className="border-b border-line px-3 py-3 text-coal/75">
+                    <td className="border-b border-line px-3 py-2 text-coal/75">
                       {audit.previousLabel ?? "-"}
                     </td>
-                    <td className="border-b border-line px-3 py-3 text-coal/75">
+                    <td className="border-b border-line px-3 py-2 text-coal/75">
                       {audit.nextLabel ?? "-"}
                     </td>
                   </tr>
@@ -2723,7 +2723,7 @@ export function AdminPanel({ initialData }: { initialData: AdminPoolData }) {
           aria-modal="true"
           className="fixed inset-0 z-50 flex items-end justify-center bg-ink/45 px-4 py-5 backdrop-blur-sm sm:items-center"
         >
-          <div className="max-h-[90vh] w-full max-w-2xl overflow-y-auto rounded-lg border border-line bg-white p-5 shadow-panel">
+          <div className="max-h-[90vh] w-full max-w-2xl overflow-y-auto rounded-lg border border-line bg-white p-4 shadow-panel">
             <div className="flex items-start justify-between gap-4">
               <div>
                 <h2 className="text-xl font-semibold text-ink">
