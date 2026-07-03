@@ -36,8 +36,12 @@ export async function PATCH(
         return fail("Palpiteiro não encontrado.", 404);
       }
 
-      const existing = await prisma.player.findUnique({
-        where: { whatsapp }
+      const existing = await prisma.player.findFirst({
+        where: {
+          whatsapp,
+          poolId: current.poolId,
+          NOT: { id: current.id }
+        }
       });
 
       if (existing && existing.id !== current.id) {

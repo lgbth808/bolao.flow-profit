@@ -67,13 +67,6 @@ export async function POST(request: Request) {
       return fail("Senha de 4 números incorreta para este WhatsApp.", 401);
     }
 
-    if (player.poolId && player.poolId !== pool.id) {
-      return fail(
-        `Este WhatsApp já participa do bolão "${player.pool?.name ?? "selecionado"}". Cada WhatsApp pode participar de apenas 1 bolão.`,
-        409
-      );
-    }
-
     const updated = player.poolId
       ? player
       : await prisma.player.update({

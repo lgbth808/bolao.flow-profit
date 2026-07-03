@@ -11,7 +11,7 @@ model Player {
   id          String       @id @default(cuid())
   poolId      String?
   name        String
-  whatsapp    String       @unique
+  whatsapp    String
   pinHash     String       @default("")
   valorPago   Decimal      @default(0.00) @db.Decimal(10, 2)
   pool        Pool?        @relation(fields: [poolId], references: [id], onDelete: SetNull)
@@ -20,6 +20,7 @@ model Player {
   updatedAt   DateTime     @updatedAt @db.Timestamptz(6)
 
   @@index([poolId])
+  @@unique([poolId, whatsapp])
 }
 
 model Pool {

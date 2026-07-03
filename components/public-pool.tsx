@@ -422,13 +422,6 @@ export function PublicPool({ initialData }: { initialData: PublicPoolData }) {
   }
 
   function handlePoolChange(nextPoolId: string) {
-    if (player?.poolId && player.poolId !== nextPoolId) {
-      setError(
-        "Este WhatsApp já participa de um bolão. Cada WhatsApp pode participar de apenas 1 bolão."
-      );
-      return;
-    }
-
     setSelectedPoolId(nextPoolId);
     window.localStorage.setItem(SELECTED_POOL_STORAGE_KEY, nextPoolId);
     setSelectedGameId("");

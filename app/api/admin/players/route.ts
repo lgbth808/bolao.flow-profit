@@ -22,14 +22,18 @@ export async function POST(request: Request) {
   try {
     const input = playerCreateSchema.parse(await readJson(request));
     const whatsapp = normalizeWhatsapp(input.whatsapp);
-    const [pool, existing] = await Promise.all([
-      prisma.pool.findUnique({ where: { id: input.poolId } }),
-      prisma.player.findUnique({ where: { whatsapp } })
-    ]);
+    const pool = await prisma.pool.findUnique({ where: { id: input.poolId } });
 
     if (!pool) {
       return fail("Bolão não encontrado.", 404);
     }
+
+    const existing = await prisma.player.findFirst({
+      where: {
+        whatsapp,
+        poolId: pool.id
+      }
+    });
 
     if (existing) {
       return fail("Já existe um palpiteiro com este WhatsApp.", 409);

@@ -37,24 +37,19 @@ export async function POST(request: Request) {
     const input = identifySchema.parse(await readJson(request));
     const whatsapp = normalizeWhatsapp(input.whatsapp);
     const pin = normalizePlayerPin(input.pin);
-    const existing = await prisma.player.findUnique({
-      where: { whatsapp },
-      select: playerIdentitySelect
-    });
+    const existing = databasePool
+      ? await prisma.player.findFirst({
+          where: {
+            whatsapp,
+            poolId: databasePool.id
+          },
+          select: playerIdentitySelect
+        })
+      : null;
 
     if (existing) {
       if (existing.pinHash && !isPlayerPinValid(pin, existing.pinHash)) {
         return fail("Senha de 4 números incorreta para este WhatsApp.", 401);
-      }
-
-      if (
-        existing.poolId &&
-        (!databasePool || existing.poolId !== databasePool.id)
-      ) {
-        return fail(
-          `Este WhatsApp já participa do bolão "${existing.pool?.name ?? "selecionado"}" e não pode acessar ${hostPool.poolName}.`,
-          409
-        );
       }
 
       const player =
@@ -91,7 +86,8 @@ export async function POST(request: Request) {
       data: {
         name: input.name,
         whatsapp,
-        pinHash: hashPlayerPin(pin)
+        pinHash: hashPlayerPin(pin),
+        poolId: databasePool?.id ?? null
       },
       select: playerIdentitySelect
     });
