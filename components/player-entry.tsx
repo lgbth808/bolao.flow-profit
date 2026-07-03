@@ -160,17 +160,12 @@ export function PlayerEntry({ hostPool }: { hostPool: PoolHostResolution }) {
       data-brand={hostPool.key}
       className="login-brand-bg flex min-h-[100svh] items-start px-4 pb-[calc(1rem+env(safe-area-inset-bottom))] pt-24 sm:min-h-screen sm:items-center sm:py-8"
     >
-      <div
-        data-login-decor
-        aria-hidden="true"
-        className="pointer-events-none absolute inset-x-0 top-3 z-0 flex h-28 items-start justify-center overflow-hidden sm:hidden"
-      >
-        <LoginBrandMark hostPool={hostPool} />
-      </div>
-
       <section className="mx-auto flex w-full max-w-6xl justify-center sm:min-h-[calc(100vh-3rem)] sm:items-center lg:justify-end">
         <div className="w-full max-w-sm rounded-lg border border-canary/80 bg-white p-4 shadow-panel sm:max-w-md sm:bg-white/95 sm:p-7 lg:translate-y-8">
           <div className="text-center">
+            <div className="mb-4 flex justify-center">
+              <LoginBrandMark hostPool={hostPool} />
+            </div>
             <p className="text-[0.68rem] font-black uppercase leading-tight text-field sm:text-xs">
               {hostPool.key === "amigos-sodoido" ? "BET — BOLÃO DOS AMIGOS" : hostPool.loginEyebrow}
             </p>
