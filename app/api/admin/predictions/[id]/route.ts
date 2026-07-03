@@ -5,6 +5,43 @@ import { sendPredictionAdminDeletedMessage } from "@/lib/whatsapp";
 
 export const dynamic = "force-dynamic";
 
+const adminPredictionPlayerSelect = {
+  id: true,
+  name: true,
+  whatsapp: true,
+  poolId: true,
+  pool: {
+    select: {
+      name: true
+    }
+  }
+} as const;
+
+const adminPredictionGameSelect = {
+  id: true,
+  poolId: true,
+  opponent: true,
+  opponentFlag: true,
+  kickoffAt: true,
+  pool: {
+    select: {
+      name: true
+    }
+  }
+} as const;
+
+const adminPredictionSelect = {
+  id: true,
+  brazilGoals: true,
+  opponentGoals: true,
+  player: {
+    select: adminPredictionPlayerSelect
+  },
+  game: {
+    select: adminPredictionGameSelect
+  }
+} as const;
+
 export async function DELETE(
   _request: Request,
   { params }: { params: { id: string } }
@@ -12,7 +49,7 @@ export async function DELETE(
   try {
     const prediction = await prisma.prediction.findUnique({
       where: { id: params.id },
-      include: { player: true, game: true }
+      select: adminPredictionSelect
     });
 
     if (!prediction) {

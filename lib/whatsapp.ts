@@ -4,11 +4,14 @@ import { getSetting, setSetting } from "./settings";
 import { formatBrasiliaDateTime } from "./datetime";
 import { normalizeWhatsapp } from "./phone";
 import { parseFinalizedWinners } from "./prize";
+import {
+  getSiteUrlForPoolName,
+  getWhatsappBrandForPoolName
+} from "./pool-host";
 
 export const WHATSAPP_CONFIG_SETTING = "whatsappEvolutionConfig";
 export const WHATSAPP_NOTIFICATION_RULES_SETTING = "whatsappNotificationRules";
 const WHATSAPP_NOTIFICATION_LOG_PREFIX = "whatsappNotification:";
-const OFFICIAL_SITE_URL = "https://bolao.flow-profit.com";
 
 export type WhatsappConfig = {
   baseUrl: string;
@@ -41,6 +44,9 @@ type WhatsappGame = {
   opponentFlag?: string | null;
   kickoffAt?: Date | string;
   poolId?: string | null;
+  pool?: {
+    name?: string | null;
+  } | null;
   newGameWhatsappSentAt?: Date | string | null;
 };
 
@@ -49,10 +55,6 @@ type WhatsappPrediction = {
   brazilGoals: number;
   opponentGoals: number;
 };
-
-const WHATSAPP_BRAND_HEADER = `👑 bet Barão by d. Rosa
-
-⚽ Trionda • Bolão Copa 2026`;
 
 export type WhatsappNotificationRuleKey =
   | "predictionCreated"
@@ -661,13 +663,15 @@ function templateContext(
   game?: WhatsappGame,
   extra?: TemplateContext
 ): TemplateContext {
+  const poolName = extra?.poolName ?? player?.pool?.name ?? game?.pool?.name ?? "";
+
   return {
-    brandName: "bet Barão by d. Rosa",
+    brandName: getWhatsappBrandForPoolName(poolName),
     adminName: "Admin do bolão",
     instanceName: config.instanceName,
-    siteUrl: OFFICIAL_SITE_URL,
+    siteUrl: getSiteUrlForPoolName(poolName),
     playerName: player?.name ?? "",
-    poolName: player?.pool?.name ?? "",
+    poolName,
     opponent: game?.opponent ?? "",
     opponentFlag: game?.opponentFlag ?? "",
     gameLabel: game ? gameLabel(game) : "",
@@ -684,6 +688,12 @@ function renderTemplate(template: string, context: TemplateContext) {
 
     return context[key as keyof TemplateContext] ?? "";
   });
+}
+
+function whatsappBrandHeader(context: TemplateContext) {
+  return `👑 ${context.brandName ?? "bet Barão by d. Rosa"}
+
+⚽ Trionda • Bolão Copa 2026`;
 }
 
 async function sendWhatsappRuleMessage(
@@ -703,7 +713,7 @@ async function sendWhatsappRuleMessage(
 
   const body = renderTemplate(rule.template, context).trim();
 
-  return sendWhatsappMessage(phone, `${WHATSAPP_BRAND_HEADER}\n\n${body}`);
+  return sendWhatsappMessage(phone, `${whatsappBrandHeader(context)}\n\n${body}`);
 }
 
 async function sendDedupedWhatsappRuleMessage(
@@ -736,7 +746,7 @@ async function sendDedupedWhatsappRuleMessage(
 
   const body = renderTemplate(rule.template, context).trim();
 
-  return sendWhatsappMessage(phone, `${WHATSAPP_BRAND_HEADER}\n\n${body}`);
+  return sendWhatsappMessage(phone, `${whatsappBrandHeader(context)}\n\n${body}`);
 }
 
 export async function sendPredictionCreatedMessage(
@@ -886,7 +896,12 @@ export async function sendPredictionMilestoneMessage(gameId: string) {
         poolId: true,
         opponent: true,
         opponentFlag: true,
-        kickoffAt: true
+        kickoffAt: true,
+        pool: {
+          select: {
+            name: true
+          }
+        }
       }
     }),
     prisma.prediction.count({ where: { gameId } })
@@ -922,7 +937,12 @@ export async function sendGameFinalizedMessages(gameId: string) {
       brazilScore: true,
       opponentScore: true,
       finalizedWinningScoreLabel: true,
-      finalizedWinnersJson: true
+      finalizedWinnersJson: true,
+      pool: {
+        select: {
+          name: true
+        }
+      }
     }
   });
 
@@ -1014,7 +1034,12 @@ export async function sendPredictionClosingReminderMessages(now = new Date()) {
       poolId: true,
       opponent: true,
       opponentFlag: true,
-      kickoffAt: true
+      kickoffAt: true,
+      pool: {
+        select: {
+          name: true
+        }
+      }
     },
     orderBy: [{ kickoffAt: "asc" }]
   });
@@ -1081,23 +1106,34 @@ export async function sendNewGameMessageToPlayers(game: WhatsappGame) {
     return { sent: false, skipped: true } as WhatsappSendResult;
   }
 
+  const poolId = game.poolId;
   const config = await getWhatsappConfig();
 
   if (!hasSendConfig(config)) {
     return { sent: false, skipped: true } as WhatsappSendResult;
   }
 
-  const players = await prisma.player.findMany({
-    where: { poolId: game.poolId },
-    orderBy: [{ name: "asc" }, { createdAt: "asc" }]
-  });
+  const [pool, players] = await Promise.all([
+    prisma.pool.findUnique({
+      where: { id: poolId },
+      select: { name: true }
+    }),
+    prisma.player.findMany({
+      where: { poolId },
+      orderBy: [{ name: "asc" }, { createdAt: "asc" }]
+    })
+  ]);
+  const scopedGame = {
+    ...game,
+    pool
+  };
 
   const results = await Promise.all(
     players.map((player) =>
       sendWhatsappRuleMessage(
         "newGame",
         player.whatsapp,
-        templateContext(config, player, game)
+        templateContext(config, player, scopedGame)
       )
     )
   );

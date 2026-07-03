@@ -6,6 +6,7 @@ import {
   DEFAULT_WHATSAPP_PREFIX,
   normalizeWhatsappForSubmit
 } from "@/lib/phone";
+import type { PoolHostResolution } from "@/lib/pool-host";
 import { WhatsappInput } from "@/components/whatsapp-input";
 
 type IdentifiedPlayer = {
@@ -26,7 +27,7 @@ const PLAYER_STORAGE_KEY = "bolao-d-rosa-do-brassssillll-player";
 const SELECTED_POOL_STORAGE_KEY = "bolao-d-rosa-do-brassssillll-pool";
 const SWITCH_PLAYER_STORAGE_KEY = "bolao-d-rosa-switch-player";
 
-export function PlayerEntry() {
+export function PlayerEntry({ hostPool }: { hostPool: PoolHostResolution }) {
   const [name, setName] = useState("");
   const [whatsapp, setWhatsapp] = useState(DEFAULT_WHATSAPP_PREFIX);
   const [pin, setPin] = useState("");
@@ -154,7 +155,7 @@ export function PlayerEntry() {
         <div className="w-full max-w-sm rounded-lg border border-canary/80 bg-white p-4 shadow-panel sm:max-w-md sm:bg-white/95 sm:p-7 lg:translate-y-8">
           <div className="text-center">
             <p className="text-[0.68rem] font-black uppercase leading-tight text-field sm:text-xs">
-              Família Silva, agregados e amigos
+              {hostPool.loginEyebrow}
             </p>
             <h1 className="mt-2 text-2xl font-black leading-tight text-ink sm:text-4xl">
               Acesso do palpiteiro

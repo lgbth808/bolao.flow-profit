@@ -421,9 +421,15 @@ export function PublicPool({ initialData }: { initialData: PublicPoolData }) {
   useEffect(() => {
     const saved = window.localStorage.getItem(PLAYER_STORAGE_KEY);
     const savedPoolId = window.localStorage.getItem(SELECTED_POOL_STORAGE_KEY);
+    const savedPoolIdForHost =
+      savedPoolId && data.pools.some((pool) => pool.id === savedPoolId)
+        ? savedPoolId
+        : null;
 
-    if (savedPoolId) {
-      setSelectedPoolId(savedPoolId);
+    if (savedPoolIdForHost) {
+      setSelectedPoolId(savedPoolIdForHost);
+    } else if (savedPoolId) {
+      window.localStorage.removeItem(SELECTED_POOL_STORAGE_KEY);
     }
 
     if (!saved) {
@@ -434,7 +440,7 @@ export function PublicPool({ initialData }: { initialData: PublicPoolData }) {
     try {
       const parsed = JSON.parse(saved) as IdentifiedPlayer;
       setPlayer(parsed);
-      refresh(parsed.id, savedPoolId ?? selectedPoolId).catch(() => undefined);
+      refresh(parsed.id, savedPoolIdForHost ?? selectedPoolId).catch(() => undefined);
     } catch {
       window.localStorage.removeItem(PLAYER_STORAGE_KEY);
     } finally {

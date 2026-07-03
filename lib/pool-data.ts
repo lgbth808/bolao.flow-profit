@@ -14,9 +14,15 @@ import {
 } from "./pool-rules";
 import { shouldRevealPublicScore, syncDueGameScores } from "./score-sync";
 import type { AdminPoolData, PublicGame, PublicPoolData } from "./types";
+import {
+  type PoolHostResolution,
+  isAmigosPoolName,
+  poolNameMatchesHost
+} from "./pool-host";
 
 type PublicPoolDataOptions = {
   poolId?: string;
+  hostPool?: PoolHostResolution;
   includePrivateScores?: boolean;
   includeAllPools?: boolean;
 };
@@ -171,6 +177,10 @@ const predictionAuditSelect = {
   createdAt: true
 } satisfies Prisma.PredictionAuditSelect;
 
+type PoolPublicRecord = Prisma.PoolGetPayload<{
+  select: typeof poolPublicSelect;
+}>;
+
 const finalPrizeSnapshotFallback = {
   finalizedPrizeAmount: null,
   finalizedWinningQuotaCount: null,
@@ -190,6 +200,45 @@ function withFinalPrizeSnapshotFallback<T extends object>(game: T) {
     ...finalPrizeSnapshotFallback,
     ...game
   } as T & typeof finalPrizeSnapshotFallback;
+}
+
+function poolForHost(
+  pools: PoolPublicRecord[],
+  hostPool?: PoolHostResolution
+) {
+  if (!hostPool) {
+    return null;
+  }
+
+  const mappedPool = pools.find((pool) =>
+    poolNameMatchesHost(pool.name, hostPool)
+  );
+
+  if (mappedPool || hostPool.strictPoolMatch) {
+    return mappedPool ?? null;
+  }
+
+  return pools.find((pool) => !isAmigosPoolName(pool.name)) ?? null;
+}
+
+function playerBelongsToPublicScope(
+  player: Prisma.PlayerGetPayload<{ select: typeof currentPlayerSelect }> | null,
+  selectedPoolId: string | null,
+  options: PublicPoolDataOptions
+) {
+  if (!player) {
+    return false;
+  }
+
+  if (options.includeAllPools) {
+    return true;
+  }
+
+  if (!selectedPoolId) {
+    return !options.hostPool && !player.poolId;
+  }
+
+  return !player.poolId || player.poolId === selectedPoolId;
 }
 
 function formatPredictionLabel(
@@ -408,17 +457,42 @@ export async function getPublicPoolData(
         select: currentPlayerSelect
       })
     : null;
+  const hostPool = options.includeAllPools
+    ? null
+    : poolForHost(pools, options.hostPool);
+  const visiblePools = options.includeAllPools
+    ? pools
+    : options.hostPool
+      ? hostPool
+        ? [hostPool]
+        : []
+      : pools;
   const selectedPoolId = options.includeAllPools
     ? null
-    : currentPlayer?.poolId
-      ? currentPlayer.poolId
-      : options.poolId && pools.some((pool) => pool.id === options.poolId)
-      ? options.poolId
-      : pools[0]?.id ?? null;
-  const gameWhere =
-    selectedPoolId && !options.includeAllPools ? { poolId: selectedPoolId } : {};
-  const playerWhere =
-    selectedPoolId && !options.includeAllPools ? { poolId: selectedPoolId } : {};
+    : options.hostPool
+      ? hostPool?.id ?? null
+      : currentPlayer?.poolId
+        ? currentPlayer.poolId
+        : options.poolId && pools.some((pool) => pool.id === options.poolId)
+          ? options.poolId
+          : pools[0]?.id ?? null;
+  const scopedCurrentPlayer = playerBelongsToPublicScope(
+    currentPlayer,
+    selectedPoolId,
+    options
+  )
+    ? currentPlayer
+    : null;
+  const gameWhere: Prisma.GameWhereInput = options.includeAllPools
+    ? {}
+    : selectedPoolId
+      ? { poolId: selectedPoolId }
+      : { id: "__pool_not_available_for_host__" };
+  const playerWhere: Prisma.PlayerWhereInput = options.includeAllPools
+    ? {}
+    : selectedPoolId
+      ? { poolId: selectedPoolId }
+      : { id: "__pool_not_available_for_host__" };
 
   const [players, rawGames] = await Promise.all([
     prisma.player.findMany({
@@ -546,7 +620,7 @@ export async function getPublicPoolData(
                 prediction,
                 game,
                 canEvaluatePrize,
-                currentPlayer?.whatsapp
+                scopedCurrentPlayer?.whatsapp
               )
             : false,
           updatedAt: prediction.updatedAt.toISOString()
@@ -635,16 +709,16 @@ export async function getPublicPoolData(
   });
 
   return {
-    pools: pools.map((pool) => ({
+    pools: visiblePools.map((pool) => ({
       id: pool.id,
       name: pool.name,
       pixKey: pool.pixKey,
       pixOwner: pool.pixOwner
     })),
     selectedPoolId,
-    currentPlayerFound: currentPlayerId ? Boolean(currentPlayer) : false,
-    currentPlayerPoolId: currentPlayer?.poolId ?? null,
-    currentPlayerPoolName: currentPlayer?.pool?.name ?? null,
+    currentPlayerFound: currentPlayerId ? Boolean(scopedCurrentPlayer) : false,
+    currentPlayerPoolId: scopedCurrentPlayer?.poolId ?? null,
+    currentPlayerPoolName: scopedCurrentPlayer?.pool?.name ?? null,
     games: publicGames,
     players: publicPlayers,
     totalAmount: totalPrizeAmount,

@@ -3,6 +3,7 @@ import { fail, ok, readJson } from "@/lib/api";
 import { isPlayerPinValid } from "@/lib/player-pin";
 import { formatBrazilianWhatsapp } from "@/lib/phone";
 import { prisma } from "@/lib/prisma";
+import { getPoolScopeFromHeaders } from "@/lib/pool-scope";
 
 export const dynamic = "force-dynamic";
 
@@ -12,16 +13,38 @@ const choosePoolSchema = z.object({
   pin: z.string().trim().min(4)
 });
 
+const playerPoolSelect = {
+  id: true,
+  name: true,
+  whatsapp: true,
+  pinHash: true,
+  poolId: true,
+  pool: {
+    select: {
+      name: true
+    }
+  }
+} as const;
+
+const poolIdentitySelect = {
+  id: true,
+  name: true
+} as const;
+
 export async function POST(request: Request) {
   try {
+    const { databasePool, hostPool } = await getPoolScopeFromHeaders(
+      request.headers
+    );
     const input = choosePoolSchema.parse(await readJson(request));
     const [player, pool] = await Promise.all([
       prisma.player.findUnique({
         where: { id: input.playerId },
-        include: { pool: true }
+        select: playerPoolSelect
       }),
       prisma.pool.findUnique({
-        where: { id: input.poolId }
+        where: { id: input.poolId },
+        select: poolIdentitySelect
       })
     ]);
 
@@ -31,6 +54,13 @@ export async function POST(request: Request) {
 
     if (!pool) {
       return fail("Bolão não encontrado.", 404);
+    }
+
+    if (!databasePool || pool.id !== databasePool.id) {
+      return fail(
+        `Este domínio aceita apenas o bolão ${hostPool.poolName}.`,
+        403
+      );
     }
 
     if (!isPlayerPinValid(input.pin, player.pinHash)) {
@@ -49,7 +79,7 @@ export async function POST(request: Request) {
       : await prisma.player.update({
           where: { id: player.id },
           data: { poolId: pool.id },
-          include: { pool: true }
+          select: playerPoolSelect
         });
 
     return ok({

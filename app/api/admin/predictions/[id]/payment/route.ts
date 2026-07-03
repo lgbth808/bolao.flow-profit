@@ -9,6 +9,44 @@ const paymentSchema = z.object({
   paid: z.boolean()
 });
 
+const paymentPlayerSelect = {
+  id: true,
+  name: true,
+  whatsapp: true,
+  poolId: true,
+  pool: {
+    select: {
+      name: true
+    }
+  }
+} as const;
+
+const paymentGameSelect = {
+  id: true,
+  poolId: true,
+  opponent: true,
+  opponentFlag: true,
+  kickoffAt: true,
+  pool: {
+    select: {
+      name: true
+    }
+  }
+} as const;
+
+const paymentPredictionSelect = {
+  id: true,
+  brazilGoals: true,
+  opponentGoals: true,
+  paidAt: true,
+  player: {
+    select: paymentPlayerSelect
+  },
+  game: {
+    select: paymentGameSelect
+  }
+} as const;
+
 export async function PATCH(
   request: Request,
   { params }: { params: { id: string } }
@@ -17,7 +55,7 @@ export async function PATCH(
     const input = paymentSchema.parse(await readJson(request));
     const current = await prisma.prediction.findUnique({
       where: { id: params.id },
-      include: { player: true, game: true }
+      select: paymentPredictionSelect
     });
 
     if (!current) {
@@ -29,7 +67,7 @@ export async function PATCH(
       data: {
         paidAt: input.paid ? new Date() : null
       },
-      include: { player: true, game: true }
+      select: paymentPredictionSelect
     });
 
     const whatsappResult =

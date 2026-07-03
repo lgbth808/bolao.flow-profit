@@ -4,6 +4,7 @@ import { isPlayerPinValid } from "@/lib/player-pin";
 import { recordPredictionAudit } from "@/lib/prediction-audit";
 import { isPredictionLocked } from "@/lib/pool-rules";
 import { prisma } from "@/lib/prisma";
+import { getPoolScopeFromHeaders } from "@/lib/pool-scope";
 import {
   sendPredictionDeletedMessage,
   sendPredictionUpdatedMessage
@@ -23,10 +24,51 @@ const predictionDeleteSchema = z.object({
   pin: z.string().trim().min(4)
 });
 
+const predictionPlayerSelect = {
+  id: true,
+  name: true,
+  whatsapp: true,
+  pinHash: true,
+  poolId: true,
+  pool: {
+    select: {
+      name: true
+    }
+  }
+} as const;
+
+const predictionGameSelect = {
+  id: true,
+  poolId: true,
+  opponent: true,
+  opponentFlag: true,
+  kickoffAt: true,
+  status: true,
+  pool: {
+    select: {
+      name: true
+    }
+  }
+} as const;
+
+const predictionAccessSelect = {
+  id: true,
+  playerId: true,
+  gameId: true,
+  brazilGoals: true,
+  opponentGoals: true,
+  player: {
+    select: predictionPlayerSelect
+  },
+  game: {
+    select: predictionGameSelect
+  }
+} as const;
+
 async function loadPrediction(predictionId: string, playerId: string) {
   const prediction = await prisma.prediction.findUnique({
     where: { id: predictionId },
-    include: { player: true, game: true }
+    select: predictionAccessSelect
   });
 
   if (!prediction || prediction.playerId !== playerId) {
@@ -41,10 +83,17 @@ export async function PATCH(
   { params }: { params: { id: string } }
 ) {
   try {
+    const { databasePool, hostPool } = await getPoolScopeFromHeaders(
+      request.headers
+    );
     const input = predictionUpdateSchema.parse(await readJson(request));
     const prediction = await loadPrediction(params.id, input.playerId);
 
-    if (!prediction) {
+    if (!databasePool) {
+      return fail(`Bolão ${hostPool.poolName} não encontrado.`, 404);
+    }
+
+    if (!prediction || prediction.game.poolId !== databasePool.id) {
       return fail("Palpite não encontrado para este jogador.", 404);
     }
 
@@ -54,6 +103,13 @@ export async function PATCH(
 
     if (isPredictionLocked(prediction.game)) {
       return fail("Apostas fechadas para este jogo.", 409);
+    }
+
+    if (prediction.player.poolId !== databasePool.id) {
+      return fail(
+        `Este WhatsApp não participa do bolão ${hostPool.poolName}.`,
+        409
+      );
     }
 
     if (!prediction.player.poolId || prediction.player.poolId !== prediction.game.poolId) {
@@ -106,10 +162,17 @@ export async function DELETE(
   { params }: { params: { id: string } }
 ) {
   try {
+    const { databasePool, hostPool } = await getPoolScopeFromHeaders(
+      request.headers
+    );
     const input = predictionDeleteSchema.parse(await readJson(request));
     const prediction = await loadPrediction(params.id, input.playerId);
 
-    if (!prediction) {
+    if (!databasePool) {
+      return fail(`Bolão ${hostPool.poolName} não encontrado.`, 404);
+    }
+
+    if (!prediction || prediction.game.poolId !== databasePool.id) {
       return fail("Palpite não encontrado para este jogador.", 404);
     }
 
@@ -119,6 +182,13 @@ export async function DELETE(
 
     if (isPredictionLocked(prediction.game)) {
       return fail("Apostas fechadas para este jogo.", 409);
+    }
+
+    if (prediction.player.poolId !== databasePool.id) {
+      return fail(
+        `Este WhatsApp não participa do bolão ${hostPool.poolName}.`,
+        409
+      );
     }
 
     if (!prediction.player.poolId || prediction.player.poolId !== prediction.game.poolId) {

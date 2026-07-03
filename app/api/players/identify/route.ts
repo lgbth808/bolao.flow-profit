@@ -6,6 +6,7 @@ import {
   normalizeWhatsapp
 } from "@/lib/phone";
 import { hashPlayerPin, isPlayerPinValid, normalizePlayerPin } from "@/lib/player-pin";
+import { getPoolScopeFromHeaders } from "@/lib/pool-scope";
 
 export const dynamic = "force-dynamic";
 
@@ -15,14 +16,30 @@ const identifySchema = z.object({
   pin: z.string().trim().min(4)
 });
 
+const playerIdentitySelect = {
+  id: true,
+  name: true,
+  whatsapp: true,
+  pinHash: true,
+  poolId: true,
+  pool: {
+    select: {
+      name: true
+    }
+  }
+} as const;
+
 export async function POST(request: Request) {
   try {
+    const { databasePool, hostPool } = await getPoolScopeFromHeaders(
+      request.headers
+    );
     const input = identifySchema.parse(await readJson(request));
     const whatsapp = normalizeWhatsapp(input.whatsapp);
     const pin = normalizePlayerPin(input.pin);
     const existing = await prisma.player.findUnique({
       where: { whatsapp },
-      include: { pool: true }
+      select: playerIdentitySelect
     });
 
     if (existing) {
@@ -30,12 +47,22 @@ export async function POST(request: Request) {
         return fail("Senha de 4 números incorreta para este WhatsApp.", 401);
       }
 
+      if (
+        existing.poolId &&
+        (!databasePool || existing.poolId !== databasePool.id)
+      ) {
+        return fail(
+          `Este WhatsApp já participa do bolão "${existing.pool?.name ?? "selecionado"}" e não pode acessar ${hostPool.poolName}.`,
+          409
+        );
+      }
+
       const player =
         existing.pinHash === ""
           ? await prisma.player.update({
               where: { id: existing.id },
               data: { pinHash: hashPlayerPin(pin) },
-              include: { pool: true }
+              select: playerIdentitySelect
             })
           : existing;
 
@@ -66,7 +93,7 @@ export async function POST(request: Request) {
         whatsapp,
         pinHash: hashPlayerPin(pin)
       },
-      include: { pool: true }
+      select: playerIdentitySelect
     });
 
     return ok(

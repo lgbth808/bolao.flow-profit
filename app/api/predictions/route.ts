@@ -4,6 +4,7 @@ import { isPlayerPinValid } from "@/lib/player-pin";
 import { recordPredictionAudit } from "@/lib/prediction-audit";
 import { isPredictionLocked } from "@/lib/pool-rules";
 import { prisma } from "@/lib/prisma";
+import { getPoolScopeFromHeaders } from "@/lib/pool-scope";
 import {
   sendPaymentPendingMessage,
   sendPredictionCreatedMessage,
@@ -20,20 +21,60 @@ const predictionSchema = z.object({
   opponentGoals: z.coerce.number().int().min(0).max(30)
 });
 
+const predictionPlayerSelect = {
+  id: true,
+  name: true,
+  whatsapp: true,
+  pinHash: true,
+  poolId: true,
+  pool: {
+    select: {
+      name: true
+    }
+  }
+} as const;
+
+const predictionGameSelect = {
+  id: true,
+  poolId: true,
+  opponent: true,
+  opponentFlag: true,
+  kickoffAt: true,
+  status: true,
+  pool: {
+    select: {
+      name: true
+    }
+  }
+} as const;
+
 export async function POST(request: Request) {
   try {
+    const { databasePool, hostPool } = await getPoolScopeFromHeaders(
+      request.headers
+    );
     const input = predictionSchema.parse(await readJson(request));
     const [player, game] = await Promise.all([
-      prisma.player.findUnique({ where: { id: input.playerId } }),
-      prisma.game.findUnique({ where: { id: input.gameId } })
+      prisma.player.findUnique({
+        where: { id: input.playerId },
+        select: predictionPlayerSelect
+      }),
+      prisma.game.findUnique({
+        where: { id: input.gameId },
+        select: predictionGameSelect
+      })
     ]);
+
+    if (!databasePool) {
+      return fail(`Bolão ${hostPool.poolName} não encontrado.`, 404);
+    }
 
     if (!player) {
       return fail("Jogador não encontrado.", 404);
     }
 
-    if (!game) {
-      return fail("Jogo não encontrado.", 404);
+    if (!game || game.poolId !== databasePool.id) {
+      return fail("Jogo não encontrado neste domínio.", 404);
     }
 
     if (!isPlayerPinValid(input.pin, player.pinHash)) {
@@ -46,6 +87,13 @@ export async function POST(request: Request) {
 
     if (!player.poolId) {
       return fail("Escolha um bolão antes de salvar palpites.", 409);
+    }
+
+    if (player.poolId !== databasePool.id) {
+      return fail(
+        `Este WhatsApp não participa do bolão ${hostPool.poolName}.`,
+        409
+      );
     }
 
     if (!game.poolId || game.poolId !== player.poolId) {

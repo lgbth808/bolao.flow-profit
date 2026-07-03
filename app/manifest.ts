@@ -1,10 +1,14 @@
 import type { MetadataRoute } from "next";
+import { headers } from "next/headers";
+import { getPoolByHeaders } from "@/lib/pool-host";
 
 export default function manifest(): MetadataRoute.Manifest {
+  const hostPool = getPoolByHeaders(headers());
+
   return {
-    name: "Bet Barão by d. Rosa",
-    short_name: "Bet Barão",
-    description: "O bolão da família Silva, agregados e amigos.",
+    name: hostPool.displayName,
+    short_name: hostPool.metadataShortName,
+    description: hostPool.metadataDescription,
     start_url: "/",
     display: "standalone",
     background_color: "#FFF0D6",
