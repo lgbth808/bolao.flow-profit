@@ -1177,6 +1177,7 @@ export function AdminPanel({ initialData }: { initialData: AdminPoolData }) {
                     body: JSON.stringify({
                       name: String(formData.get("eventName") ?? ""),
                       description: String(formData.get("eventDescription") ?? ""),
+                      logoUrl: String(formData.get("eventLogoUrl") ?? ""),
                       category: String(formData.get("eventCategory") ?? "ESPORTE"),
                       startsAt: String(formData.get("eventStartsAt") ?? ""),
                       endsAt: String(formData.get("eventEndsAt") ?? ""),
@@ -1198,11 +1199,19 @@ export function AdminPanel({ initialData }: { initialData: AdminPoolData }) {
                 <h3 className="text-base font-black text-ink">Evento global</h3>
 
                 <div className="mt-4 grid gap-3 md:grid-cols-2">
+                  <div className="rounded-lg border border-line bg-white/90 p-3 md:row-span-2">
+                    <span className="text-sm font-black text-ink">Logo do evento</span>
+                    <div className="mt-3 flex min-h-[9rem] items-center justify-center rounded-md border border-dashed border-line bg-mist/70 text-center text-xs font-semibold text-coal/55">
+                      Carregar logo/banner do evento
+                    </div>
+                    <TextInput name="eventLogoUrl" placeholder="/assets/events/world-cup-2026.png" />
+                  </div>
+
                   <Field label="Nome do evento">
                     <TextInput name="eventName" placeholder="Ex.: World Cup 2026" required />
                   </Field>
 
-                  <Field label="Categoria">
+                  <Field label="Tipo/Categoria do evento">
                     <SelectInput name="eventCategory" defaultValue="ESPORTE">
                       <option value="ESPORTE">Esporte</option>
                       <option value="POLITICA">Política</option>
