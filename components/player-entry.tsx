@@ -27,6 +27,32 @@ const PLAYER_STORAGE_KEY = "bolao-d-rosa-do-brassssillll-player";
 const SELECTED_POOL_STORAGE_KEY = "bolao-d-rosa-do-brassssillll-pool";
 const SWITCH_PLAYER_STORAGE_KEY = "bolao-d-rosa-switch-player";
 
+function LoginBrandMark({ hostPool }: { hostPool: PoolHostResolution }) {
+  if (hostPool.key === "amigos-sodoido") {
+    return (
+      <div className="flex h-[5.6rem] flex-col items-center justify-center rounded-lg border border-canary/70 bg-white/95 px-5 text-center shadow-sm">
+        <span className="text-[0.7rem] font-black uppercase text-field">
+          Bolão
+        </span>
+        <span className="text-xl font-black leading-tight text-ink">
+          Amigos SóDoido
+        </span>
+      </div>
+    );
+  }
+
+  return (
+    <Image
+      src="/brand/logos/logo_principal.png"
+      alt=""
+      width={252}
+      height={168}
+      className="h-[5.6rem] w-auto object-contain drop-shadow-sm"
+      priority
+    />
+  );
+}
+
 export function PlayerEntry({ hostPool }: { hostPool: PoolHostResolution }) {
   const [name, setName] = useState("");
   const [whatsapp, setWhatsapp] = useState(DEFAULT_WHATSAPP_PREFIX);
@@ -141,14 +167,7 @@ export function PlayerEntry({ hostPool }: { hostPool: PoolHostResolution }) {
         aria-hidden="true"
         className="pointer-events-none absolute inset-x-0 top-3 z-0 flex h-28 items-start justify-center overflow-hidden sm:hidden"
       >
-        <Image
-          src="/brand/logos/logo_principal.png"
-          alt=""
-          width={252}
-          height={168}
-          className="h-[5.6rem] w-auto object-contain drop-shadow-sm"
-          priority
-        />
+        <LoginBrandMark hostPool={hostPool} />
       </div>
 
       <section className="mx-auto flex w-full max-w-6xl justify-center sm:min-h-[calc(100vh-3rem)] sm:items-center lg:justify-end">

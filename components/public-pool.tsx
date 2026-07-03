@@ -33,11 +33,30 @@ const SWITCH_PLAYER_STORAGE_KEY = "bolao-d-rosa-switch-player";
 const PIX_NUMBER = "91 98258-5313";
 const PIX_OWNER = "Rosely Silva";
 
-function BrandIcon({ className = "h-10 w-10" }: { className?: string }) {
+function BrandIcon({
+  brandKey,
+  brandName,
+  className = "h-10 w-10"
+}: {
+  brandKey: PublicPoolData["brandKey"];
+  brandName: string;
+  className?: string;
+}) {
+  if (brandKey === "amigos-sodoido") {
+    return (
+      <span
+        aria-label={brandName}
+        className={`${className} flex shrink-0 items-center justify-center rounded-md border border-canary/70 bg-white text-xs font-black leading-none text-field shadow-sm`}
+      >
+        AS
+      </span>
+    );
+  }
+
   return (
     <Image
       src="/brand/logos/logo_simbolo.png"
-      alt="Bet Barão"
+      alt={brandName}
       width={56}
       height={56}
       className={`${className} shrink-0 rounded-md object-contain shadow-sm`}
@@ -664,6 +683,10 @@ export function PublicPool({ initialData }: { initialData: PublicPoolData }) {
   const selectedPixKey = selectedPool?.pixKey ?? PIX_NUMBER;
   const selectedPixOwner = selectedPool?.pixOwner ?? PIX_OWNER;
   const hasConfirmedPool = Boolean(player?.poolId);
+  const brandIcon = {
+    brandKey: data.brandKey,
+    brandName: data.brandName
+  };
 
   function predictionResultLabel(prediction: {
     brazilGoals: number;
@@ -706,14 +729,14 @@ export function PublicPool({ initialData }: { initialData: PublicPoolData }) {
         <section className="mx-auto max-w-3xl px-4 py-8">
           <div className="rounded-lg border border-line bg-white p-5 shadow-panel">
             <div className="flex items-center gap-3">
-              <BrandIcon className="h-14 w-14" />
+              <BrandIcon {...brandIcon} className="h-14 w-14" />
               <div>
                 <h2 className="text-xl font-semibold text-ink">
                   Entrar ou cadastrar
                 </h2>
                 <p className="mt-2 text-sm text-coal/70">
-                  A página de apostas é liberada apenas depois do login pelo
-                  WhatsApp.
+                  A página de apostas de {data.brandName} é liberada apenas
+                  depois do login pelo WhatsApp.
                 </p>
               </div>
             </div>
@@ -822,7 +845,7 @@ export function PublicPool({ initialData }: { initialData: PublicPoolData }) {
               <form onSubmit={handlePrediction} className="mt-5 grid gap-4">
                 {data.games.length === 0 ? (
                   <div className="flex items-center gap-3 rounded-md border border-line bg-mist px-3 py-3 text-sm text-coal/70">
-                    <BrandIcon />
+                    <BrandIcon {...brandIcon} />
                     <p>Nenhum jogo cadastrado neste bolão.</p>
                   </div>
                 ) : null}
@@ -1210,7 +1233,7 @@ export function PublicPool({ initialData }: { initialData: PublicPoolData }) {
 
           {message ? (
             <div className="mt-4 flex items-center gap-3 rounded-md border border-field/20 bg-field/5 px-3 py-2 text-sm font-semibold text-field">
-              <BrandIcon className="h-9 w-9" />
+              <BrandIcon {...brandIcon} className="h-9 w-9" />
               <p>{message}</p>
             </div>
           ) : null}
@@ -1235,7 +1258,7 @@ export function PublicPool({ initialData }: { initialData: PublicPoolData }) {
           <div className="mt-4 grid gap-3 md:grid-cols-2">
             {data.winners.length === 0 ? (
               <div className="flex items-center gap-3 rounded-md border border-line bg-mist px-3 py-4 text-sm text-coal/70">
-                <BrandIcon />
+                <BrandIcon {...brandIcon} />
                 <p>Nenhum pagamento de prêmio disponível ainda.</p>
               </div>
             ) : null}
@@ -1476,7 +1499,7 @@ export function PublicPool({ initialData }: { initialData: PublicPoolData }) {
           className="fixed inset-0 z-50 flex items-end justify-center bg-ink/45 px-4 py-5 backdrop-blur-sm sm:items-center"
         >
           <div className="w-full max-w-sm rounded-lg border border-line bg-white p-5 text-center shadow-panel">
-            <BrandIcon className="mx-auto mb-3 h-14 w-14" />
+            <BrandIcon {...brandIcon} className="mx-auto mb-3 h-14 w-14" />
             <h3 id="feedback-dialog-title" className="text-lg font-semibold text-ink">
               {feedbackMessage}
             </h3>

@@ -16,6 +16,7 @@ import { shouldRevealPublicScore, syncDueGameScores } from "./score-sync";
 import type { AdminPoolData, PublicGame, PublicPoolData } from "./types";
 import {
   type PoolHostResolution,
+  getPoolByHost,
   isAmigosPoolName,
   poolNameMatchesHost
 } from "./pool-host";
@@ -443,6 +444,8 @@ export async function getPublicPoolData(
   currentPlayerId?: string,
   options: PublicPoolDataOptions = {}
 ): Promise<PublicPoolData> {
+  const publicHostPool = options.hostPool ?? getPoolByHost();
+
   // Sincronização oportunista: quando a página/API é acessada, o backend
   // atualiza somente fixtures cadastrados, respeitando intervalo e janela.
   await syncDueGameScores();
@@ -709,6 +712,8 @@ export async function getPublicPoolData(
   });
 
   return {
+    brandKey: publicHostPool.key,
+    brandName: publicHostPool.displayName,
     pools: visiblePools.map((pool) => ({
       id: pool.id,
       name: pool.name,

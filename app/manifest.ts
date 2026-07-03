@@ -4,6 +4,9 @@ import { getPoolByHeaders } from "@/lib/pool-host";
 
 export default function manifest(): MetadataRoute.Manifest {
   const hostPool = getPoolByHeaders(headers());
+  const isAmigos = hostPool.key === "amigos-sodoido";
+  const iconUrl = isAmigos ? "/favicon.ico" : "/brand/icones/favicon.png";
+  const largeIconUrl = isAmigos ? "/favicon.ico" : "/brand/logos/logo_simbolo.png";
 
   return {
     name: hostPool.displayName,
@@ -15,14 +18,14 @@ export default function manifest(): MetadataRoute.Manifest {
     theme_color: "#0F3D2E",
     icons: [
       {
-        src: "/brand/icones/favicon.png",
+        src: iconUrl,
         sizes: "192x192",
-        type: "image/png"
+        type: isAmigos ? "image/svg+xml" : "image/png"
       },
       {
-        src: "/brand/logos/logo_simbolo.png",
+        src: largeIconUrl,
         sizes: "512x512",
-        type: "image/png"
+        type: isAmigos ? "image/svg+xml" : "image/png"
       }
     ]
   };

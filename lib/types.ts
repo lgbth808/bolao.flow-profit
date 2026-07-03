@@ -1,4 +1,5 @@
 import type { GameStatusValue } from "./pool-rules";
+import type { PoolDomainKey } from "./pool-host";
 
 export type PublicGame = {
   id: string;
@@ -94,6 +95,8 @@ export type PublicWinner = {
 };
 
 export type PublicPoolData = {
+  brandKey: PoolDomainKey;
+  brandName: string;
   pools: PublicPool[];
   selectedPoolId: string | null;
   currentPlayerFound: boolean;

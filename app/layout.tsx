@@ -5,6 +5,9 @@ import "./globals.css";
 
 export async function generateMetadata(): Promise<Metadata> {
   const hostPool = getPoolByHeaders(headers());
+  const isAmigos = hostPool.key === "amigos-sodoido";
+  const iconUrl = isAmigos ? "/favicon.ico" : "/brand/icones/favicon.png";
+  const largeIconUrl = isAmigos ? "/favicon.ico" : "/brand/logos/logo_simbolo.png";
 
   return {
     metadataBase: new URL(hostPool.siteUrl),
@@ -13,11 +16,11 @@ export async function generateMetadata(): Promise<Metadata> {
     description: hostPool.metadataDescription,
     icons: {
       icon: [
-        { url: "/brand/icones/favicon.png", type: "image/png" },
-        { url: "/brand/logos/logo_simbolo.png", type: "image/png" }
+        { url: iconUrl, type: isAmigos ? "image/svg+xml" : "image/png" },
+        { url: largeIconUrl, type: isAmigos ? "image/svg+xml" : "image/png" }
       ],
-      apple: [{ url: "/brand/logos/logo_simbolo.png", type: "image/png" }],
-      shortcut: "/brand/icones/favicon.png"
+      apple: [{ url: largeIconUrl, type: isAmigos ? "image/svg+xml" : "image/png" }],
+      shortcut: iconUrl
     },
     manifest: "/manifest.webmanifest",
     openGraph: {
