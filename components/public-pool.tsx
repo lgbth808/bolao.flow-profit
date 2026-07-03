@@ -774,7 +774,7 @@ export function PublicPool({ initialData }: { initialData: PublicPoolData }) {
           <div className="mt-5 grid gap-3">
             <div className="rounded-lg border border-field/20 bg-gradient-to-r from-field/10 via-white to-canary/20 p-3 shadow-sm sm:col-span-2">
               <label className="grid gap-2 text-sm font-semibold text-coal">
-                <span>Selecione o bolão</span>
+                <span>Escolha sua comunidade</span>
                 <div className="relative">
                   <select
                     value={selectedPoolId}
@@ -809,8 +809,8 @@ export function PublicPool({ initialData }: { initialData: PublicPoolData }) {
             {player && !player.poolId ? (
               <div className="rounded-md border border-canary/30 bg-canary/15 px-3 py-3">
                 <p className="text-sm font-semibold text-ink">
-                  Escolha o bolão que deseja participar. Depois de confirmar,
-                  este WhatsApp ficará vinculado a apenas esse bolão.
+                  Selecione a comunidade que deseja acessar. Você poderá
+                  participar de mais de uma comunidade.
                 </p>
                 <button
                   type="button"
@@ -818,7 +818,7 @@ export function PublicPool({ initialData }: { initialData: PublicPoolData }) {
                   onClick={choosePool}
                   className="mt-3 h-10 rounded-md bg-field px-4 text-sm font-semibold text-white transition hover:bg-field/90 disabled:bg-coal/30"
                 >
-                  Participar deste bolão
+                  Acessar comunidade
                 </button>
               </div>
             ) : null}
