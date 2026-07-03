@@ -28,35 +28,20 @@ const SELECTED_POOL_STORAGE_KEY = "bolao-d-rosa-do-brassssillll-pool";
 const SWITCH_PLAYER_STORAGE_KEY = "bolao-d-rosa-switch-player";
 
 function LoginBrandMark({ hostPool }: { hostPool: PoolHostResolution }) {
-  if (hostPool.key === "amigos-sodoido") {
-    return (
-      <div className="flex h-[6rem] flex-col items-center justify-center rounded-xl border border-canary/70 bg-white/95 px-6 text-center shadow-sm">
-        <span className="text-3xl font-black leading-none text-ink">
-          BET
-        </span>
-        <span className="mt-1 text-sm font-black uppercase tracking-[0.12em] text-field">
-          Bolão dos Amigos
-        </span>
-      </div>
-    );
-  }
+  const isAmigos = hostPool.key === "amigos-sodoido";
+  const logoSrc = isAmigos
+    ? "/assets/brand/sodoidos/logo/vertical/logo-sodoidos-vertical-v3.png"
+    : "/brand/logos/logo_principal.png";
+  const logoAlt = isAmigos ? "Bet Amigos SóDoidos" : "Bet Barão by d. Rosa";
 
   return (
-    <div className="relative h-[7rem] w-[18rem] max-w-[82vw]">
+    <div className="relative h-[8.5rem] w-[8.5rem] max-w-[60vw]">
       <Image
-        src={
-          hostPool.key === "amigos-sodoido"
-            ? "/assets/brand/sodoidos/logo/vertical/COLOQUE_O_NOME_EXATO_DO_ARQUIVO"
-            : "/brand/logos/logo_texto.png"
-        }
-        alt={
-          hostPool.key === "amigos-sodoido"
-            ? "Bet Amigos SóDoidos"
-            : "Bet Barão by d. Rosa"
-        }
+        src={logoSrc}
+        alt={logoAlt}
         fill
         priority
-        sizes="18rem"
+        sizes="8.5rem"
         className="object-contain"
       />
     </div>
