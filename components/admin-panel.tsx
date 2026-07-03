@@ -55,7 +55,7 @@ type WhatsappConfigForm = {
 };
 
 type AdminSection =
-  | "pools"
+  | "communities"
   | "api"
   | "whatsapp"
   | "games"
@@ -782,7 +782,7 @@ export function AdminPanel({ initialData }: { initialData: AdminPoolData }) {
         pixKey: String(formData.get("pixKey") ?? ""),
         pixOwner: String(formData.get("pixOwner") ?? "")
       },
-      "Bolão cadastrado."
+      "Comunidade cadastrada."
     );
     event.currentTarget.reset();
     setActiveModal(null);
@@ -803,7 +803,7 @@ export function AdminPanel({ initialData }: { initialData: AdminPoolData }) {
         pixKey: String(formData.get("pixKey") ?? ""),
         pixOwner: String(formData.get("pixOwner") ?? "")
       },
-      "Bolão atualizado."
+      "Comunidade atualizada."
     );
   }
 
@@ -820,7 +820,7 @@ export function AdminPanel({ initialData }: { initialData: AdminPoolData }) {
       `/api/admin/pools/${poolId}`,
       "DELETE",
       undefined,
-      "Bolão excluído."
+      "Comunidade excluída."
     );
   }
 
@@ -1044,10 +1044,10 @@ export function AdminPanel({ initialData }: { initialData: AdminPoolData }) {
         </div>
         <nav className="mx-auto flex max-w-7xl gap-2 overflow-x-auto px-4 pb-4 text-sm font-semibold lg:px-6">
           {[
-            ["pools", "Bolões"],
+            ["communities", "Comunidades"],
             ["api", "API-Football"],
             ["whatsapp", "WhatsApp"],
-            ["games", "Jogos"],
+            ["games", "Disputas"],
             ["players", "Palpiteiros"],
             ["finance", "Financeiro"],
             ["predictions", "Palpites"],
@@ -1083,7 +1083,7 @@ export function AdminPanel({ initialData }: { initialData: AdminPoolData }) {
               onClick={() => setActiveModal("pool")}
               className="h-11 rounded-md bg-field px-4 text-sm font-semibold text-white transition hover:bg-field/90 disabled:bg-coal/30"
             >
-              Cadastrar bolão
+              Cadastrar comunidade
             </button>
 
           <div className="mt-5 grid gap-3">
@@ -1311,7 +1311,7 @@ export function AdminPanel({ initialData }: { initialData: AdminPoolData }) {
               quando se usa texto como league=World Cup 2026 ou team=BRAZIL.
             </p>
             <form onSubmit={handleSearchFixtures} className="mt-4 grid gap-3 md:grid-cols-2">
-              <Field label="Bolão onde o jogo será criado">
+              <Field label="Comunidade onde a disputa será criada">
                 <SelectInput
                   value={fixturePoolId}
                   onChange={(event) => setFixturePoolId(event.target.value)}
@@ -1644,7 +1644,7 @@ export function AdminPanel({ initialData }: { initialData: AdminPoolData }) {
         {activeSection === "games" ? (
         <section id="admin-jogos" className="rounded-lg border border-line bg-white p-5 shadow-panel lg:col-span-2">
           <div className="flex flex-col gap-1">
-            <h2 className="text-xl font-semibold text-ink">Jogos</h2>
+            <h2 className="text-xl font-semibold text-ink">Disputas</h2>
             <p className="text-sm text-coal/70">
               Editar dados, inserir placar real e finalizar manualmente.
             </p>
@@ -1655,7 +1655,7 @@ export function AdminPanel({ initialData }: { initialData: AdminPoolData }) {
             onClick={openGameModal}
             className="mt-5 h-11 rounded-md bg-field px-4 text-sm font-semibold text-white transition hover:bg-field/90 disabled:bg-coal/30"
           >
-            Cadastrar jogo
+            Cadastrar disputa
           </button>
 
           <div className="mt-5 grid gap-4">
@@ -1988,7 +1988,7 @@ export function AdminPanel({ initialData }: { initialData: AdminPoolData }) {
             {[
               ["PENDENCIAS", "Pendências"],
               ["NOME", "Nome"],
-              ["BOLAO", "Bolão"],
+              ["BOLAO", "Comunidade"],
               ["MOVIMENTO", "Movimentação"]
             ].map(([value, label]) => (
               <button
@@ -2070,7 +2070,7 @@ export function AdminPanel({ initialData }: { initialData: AdminPoolData }) {
                         required
                       />
                     </Field>
-                    <Field label="Bolão">
+                    <Field label="Comunidade">
                       <TextInput
                         value={player.poolName ?? "Ainda sem bolão"}
                         readOnly
@@ -2520,7 +2520,7 @@ export function AdminPanel({ initialData }: { initialData: AdminPoolData }) {
             <div className="flex items-start justify-between gap-4">
               <div>
                 <h2 className="text-xl font-semibold text-ink">
-                  {activeModal === "pool" ? "Cadastrar bolão" : "Cadastrar jogo"}
+                  {activeModal === "pool" ? "Cadastrar comunidade" : "Cadastrar disputa"}
                 </h2>
                 <p className="mt-1 text-sm text-coal/70">
                   {activeModal === "pool"
@@ -2577,7 +2577,7 @@ export function AdminPanel({ initialData }: { initialData: AdminPoolData }) {
 
             {activeModal === "game" ? (
               <form onSubmit={handleCreateGame} className="mt-5 grid gap-3 md:grid-cols-2">
-                <Field label="Bolão">
+                <Field label="Comunidade">
                   <SelectInput name="poolId" required>
                     {data.adminPools.length === 0 ? (
                       <option value="">Cadastre um bolão primeiro</option>
