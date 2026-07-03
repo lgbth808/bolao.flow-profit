@@ -31,6 +31,8 @@ model Pool {
   players   Player[]
   games     Game[]
   events    Event[]
+  eventCommunities EventCommunity[]
+  contestCommunities ContestCommunity[]
   createdAt DateTime @default(now())
   updatedAt DateTime @updatedAt
 }
@@ -47,12 +49,59 @@ model Event {
   status      String   @default("ATIVO")
   pool        Pool?    @relation(fields: [poolId], references: [id], onDelete: SetNull)
   games       Game[]
+  eventCommunities EventCommunity[]
   createdAt   DateTime @default(now())
   updatedAt   DateTime @updatedAt
 
   @@index([poolId])
   @@index([status])
   @@index([category])
+}
+
+
+model EventCommunity {
+  id                    String   @id @default(cuid())
+  eventId               String
+  poolId                String
+  financialOwnerName    String?
+  pixKey                String?
+  defaultEntryFee       Decimal?
+  defaultPrizeRule      String?
+  status                String   @default("ATIVO")
+  event                 Event    @relation(fields: [eventId], references: [id], onDelete: Cascade)
+  pool                  Pool     @relation(fields: [poolId], references: [id], onDelete: Cascade)
+  contestCommunities    ContestCommunity[]
+  createdAt             DateTime @default(now())
+  updatedAt             DateTime @updatedAt
+
+  @@unique([eventId, poolId])
+  @@index([poolId])
+  @@index([status])
+}
+
+model ContestCommunity {
+  id                    String   @id @default(cuid())
+  gameId                String
+  poolId                String
+  eventCommunityId      String?
+  entryFee              Decimal?
+  pixKey                String?
+  financialOwnerName    String?
+  prizeRule             String?
+  rankingEnabled        Boolean  @default(true)
+  opensAt               DateTime?
+  closesAt              DateTime?
+  status                String   @default("ATIVO")
+  game                  Game     @relation(fields: [gameId], references: [id], onDelete: Cascade)
+  pool                  Pool     @relation(fields: [poolId], references: [id], onDelete: Cascade)
+  eventCommunity        EventCommunity? @relation(fields: [eventCommunityId], references: [id], onDelete: SetNull)
+  createdAt             DateTime @default(now())
+  updatedAt             DateTime @updatedAt
+
+  @@unique([gameId, poolId])
+  @@index([poolId])
+  @@index([eventCommunityId])
+  @@index([status])
 }
 
 model Game {
@@ -88,6 +137,7 @@ model Game {
   pool                        Pool?        @relation(fields: [poolId], references: [id], onDelete: SetNull)
   event                       Event?       @relation(fields: [eventId], references: [id], onDelete: SetNull)
   predictions                 Prediction[]
+  contestCommunities          ContestCommunity[]
   createdAt                   DateTime     @default(now())
   updatedAt                   DateTime     @updatedAt
 
