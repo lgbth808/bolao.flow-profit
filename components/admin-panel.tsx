@@ -56,6 +56,8 @@ type WhatsappConfigForm = {
 
 type AdminSection =
   | "communities"
+  | "events"
+  | "contestTypes"
   | "api"
   | "whatsapp"
   | "games"
@@ -1044,7 +1046,7 @@ export function AdminPanel({ initialData }: { initialData: AdminPoolData }) {
         </div>
         <nav className="mx-auto grid max-w-7xl gap-3 overflow-x-auto px-4 pb-4 text-sm font-semibold lg:px-6">
           {[
-            ["Estrutura", [["communities", "Comunidades"], ["games", "Disputas"]]],
+            ["Estrutura", [["communities", "Comunidades"], ["events", "Eventos"], ["games", "Disputas"], ["contestTypes", "Tipos"]]],
             ["Operação", [["players", "Palpiteiros"], ["predictions", "Palpites"]]],
             ["Financeiro", [["finance", "Financeiro"]]],
             ["Auditoria", [["audit", "Auditoria"]]],
@@ -1141,6 +1143,30 @@ export function AdminPanel({ initialData }: { initialData: AdminPoolData }) {
             ))}
           </div>
         </section>
+        ) : null}
+
+        {activeSection === "events" ? (
+          <section id="admin-eventos" className="rounded-lg border border-line bg-white p-5 shadow-panel lg:col-span-2">
+            <h2 className="text-xl font-semibold text-ink">Eventos</h2>
+            <p className="mt-1 text-sm text-coal/70">
+              Cadastre eventos dentro de cada comunidade, como World Cup 2026, Brasileirão 2026, Olimpíadas LA28 ou eleições.
+            </p>
+            <div className="mt-5 rounded-md border border-dashed border-line bg-mist/60 p-4 text-sm text-coal/70">
+              Estrutura criada. Próximo passo: formulário de criação, edição e vínculo com Disputas.
+            </div>
+          </section>
+        ) : null}
+
+        {activeSection === "contestTypes" ? (
+          <section id="admin-tipos-disputa" className="rounded-lg border border-line bg-white p-5 shadow-panel lg:col-span-2">
+            <h2 className="text-xl font-semibold text-ink">Tipos de disputa</h2>
+            <p className="mt-1 text-sm text-coal/70">
+              Categorias genéricas para futebol, corrida, atletismo, política, predição e outros formatos.
+            </p>
+            <div className="mt-5 rounded-md border border-dashed border-line bg-mist/60 p-4 text-sm text-coal/70">
+              Estrutura visual criada. Próximo passo: cadastro de tipos.
+            </div>
+          </section>
         ) : null}
 
         {activeSection === "api" ? (
