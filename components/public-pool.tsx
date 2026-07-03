@@ -714,6 +714,24 @@ export function PublicPool({ initialData }: { initialData: PublicPoolData }) {
       : "Não premiado";
   }
 
+  const communityOptions =
+    data.availableCommunities.length > 0
+      ? data.availableCommunities
+      : data.pools.map((pool) => ({
+          brandKey: data.brandKey,
+          brandName: data.brandName,
+          poolId: pool.id,
+          poolName: pool.name
+        }));
+
+  const shouldShowCommunityChooser =
+    communityOptions.length > 1 || Boolean(player && !player.poolId);
+
+  const communityLogoPath = (brandKey: string) =>
+    brandKey === "amigos-sodoido"
+      ? "/assets/brand/sodoidos/logo/vertical/logo-sodoidos-vertical-v3.png"
+      : "/brand/logos/logo_principal.png";
+
   return (
     <main
       className="public-brand-bg min-h-screen bg-fixed"
@@ -772,30 +790,54 @@ export function PublicPool({ initialData }: { initialData: PublicPoolData }) {
           </div>
 
           <div className="mt-5 grid gap-3">
-            <div className="rounded-lg border border-field/20 bg-gradient-to-r from-field/10 via-white to-canary/20 p-3 shadow-sm sm:col-span-2">
-              <label className="grid gap-2 text-sm font-semibold text-coal">
-                <span>Escolha sua comunidade</span>
-                <div className="relative">
-                  <select
-                    value={selectedPoolId}
-                    onChange={(event) => handlePoolChange(event.target.value)}
-                    className="h-12 w-full appearance-none rounded-md border border-field/20 bg-white/95 px-3 pr-10 text-sm font-semibold text-ink shadow-sm outline-none transition focus:border-field focus:ring-2 focus:ring-field/15"
-                  >
-                    {data.pools.length === 0 ? (
-                      <option value="">Nenhum bolão cadastrado</option>
-                    ) : null}
-                    {data.pools.map((pool) => (
-                      <option key={pool.id} value={pool.id}>
-                        {pool.name}
-                      </option>
-                    ))}
-                  </select>
-                  <span className="pointer-events-none absolute right-3 top-1/2 -translate-y-1/2 text-lg font-semibold text-field">
-                    ˅
+            {shouldShowCommunityChooser ? (
+              <div className="rounded-lg border border-field/20 bg-gradient-to-r from-field/10 via-white to-canary/20 p-3 shadow-sm sm:col-span-2">
+                <div className="grid gap-3">
+                  <span className="text-sm font-semibold text-coal">
+                    Escolha sua comunidade
                   </span>
+
+                  {communityOptions.length === 0 ? (
+                    <div className="rounded-md border border-line bg-white/90 px-3 py-3 text-sm font-semibold text-coal/70">
+                      Nenhuma comunidade cadastrada para este WhatsApp.
+                    </div>
+                  ) : (
+                    <div className="grid gap-3 sm:grid-cols-2">
+                      {communityOptions.map((community) => {
+                        const isSelected = selectedPoolId === community.poolId;
+
+                        return (
+                          <button
+                            key={community.poolId}
+                            type="button"
+                            onClick={() => handlePoolChange(community.poolId)}
+                            className={`flex min-h-[8.5rem] flex-col items-center justify-center rounded-lg border bg-white/95 px-4 py-4 text-center shadow-sm transition hover:-translate-y-0.5 hover:border-field hover:shadow-panel ${
+                              isSelected
+                                ? "border-field ring-2 ring-field/20"
+                                : "border-line"
+                            }`}
+                          >
+                            <span className="relative block h-20 w-20">
+                              <img
+                                src={communityLogoPath(community.brandKey)}
+                                alt={community.brandName}
+                                className="h-full w-full object-contain"
+                              />
+                            </span>
+                            <span className="mt-3 text-sm font-black uppercase tracking-[0.08em] text-ink">
+                              {community.brandName}
+                            </span>
+                            <span className="mt-1 text-xs font-semibold text-coal/60">
+                              {community.poolName}
+                            </span>
+                          </button>
+                        );
+                      })}
+                    </div>
+                  )}
                 </div>
-              </label>
-            </div>
+              </div>
+            ) : null}
 
             {hasLoadedSavedPlayer && !player ? (
               <div className="rounded-md border border-canary/30 bg-canary/15 px-3 py-2 text-sm font-semibold text-ink">
