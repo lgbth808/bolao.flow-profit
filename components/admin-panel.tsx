@@ -2245,7 +2245,9 @@ export function AdminPanel({ initialData }: { initialData: AdminPoolData }) {
                       {entry.gameLabel}
                     </td>
                     <td className="border-b border-line px-3 py-3 text-coal/75">
-                      {entry.predictionLabel}
+                      <span className="inline-flex rounded-md bg-mist px-2.5 py-1 text-xs font-semibold text-coal/50 blur-[1.5px]">
+                        Palpite oculto
+                      </span>
                     </td>
                     <td className="border-b border-line px-3 py-3 font-semibold text-field">
                       {entry.amountFormatted}
@@ -2279,8 +2281,7 @@ export function AdminPanel({ initialData }: { initialData: AdminPoolData }) {
             </table>
           </div>
           <p className="mt-3 text-xs font-semibold text-coal/60">
-            Palpite com * está aguardando confirmação de pagamento e não entra
-            no prêmio até a baixa.
+            Os palpites ficam ocultos nesta aba. Use Auditoria para abrir detalhes por palpiteiro.
           </p>
         </section>
         ) : null}
@@ -2290,7 +2291,7 @@ export function AdminPanel({ initialData }: { initialData: AdminPoolData }) {
           <div className="flex flex-col gap-1">
             <h2 className="text-xl font-semibold text-ink">Todos os palpites</h2>
             <p className="text-sm text-coal/70">
-              Visão administrativa sem mascaramento nem ocultação.
+              Visão operacional com palpites embaçados. Abra os detalhes completos pela aba Auditoria.
             </p>
           </div>
 
@@ -2393,7 +2394,9 @@ export function AdminPanel({ initialData }: { initialData: AdminPoolData }) {
                     </td>
                     <td className="border-b border-line px-3 py-3">
                       <span className="rounded-md bg-field/10 px-2.5 py-1 text-xs font-semibold text-field">
-                        {prediction.predictionLabel}
+                        <span className="inline-flex rounded-md bg-mist px-2.5 py-1 text-xs font-semibold text-coal/50 blur-[1.5px]">
+                        Palpite oculto
+                      </span>
                       </span>
                     </td>
                     <td className="border-b border-line px-3 py-3">
