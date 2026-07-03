@@ -779,8 +779,7 @@ export function PublicPool({ initialData }: { initialData: PublicPoolData }) {
                   <select
                     value={selectedPoolId}
                     onChange={(event) => handlePoolChange(event.target.value)}
-                    disabled={Boolean(player?.poolId)}
-                    className="h-12 w-full appearance-none rounded-md border border-field/20 bg-white/95 px-3 pr-10 text-sm font-semibold text-ink shadow-sm outline-none transition focus:border-field focus:ring-2 focus:ring-field/15 disabled:bg-mist disabled:text-coal/70"
+                    className="h-12 w-full appearance-none rounded-md border border-field/20 bg-white/95 px-3 pr-10 text-sm font-semibold text-ink shadow-sm outline-none transition focus:border-field focus:ring-2 focus:ring-field/15"
                   >
                     {data.pools.length === 0 ? (
                       <option value="">Nenhum bolão cadastrado</option>
