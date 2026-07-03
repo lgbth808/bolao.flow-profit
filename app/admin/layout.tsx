@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 
 export const metadata: Metadata = {
-  title: "Admin Bet.Flow"
+  title: "Admin bet.flow"
 };
 
 export default function AdminLayout({

@@ -731,7 +731,7 @@ export async function getPublicPoolData(
         brandKey: isAmigosCommunity
           ? ("amigos-sodoido" as const)
           : ("familia-silva" as const),
-        brandName: isAmigosCommunity ? "Bet Amigos SóDoidos" : "Bet Barão",
+        brandName: isAmigosCommunity ? "bet Amigos SóDoidos" : "bet Barão",
         poolId: communityPlayer.poolId as string,
         poolName: communityPlayer.pool?.name ?? "Comunidade"
       };

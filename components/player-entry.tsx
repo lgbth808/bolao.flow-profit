@@ -32,7 +32,7 @@ function LoginBrandMark({ hostPool }: { hostPool: PoolHostResolution }) {
   const logoSrc = isAmigos
     ? "/assets/brand/sodoidos/logo/vertical/logo-sodoidos-vertical-v3.png"
     : "/brand/logos/logo_principal.png";
-  const logoAlt = isAmigos ? "Bet Amigos SóDoidos" : "Bet Barão by d. Rosa";
+  const logoAlt = isAmigos ? "bet Amigos SóDoidos" : "bet Barão by d. Rosa";
 
   return (
     <div className="relative h-[8.5rem] w-[8.5rem] max-w-[60vw]">
@@ -167,7 +167,7 @@ export function PlayerEntry({ hostPool }: { hostPool: PoolHostResolution }) {
               <LoginBrandMark hostPool={hostPool} />
             </div>
             <p className="text-[0.68rem] font-black uppercase leading-tight text-field sm:text-xs">
-              {hostPool.key === "amigos-sodoido" ? "BET — BOLÃO DOS AMIGOS" : hostPool.loginEyebrow}
+              {hostPool.key === "amigos-sodoido" ? "bet — Bolão dos Amigos" : hostPool.loginEyebrow}
             </p>
             <h1 className="mt-2 text-2xl font-black leading-tight text-ink sm:text-4xl">
               Acesso do palpiteiro

@@ -1014,7 +1014,7 @@ export function AdminPanel({ initialData }: { initialData: AdminPoolData }) {
           <div className="grid justify-items-center gap-3">
             <Image
               src="/brand/logos/logo_principal.png"
-              alt="Bet Barão by d. Rosa"
+              alt="bet Barão by d. Rosa"
               width={220}
               height={220}
               className="h-24 w-auto object-contain sm:h-28"
@@ -2753,7 +2753,7 @@ export function AdminPanel({ initialData }: { initialData: AdminPoolData }) {
                 <Field label="Nome do bolão">
                   <TextInput
                     name="name"
-                    placeholder="Bet Barão by d. Rosa"
+                    placeholder="bet Barão by d. Rosa"
                     required
                   />
                 </Field>
