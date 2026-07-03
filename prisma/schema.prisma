@@ -30,13 +30,35 @@ model Pool {
   pixOwner  String   @default("Rosely Silva")
   players   Player[]
   games     Game[]
+  events    Event[]
   createdAt DateTime @default(now())
   updatedAt DateTime @updatedAt
+}
+
+
+model Event {
+  id          String   @id @default(cuid())
+  poolId      String?
+  name        String
+  description String?
+  category    String   @default("ESPORTE")
+  startsAt    DateTime?
+  endsAt      DateTime?
+  status      String   @default("ATIVO")
+  pool        Pool?    @relation(fields: [poolId], references: [id], onDelete: SetNull)
+  games       Game[]
+  createdAt   DateTime @default(now())
+  updatedAt   DateTime @updatedAt
+
+  @@index([poolId])
+  @@index([status])
+  @@index([category])
 }
 
 model Game {
   id                          String       @id @default(cuid())
   poolId                      String?
+  eventId                     String?
   opponent                    String
   opponentFlag                String       @default("🏁")
   phase                       String
@@ -64,11 +86,13 @@ model Game {
   newGameWhatsappSentAt       DateTime?
   hidePredictionsUntilLocked  Boolean      @default(true)
   pool                        Pool?        @relation(fields: [poolId], references: [id], onDelete: SetNull)
+  event                       Event?       @relation(fields: [eventId], references: [id], onDelete: SetNull)
   predictions                 Prediction[]
   createdAt                   DateTime     @default(now())
   updatedAt                   DateTime     @updatedAt
 
   @@index([poolId])
+  @@index([eventId])
 }
 
 model Prediction {
