@@ -43,6 +43,7 @@ model Event {
   poolId      String?
   name        String
   description String?
+  logoUrl     String?
   category    String   @default("ESPORTE")
   startsAt    DateTime?
   endsAt      DateTime?

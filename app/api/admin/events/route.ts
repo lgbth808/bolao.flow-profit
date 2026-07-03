@@ -17,6 +17,7 @@ const communitySchema = z.object({
 const eventSchema = z.object({
   name: z.string().min(2, "Informe o nome do evento."),
   description: z.string().optional(),
+  logoUrl: z.string().optional(),
   category: z.string().default("ESPORTE"),
   startsAt: z.string().optional(),
   endsAt: z.string().optional(),
@@ -61,6 +62,7 @@ export async function POST(request: Request) {
       data: {
         name: input.name.trim(),
         description: input.description?.trim() || null,
+        logoUrl: input.logoUrl?.trim() || null,
         category: input.category.trim().toUpperCase(),
         startsAt: input.startsAt ? new Date(input.startsAt) : null,
         endsAt: input.endsAt ? new Date(input.endsAt) : null,
