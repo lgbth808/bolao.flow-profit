@@ -1697,7 +1697,7 @@ export function AdminPanel({ initialData }: { initialData: AdminPoolData }) {
                 className="mt-4"
               >
                 <div className="grid gap-3 md:grid-cols-2">
-                  <Field label="Bolão">
+                  <Field label="Exibir em qual bolão">
                     <SelectInput name="poolId" defaultValue={game.poolId ?? ""}>
                       <option value="">Sem bolão</option>
                       {data.adminPools.map((pool) => (
@@ -1961,7 +1961,7 @@ export function AdminPanel({ initialData }: { initialData: AdminPoolData }) {
                 showCountryHint={false}
               />
             </Field>
-            <Field label="Bolão">
+            <Field label="Exibir em qual bolão">
               <SelectInput name="poolId" required>
                 {data.adminPools.length === 0 ? (
                   <option value="">Cadastre um bolão primeiro</option>
