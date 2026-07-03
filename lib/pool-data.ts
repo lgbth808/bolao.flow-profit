@@ -711,6 +711,32 @@ export async function getPublicPoolData(
     } as const;
   });
 
+  const communityPlayers = currentPlayer?.whatsapp
+    ? await prisma.player.findMany({
+        where: {
+          whatsapp: currentPlayer.whatsapp,
+          poolId: { not: null }
+        },
+        include: { pool: true },
+        orderBy: { createdAt: "asc" }
+      })
+    : [];
+
+  const availableCommunities = communityPlayers
+    .filter((communityPlayer) => communityPlayer.poolId && communityPlayer.pool)
+    .map((communityPlayer) => {
+      const isAmigosCommunity = isAmigosPoolName(communityPlayer.pool?.name);
+
+      return {
+        brandKey: isAmigosCommunity
+          ? ("amigos-sodoido" as const)
+          : ("familia-silva" as const),
+        brandName: isAmigosCommunity ? "Bet Amigos SóDoidos" : "Bet Barão",
+        poolId: communityPlayer.poolId as string,
+        poolName: communityPlayer.pool?.name ?? "Comunidade"
+      };
+    });
+
   return {
     brandKey: publicHostPool.key,
     brandName: publicHostPool.displayName,
@@ -724,6 +750,7 @@ export async function getPublicPoolData(
     currentPlayerFound: currentPlayerId ? Boolean(scopedCurrentPlayer) : false,
     currentPlayerPoolId: scopedCurrentPlayer?.poolId ?? null,
     currentPlayerPoolName: scopedCurrentPlayer?.pool?.name ?? null,
+    availableCommunities,
     games: publicGames,
     players: publicPlayers,
     totalAmount: totalPrizeAmount,

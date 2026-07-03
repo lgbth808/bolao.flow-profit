@@ -94,6 +94,13 @@ export type PublicWinner = {
   status: "PENDING_SCORE" | "NO_WINNER" | "HAS_WINNER";
 };
 
+export type AvailableCommunity = {
+  brandKey: PoolDomainKey;
+  brandName: string;
+  poolId: string;
+  poolName: string;
+};
+
 export type PublicPoolData = {
   brandKey: PoolDomainKey;
   brandName: string;
@@ -102,6 +109,7 @@ export type PublicPoolData = {
   currentPlayerFound: boolean;
   currentPlayerPoolId: string | null;
   currentPlayerPoolName: string | null;
+  availableCommunities: AvailableCommunity[];
   games: PublicGame[];
   players: PublicPlayer[];
   totalAmount: number;
