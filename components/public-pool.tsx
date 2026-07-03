@@ -548,7 +548,8 @@ export function PublicPool({ initialData }: { initialData: PublicPoolData }) {
     }
   }
 
-  function choosePool() {
+  function choosePool(poolIdOverride?: string) {
+    const targetPoolId = poolIdOverride ?? selectedPoolId;
     if (!player || !selectedPoolId) {
       setError("Entre com seu jogador e selecione um bolão.");
       return;
@@ -812,7 +813,7 @@ export function PublicPool({ initialData }: { initialData: PublicPoolData }) {
                             type="button"
                             onClick={() => {
                               handlePoolChange(community.poolId);
-                              window.setTimeout(() => choosePool(), 0);
+                              window.setTimeout(() => choosePool(community.poolId), 0);
                             }}
                             className={`flex min-h-[9rem] flex-col items-center justify-center rounded-lg border bg-white/95 px-4 py-4 text-center shadow-sm transition hover:-translate-y-0.5 hover:border-field hover:shadow-panel ${
                               isSelected
@@ -854,7 +855,7 @@ export function PublicPool({ initialData }: { initialData: PublicPoolData }) {
                 <button
                   type="button"
                   disabled={isBusy || !selectedPoolId}
-                  onClick={choosePool}
+                  onClick={() => choosePool()}
                   className="mt-3 h-10 rounded-md bg-field px-4 text-sm font-semibold text-white transition hover:bg-field/90 disabled:bg-coal/30"
                 >
                   Acessar comunidade
