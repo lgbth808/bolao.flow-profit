@@ -1050,7 +1050,8 @@ export function AdminPanel({ initialData }: { initialData: AdminPoolData }) {
             ["Operação", [["players", "Palpiteiros"], ["predictions", "Palpites"]]],
             ["Financeiro", [["finance", "Financeiro"]]],
             ["Auditoria", [["audit", "Auditoria"]]],
-            ["Integrações", [["api", "API-Football"], ["whatsapp", "WhatsApp"]]]
+            ["Comunicação", [["whatsapp", "WhatsApp"]]],
+            ["Integrações", [["api", "API-Football"]]]
           ].map(([group, items]) => (
             <div key={group as string} className="flex shrink-0 items-center gap-2">
               <span className="rounded-md bg-white/80 px-2 py-1 text-xs font-black uppercase tracking-[0.08em] text-coal/55">
