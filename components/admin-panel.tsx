@@ -337,6 +337,25 @@ function statusBadgeStyle(status?: string | null) {
   }
 }
 
+async function uploadCommunityLogo(poolId: string, file: File) {
+  const formData = new FormData();
+  formData.append("poolId", poolId);
+  formData.append("file", file);
+
+  const payload = await readApi(
+    await fetch("/api/admin/uploads/community-logo", {
+      method: "POST",
+      body: formData
+    })
+  ) as { logoUrl?: string };
+
+  if (!payload.logoUrl) {
+    throw new Error("Upload não retornou logoUrl.");
+  }
+
+  return payload.logoUrl;
+}
+
 export function AdminPanel({ initialData }: { initialData: AdminPoolData }) {
   const [data, setData] = useState(initialData);
   const [activeSection, setActiveSection] = useState<AdminSection>("communities");
@@ -1314,6 +1333,12 @@ export function AdminPanel({ initialData }: { initialData: AdminPoolData }) {
                           defaultValue={pool.logoUrl ?? ""}
                           placeholder="/assets/brand/sua-bet/logo.png"
                         />
+                        <input
+                          name="logoFile"
+                          type="file"
+                          accept="image/png,image/jpeg,image/webp"
+                          className="mt-2 block w-full rounded-xl border border-sky-500/20 bg-white px-3 py-2 text-sm font-semibold text-coal"
+                        />
                       </Field>
 
                       <Field label="Financeiro padrão">
@@ -1444,6 +1469,12 @@ export function AdminPanel({ initialData }: { initialData: AdminPoolData }) {
 
                 <Field label="Logo da bet">
                   <TextInput name="logoUrl" placeholder="/assets/brand/sua-bet/logo.png" />
+                  <input
+                    name="logoFile"
+                    type="file"
+                    accept="image/png,image/jpeg,image/webp"
+                    className="mt-2 block w-full rounded-xl border border-sky-500/20 bg-white px-3 py-2 text-sm font-semibold text-coal"
+                  />
                 </Field>
 
                 <Field label="Financeiro padrão">
@@ -1472,7 +1503,7 @@ export function AdminPanel({ initialData }: { initialData: AdminPoolData }) {
 
                       const formData = new FormData(form);
 
-                      await readApi(
+                      const created = await readApi(
                         await fetch("/api/admin/pools", {
                           method: "POST",
                           headers: { "content-type": "application/json" },
@@ -1484,7 +1515,22 @@ export function AdminPanel({ initialData }: { initialData: AdminPoolData }) {
                             status: "ABERTO"
                           })
                         })
-                      );
+                      ) as { pool?: { id: string } };
+
+                      const logoFile = formData.get("logoFile");
+                      const createdPoolId = created.pool?.id;
+
+                      if (createdPoolId && logoFile instanceof File && logoFile.size > 0) {
+                        const logoUrl = await uploadCommunityLogo(createdPoolId, logoFile);
+
+                        await readApi(
+                          await fetch(`/api/admin/pools/${createdPoolId}`, {
+                            method: "PUT",
+                            headers: { "content-type": "application/json" },
+                            body: JSON.stringify({ logoUrl })
+                          })
+                        );
+                      }
 
                       alert("Comunidade criada com sucesso.");
                       window.location.reload();
