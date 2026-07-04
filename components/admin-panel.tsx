@@ -1163,6 +1163,15 @@ export function AdminPanel({ initialData }: { initialData: AdminPoolData }) {
             </div>
 
             <div className="mt-5 grid gap-2">
+              <div className="hidden grid-cols-[44px_minmax(190px,1.4fr)_100px_minmax(170px,1fr)_minmax(150px,1fr)_120px] items-center gap-3 px-3 text-[0.68rem] font-black uppercase tracking-[0.10em] text-coal/45 md:grid">
+                <span>Logo</span>
+                <span>Comunidade</span>
+                <span>Status</span>
+                <span>Financeiro</span>
+                <span>PIX</span>
+                <span>Ações</span>
+              </div>
+
               {data.adminPools.length === 0 ? (
                 <div className="rounded-md border border-dashed border-line bg-mist/60 p-3 text-sm text-coal/70">
                   Nenhuma comunidade cadastrada.
@@ -1172,7 +1181,7 @@ export function AdminPanel({ initialData }: { initialData: AdminPoolData }) {
               {data.adminPools.map((pool) => (
                 <article
                   key={pool.id}
-                  className="grid gap-2 rounded-lg border border-line bg-mist/40 p-3 sm:grid-cols-[1fr_auto] sm:items-center"
+                  className="grid gap-3 rounded-lg border border-line bg-mist/40 p-3 md:grid-cols-[1fr_120px] md:items-center"
                 >
                   <button
                     type="button"
@@ -1181,7 +1190,7 @@ export function AdminPanel({ initialData }: { initialData: AdminPoolData }) {
                     }
                     className="grid gap-1 text-left"
                   >
-                    <span className="grid w-full grid-cols-[44px_minmax(190px,1.4fr)_120px_minmax(190px,1fr)_minmax(160px,1fr)] items-center gap-3 text-sm text-ink">
+                    <span className="grid w-full grid-cols-[44px_minmax(190px,1.4fr)_100px_minmax(170px,1fr)_minmax(150px,1fr)] items-center gap-3 text-sm text-ink">
                       <span className="relative flex h-9 w-9 items-center justify-center rounded-md border border-line bg-white text-[0.55rem] font-black text-coal/45">
                         {pool.logoUrl ? (
                           <img
@@ -1199,7 +1208,7 @@ export function AdminPanel({ initialData }: { initialData: AdminPoolData }) {
                       <span className="font-black">{pool.name}</span>
 
                       <span
-                        className="rounded-md px-3 py-1 text-[0.68rem] font-black uppercase tracking-[0.08em]"
+                        className="rounded-md px-2 py-0.5 text-[0.62rem] font-black uppercase tracking-[0.08em]"
                         style={statusBadgeStyle(pool.status)}
                       >
                         {pool.status || "ABERTO"}
@@ -1215,15 +1224,43 @@ export function AdminPanel({ initialData }: { initialData: AdminPoolData }) {
                     </span>
                   </button>
 
-                  <button
-                    type="button"
-                    onClick={() =>
-                      (document.getElementById(`modal-community-${pool.id}`) as HTMLDialogElement | null)?.showModal()
-                    }
-                    className="rounded-md border border-field/30 bg-white px-3 py-2 text-xs font-black text-field"
-                  >
-                    Editar
-                  </button>
+                  <div className="flex gap-2">
+                    <button
+                      type="button"
+                      onClick={() =>
+                        (document.getElementById(`modal-community-${pool.id}`) as HTMLDialogElement | null)?.showModal()
+                      }
+                      className="rounded-md border border-field/30 bg-white px-3 py-2 text-xs font-black text-field"
+                    >
+                      Editar
+                    </button>
+                    <button
+                      type="button"
+                      onClick={async () => {
+                        if (!confirm("Arquivar esta comunidade?")) return;
+
+                        await readApi(
+                          await fetch(`/api/admin/pools/${pool.id}`, {
+                            method: "PUT",
+                            headers: { "content-type": "application/json" },
+                            body: JSON.stringify({
+                              name: pool.name,
+                              logoUrl: pool.logoUrl ?? "",
+                              pixKey: pool.pixKey ?? "",
+                              pixOwner: pool.pixOwner ?? "",
+                              status: "ARQUIVADO"
+                            })
+                          })
+                        );
+
+                        alert("Comunidade arquivada.");
+                        window.location.reload();
+                      }}
+                      className="rounded-md border border-black/20 bg-black px-3 py-2 text-xs font-black text-white"
+                    >
+                      Arquivar
+                    </button>
+                  </div>
 
                   <dialog
                     id={`modal-community-${pool.id}`}
