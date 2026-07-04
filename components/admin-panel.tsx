@@ -1248,11 +1248,11 @@ export function AdminPanel({ initialData }: { initialData: AdminPoolData }) {
                       </Field>
 
                       <Field label="Financeiro padrão">
-                        <TextInput name="pixOwner" defaultValue={pool.pixOwner} required />
+                        <TextInput name="pixOwner" defaultValue={pool.pixOwner} />
                       </Field>
 
                       <Field label="PIX padrão">
-                        <TextInput name="pixKey" defaultValue={pool.pixKey} required />
+                        <TextInput name="pixKey" defaultValue={pool.pixKey} />
                       </Field>
 
                       <Field label="Status">
@@ -1353,11 +1353,11 @@ export function AdminPanel({ initialData }: { initialData: AdminPoolData }) {
                 </Field>
 
                 <Field label="Financeiro padrão">
-                  <TextInput name="pixOwner" placeholder="Nome do responsável" required />
+                  <TextInput name="pixOwner" placeholder="Nome do responsável" />
                 </Field>
 
                 <Field label="PIX padrão">
-                  <TextInput name="pixKey" placeholder="Chave PIX" required />
+                  <TextInput name="pixKey" placeholder="Chave PIX" />
                 </Field>
 
                 <div className="flex justify-end gap-2 border-t border-line pt-3">
