@@ -1044,7 +1044,7 @@ export function AdminPanel({ initialData }: { initialData: AdminPoolData }) {
             </form>
           </div>
         </div>
-        <nav className="mx-auto grid max-w-7xl gap-3 px-4 pb-4 text-sm font-semibold lg:px-6">
+        <nav className="mx-auto grid max-w-7xl grid-cols-1 gap-2 px-4 pb-4 text-sm font-semibold sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-6 lg:px-6">
           {[
             ["Estrutura", [["communities", "Comunidades"], ["events", "Eventos"], ["games", "Disputas"], ["contestTypes", "Tipos"]]],
             ["Operação", [["players", "Palpiteiros"], ["predictions", "Palpites"]]],
@@ -1053,8 +1053,8 @@ export function AdminPanel({ initialData }: { initialData: AdminPoolData }) {
             ["Comunicação", [["whatsapp", "WhatsApp"]]],
             ["Integrações", [["api", "API-Football"]]]
           ].map(([group, items]) => (
-            <div key={group as string} className="grid gap-2 rounded-lg border border-line bg-white/80 p-3 shadow-sm">
-              <span className="rounded-md bg-white/80 px-2 py-1 text-xs font-black uppercase tracking-[0.08em] text-coal/55">
+            <div key={group as string} className="grid gap-1">
+              <span className="px-1 text-[0.68rem] font-black uppercase tracking-[0.12em] text-coal/55">
                 {group as string}
               </span>
               {(items as string[][]).map(([section, label]) => (
