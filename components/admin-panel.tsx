@@ -1269,7 +1269,7 @@ export function AdminPanel({ initialData }: { initialData: AdminPoolData }) {
                             headers: { "content-type": "application/json" },
                             body: JSON.stringify({
                               name: pool.name,
-                              logoUrl: pool.logoUrl ?? "",
+                              logoUrl,
                               pixKey: pool.pixKey ?? "",
                               pixOwner: pool.pixOwner ?? "",
                               status: "ARQUIVADO"
@@ -1392,6 +1392,12 @@ export function AdminPanel({ initialData }: { initialData: AdminPoolData }) {
                               if (!form) return;
 
                               const formData = new FormData(form);
+                              const logoFile = formData.get("logoFile");
+                              let logoUrl = String(formData.get("logoUrl") ?? pool.logoUrl ?? "");
+
+                              if (logoFile instanceof File && logoFile.size > 0) {
+                                logoUrl = await uploadCommunityLogo(pool.id, logoFile);
+                              }
 
                               await readApi(
                                 await fetch(`/api/admin/pools/${pool.id}`, {
