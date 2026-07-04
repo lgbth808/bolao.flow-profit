@@ -1073,14 +1073,14 @@ export function AdminPanel({ initialData }: { initialData: AdminPoolData }) {
       className="admin-brand-bg min-h-screen bg-fixed"
     >
       <header className="border-b border-canary/70 bg-white/95 backdrop-blur">
-        <div className="mx-auto grid max-w-7xl gap-4 px-4 py-5 text-center lg:px-6">
-          <div className="grid justify-items-center gap-3">
+        <div className="mx-auto grid max-w-7xl gap-3 px-3 py-3 text-center lg:px-4">
+          <div className="grid justify-items-center gap-2">
             <Image
-              src="/brand/logos/logo_principal.png"
-              alt="bet Barão by d. Rosa"
-              width={220}
-              height={220}
-              className="h-24 w-auto object-contain sm:h-28"
+              src="/brand/logos/logo_flowbets.png"
+              alt="FLOW bets"
+              width={320}
+              height={160}
+              className="h-16 w-auto object-contain sm:h-20"
               priority
             />
             <div>
@@ -1106,7 +1106,7 @@ export function AdminPanel({ initialData }: { initialData: AdminPoolData }) {
             </form>
           </div>
         </div>
-        <nav className="mx-auto grid max-w-7xl grid-cols-1 gap-2 px-4 pb-4 text-sm font-semibold sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-6 lg:px-6">
+        <nav className="mx-auto grid max-w-7xl grid-cols-1 gap-2 px-3 pb-3 text-sm font-semibold sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-6 lg:px-4">
           {[
             ["Estrutura", [["communities", "Comunidades"], ["events", "Eventos"], ["games", "Disputas"], ["contestTypes", "Tipos"], ["archived", "Itens arquivados"]]],
             ["Operação", [["players", "Palpiteiros"], ["predictions", "Palpites"]]],
