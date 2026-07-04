@@ -1182,17 +1182,19 @@ export function AdminPanel({ initialData }: { initialData: AdminPoolData }) {
                     className="grid gap-1 text-left"
                   >
                     <span className="grid w-full grid-cols-[44px_minmax(190px,1.4fr)_120px_minmax(190px,1fr)_minmax(160px,1fr)] items-center gap-3 text-sm text-ink">
-                      {pool.logoUrl ? (
-                        <img
-                          src={pool.logoUrl}
-                          alt={pool.name}
-                          className="h-9 w-9 rounded-md border border-line bg-white object-contain"
-                        />
-                      ) : (
-                        <span className="flex h-9 w-9 items-center justify-center rounded-md border border-line bg-white text-[0.55rem] font-black text-coal/45">
-                          LOGO
-                        </span>
-                      )}
+                      <span className="relative flex h-9 w-9 items-center justify-center rounded-md border border-line bg-white text-[0.55rem] font-black text-coal/45">
+                        {pool.logoUrl ? (
+                          <img
+                            src={pool.logoUrl}
+                            alt={pool.name}
+                            className="absolute inset-0 h-full w-full rounded-md object-contain"
+                            onError={(event) => {
+                              event.currentTarget.style.display = "none";
+                            }}
+                          />
+                        ) : null}
+                        LOGO
+                      </span>
 
                       <span className="font-black">{pool.name}</span>
 
