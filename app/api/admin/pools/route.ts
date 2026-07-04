@@ -7,6 +7,7 @@ export const dynamic = "force-dynamic";
 const poolSchema = z.object({
   name: z.string().trim().min(2, "Informe o nome da bet."),
   logoUrl: z.string().trim().optional(),
+  status: z.string().trim().optional(),
   pixKey: z.string().trim().min(2, "Informe a chave PIX."),
   pixOwner: z.string().trim().min(2, "Informe o titular do PIX.")
 });

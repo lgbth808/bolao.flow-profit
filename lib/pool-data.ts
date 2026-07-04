@@ -97,6 +97,7 @@ const poolPublicSelect = {
   id: true,
   name: true,
   logoUrl: true,
+  status: true,
   pixKey: true,
   pixOwner: true
 } satisfies Prisma.PoolSelect;
@@ -745,6 +746,7 @@ export async function getPublicPoolData(
       id: pool.id,
       name: pool.name,
       logoUrl: pool.logoUrl,
+      status: pool.status,
       pixKey: pool.pixKey,
       pixOwner: pool.pixOwner
     })),
@@ -846,6 +848,7 @@ export async function getAdminPoolData(): Promise<AdminPoolData> {
       id: pool.id,
       name: pool.name,
       logoUrl: pool.logoUrl,
+      status: pool.status,
       pixKey: pool.pixKey,
       pixOwner: pool.pixOwner
     })),

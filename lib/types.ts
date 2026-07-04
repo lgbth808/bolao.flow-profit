@@ -45,6 +45,7 @@ export type PublicPool = {
   id: string;
   name: string;
   logoUrl: string | null;
+  status: string;
   pixKey: string;
   pixOwner: string;
 };
