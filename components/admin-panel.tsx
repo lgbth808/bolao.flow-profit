@@ -1328,11 +1328,7 @@ export function AdminPanel({ initialData }: { initialData: AdminPoolData }) {
                       </Field>
 
                       <Field label="Logo da bet">
-                        <TextInput
-                          name="logoUrl"
-                          defaultValue={pool.logoUrl ?? ""}
-                          placeholder="/assets/brand/sua-bet/logo.png"
-                        />
+                        <input type="hidden" name="logoUrl" defaultValue={pool.logoUrl ?? ""} />
                         <input
                           name="logoFile"
                           type="file"
