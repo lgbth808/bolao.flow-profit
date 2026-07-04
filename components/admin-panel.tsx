@@ -1070,7 +1070,7 @@ export function AdminPanel({ initialData }: { initialData: AdminPoolData }) {
 
   return (
     <main
-      className="admin-brand-bg min-h-screen bg-fixed"
+      className="bg-[#f7f7f9] min-h-screen "
     >
       <header className="border-b border-canary/50 bg-white/95 backdrop-blur">
         <div className="mx-auto grid max-w-7xl grid-cols-1 items-center gap-4 px-4 py-4 lg:grid-cols-[300px_1fr_300px] lg:px-6">
@@ -1078,7 +1078,7 @@ export function AdminPanel({ initialData }: { initialData: AdminPoolData }) {
             <img
               src="/brand/logos/logo_flowbets.png"
               alt="FLOW bets"
-              className="h-28 w-auto rounded-[1.35rem] object-contain shadow-sm sm:h-32"
+              className="h-36 w-auto rounded-[1.65rem] object-contain shadow-sm sm:h-40"
             />
           </div>
 
@@ -1107,6 +1107,43 @@ export function AdminPanel({ initialData }: { initialData: AdminPoolData }) {
         </div>
       </header>
 
+      <nav className="relative z-20 mx-auto flex max-w-7xl flex-wrap items-center justify-center gap-3 px-4 py-3 text-sm font-semibold lg:px-6">
+        {[
+          ["ESTRUTURA", [["communities", "Comunidades"], ["events", "Eventos"], ["games", "Disputas"], ["contestTypes", "Tipos"], ["archived", "Itens arquivados"]]],
+          ["OPERAÇÃO", [["players", "Palpiteiros"], ["predictions", "Palpites"]]],
+          ["FINANCEIRO", [["finance", "Financeiro"]]],
+          ["AUDITORIA", [["audit", "Auditoria"]]],
+          ["COMUNICAÇÃO", [["whatsapp", "WhatsApp"]]],
+          ["INTEGRAÇÕES", [["api", "API-Football"]]]
+        ].map(([groupLabel, items]) => (
+          <div key={String(groupLabel)} className="group relative">
+            <button
+              type="button"
+              className="rounded-full border border-line bg-white/90 px-4 py-2 text-[0.72rem] font-black uppercase tracking-[0.13em] text-coal/70 shadow-sm transition hover:border-field/40 hover:text-field"
+            >
+              {String(groupLabel)} ▼
+            </button>
+
+            <div className="pointer-events-none absolute left-1/2 top-full mt-2 grid min-w-48 -translate-x-1/2 gap-1 rounded-2xl border border-line bg-white/95 p-2 opacity-0 shadow-panel backdrop-blur transition group-hover:pointer-events-auto group-hover:opacity-100">
+              {(items as Array<[AdminSection, string]>).map(([key, label]) => (
+                <button
+                  key={key}
+                  type="button"
+                  onClick={() => setActiveSection(key)}
+                  className={`rounded-xl px-4 py-2 text-left text-sm font-black transition ${
+                    activeSection === key
+                      ? "bg-field text-white shadow-sm"
+                      : "text-ink hover:bg-mist"
+                  }`}
+                >
+                  {label}
+                </button>
+              ))}
+            </div>
+          </div>
+        ))}
+      </nav>
+
       <div className="mx-auto grid max-w-7xl gap-5 px-4 py-6 lg:grid-cols-[0.95fr_1.35fr] lg:px-6">
         {activeSection === "communities" ? (
           <section id="admin-comunidades" className="rounded-2xl border border-line/80 bg-white/90 p-5 shadow-panel backdrop-blur lg:col-span-2">
@@ -1131,7 +1168,7 @@ export function AdminPanel({ initialData }: { initialData: AdminPoolData }) {
             </div>
 
             <div className="mt-5 grid gap-2">
-              <div className="hidden grid-cols-[44px_minmax(190px,1.4fr)_100px_minmax(170px,1fr)_minmax(150px,1fr)_120px] items-center gap-3 px-3 text-[0.68rem] font-black uppercase tracking-[0.10em] text-coal/45 md:grid">
+              <div className="hidden grid-cols-[56px_minmax(240px,1.4fr)_120px_minmax(220px,1fr)_minmax(190px,1fr)_150px] items-center gap-3 px-3 text-[0.68rem] font-black uppercase tracking-[0.10em] text-coal/45 md:grid">
                 <span>Logo</span>
                 <span>Comunidade</span>
                 <span>Status</span>
@@ -1158,7 +1195,7 @@ export function AdminPanel({ initialData }: { initialData: AdminPoolData }) {
                     }
                     className="grid gap-1 text-left"
                   >
-                    <span className="grid w-full grid-cols-[44px_minmax(190px,1.4fr)_100px_minmax(170px,1fr)_minmax(150px,1fr)] items-center gap-3 text-sm text-ink">
+                    <span className="grid w-full grid-cols-[56px_minmax(240px,1.4fr)_120px_minmax(220px,1fr)_minmax(190px,1fr)] items-center gap-3 text-sm text-ink">
                       <span className="relative flex h-9 w-9 items-center justify-center rounded-md border border-line bg-white text-[0.55rem] font-black text-coal/45">
                         {pool.logoUrl ? (
                           <img
@@ -1176,7 +1213,7 @@ export function AdminPanel({ initialData }: { initialData: AdminPoolData }) {
                       <span className="font-black">{pool.name}</span>
 
                       <span
-                        className="rounded-full px-2.5 py-0.5 text-[0.60rem] font-black uppercase tracking-[0.08em] shadow-sm"
+                        className="inline-flex min-w-[5.75rem] items-center justify-center rounded-full px-2.5 py-0.5 text-[0.60rem] font-black uppercase tracking-[0.08em] shadow-sm"
                         style={statusBadgeStyle(pool.status)}
                       >
                         {pool.status || "ABERTO"}
@@ -3752,5 +3789,9 @@ export function AdminPanel({ initialData }: { initialData: AdminPoolData }) {
         </div>
       ) : null}
     </main>
+      <footer className="mt-8 border-t border-blue-700 bg-white/80 px-4 py-3 text-right text-xs font-semibold text-coal/60">
+        Made by F.L.O.W since 2025
+      </footer>
+
   );
 }
