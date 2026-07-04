@@ -1107,24 +1107,24 @@ export function AdminPanel({ initialData }: { initialData: AdminPoolData }) {
         </div>
       </header>
 
-      <nav className="relative z-20 mx-auto flex max-w-7xl flex-wrap items-center justify-center gap-3 px-4 py-3 text-sm font-semibold lg:px-6">
+      <nav className="relative z-30 mx-auto flex max-w-7xl flex-wrap items-center justify-center gap-2 px-4 py-3 text-sm font-semibold lg:px-6">
         {[
           ["ESTRUTURA", [["communities", "Comunidades"], ["events", "Eventos"], ["games", "Disputas"], ["contestTypes", "Tipos"], ["archived", "Itens arquivados"]]],
           ["OPERAÇÃO", [["players", "Palpiteiros"], ["predictions", "Palpites"]]],
-          ["FINANCEIRO", [["finance", "Financeiro"]]],
-          ["AUDITORIA", [["audit", "Auditoria"]]],
+          ["FINANCEIRO", [["finance", "Financeiro"], ["audit", "Auditoria"]]],
           ["COMUNICAÇÃO", [["whatsapp", "WhatsApp"]]],
           ["INTEGRAÇÕES", [["api", "API-Football"]]]
         ].map(([groupLabel, items]) => (
-          <div key={String(groupLabel)} className="group relative">
+          <div key={String(groupLabel)} className="group relative px-1 pb-3">
             <button
               type="button"
-              className="rounded-full border border-line bg-white/90 px-4 py-2 text-[0.72rem] font-bold uppercase tracking-[0.13em] text-coal/70 shadow-sm transition hover:border-field/40 hover:text-field"
+              className="rounded-full border border-sky-500/25 bg-white/95 px-4 py-2 text-[0.72rem] font-bold uppercase tracking-[0.13em] text-coal/70 shadow-sm transition hover:border-field/40 hover:text-field"
             >
               {String(groupLabel)} ▼
             </button>
 
-            <div className="pointer-events-none absolute left-1/2 top-full mt-2 grid min-w-48 -translate-x-1/2 gap-1 rounded-2xl border border-line bg-white/95 p-2 opacity-0 shadow-panel backdrop-blur transition group-hover:pointer-events-auto group-hover:opacity-100">
+            <div className="pointer-events-none absolute left-1/2 top-[calc(100%-0.65rem)] grid min-w-52 -translate-x-1/2 gap-1 rounded-2xl border border-sky-500/20 bg-white/95 p-2 opacity-0 shadow-panel backdrop-blur transition duration-150 group-hover:pointer-events-auto group-hover:opacity-100">
+              <div className="absolute -top-3 left-0 h-3 w-full" />
               {(items as Array<[AdminSection, string]>).map(([key, label]) => (
                 <button
                   key={key}
@@ -1133,7 +1133,7 @@ export function AdminPanel({ initialData }: { initialData: AdminPoolData }) {
                   className={`rounded-xl px-4 py-2 text-left text-sm font-bold transition ${
                     activeSection === key
                       ? "bg-field text-white shadow-sm"
-                      : "text-ink hover:bg-mist"
+                      : "text-ink hover:bg-sky-50"
                   }`}
                 >
                   {label}
