@@ -1294,21 +1294,52 @@ export function AdminPanel({ initialData }: { initialData: AdminPoolData }) {
                       </summary>
 
                       <div className="mt-4 grid gap-3 md:grid-cols-2">
-                        <Field label="Responsável financeiro">
-                          <TextInput
-                            name={`eventFinancialOwner:${pool.id}`}
-                            placeholder="Nome de quem recebe"
-                          />
-                        </Field>
+                        <div className="rounded-md border border-line bg-white/70 p-3">
+                          <div className="text-xs font-black uppercase text-coal/45">
+                            Financeiro herdado da bet
+                          </div>
+                          <div className="mt-1 text-sm font-semibold text-coal/55">
+                            {pool.pixOwner || "Não informado"}
+                          </div>
+                          <label className="mt-3 flex items-center gap-2 text-xs font-black text-field">
+                            <input
+                              type="checkbox"
+                              className="peer h-4 w-4 accent-field"
+                            />
+                            Personalizar financeiro neste evento
+                            <span className="hidden peer-checked:block" />
+                          </label>
+                          <div className="mt-3 hidden peer-checked:block">
+                            <TextInput
+                              name={`eventFinancialOwner:${pool.id}`}
+                              placeholder="Responsável financeiro do evento"
+                            />
+                          </div>
+                        </div>
 
-                        <Field label="PIX">
-                          <TextInput
-                            name={`eventPixKey:${pool.id}`}
-                            placeholder="Chave PIX desta comunidade"
-                          />
-                        </Field>
+                        <div className="rounded-md border border-line bg-white/70 p-3">
+                          <div className="text-xs font-black uppercase text-coal/45">
+                            PIX herdado da bet
+                          </div>
+                          <div className="mt-1 text-sm font-semibold text-coal/55">
+                            {pool.pixKey || "Não informado"}
+                          </div>
+                          <label className="mt-3 flex items-center gap-2 text-xs font-black text-field">
+                            <input
+                              type="checkbox"
+                              className="peer h-4 w-4 accent-field"
+                            />
+                            Personalizar PIX neste evento
+                          </label>
+                          <div className="mt-3 hidden peer-checked:block">
+                            <TextInput
+                              name={`eventPixKey:${pool.id}`}
+                              placeholder="PIX específico do evento"
+                            />
+                          </div>
+                        </div>
 
-                        <Field label="Valor padrão">
+                        <Field label="Valor padrão do evento">
                           <TextInput
                             name={`eventEntryFee:${pool.id}`}
                             placeholder="Ex.: 40,00"
