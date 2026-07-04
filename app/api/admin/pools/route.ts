@@ -8,15 +8,21 @@ const poolSchema = z.object({
   name: z.string().trim().min(2, "Informe o nome da bet."),
   logoUrl: z.string().trim().optional(),
   status: z.string().trim().optional(),
-  pixKey: z.string().trim().min(2, "Informe a chave PIX."),
-  pixOwner: z.string().trim().min(2, "Informe o titular do PIX.")
+  pixKey: z.string().trim().optional(),
+  pixOwner: z.string().trim().optional()
 });
 
 export async function POST(request: Request) {
   try {
     const input = poolSchema.parse(await readJson(request));
     const pool = await prisma.pool.create({
-      data: input
+      data: {
+        name: input.name,
+        logoUrl: input.logoUrl || null,
+        status: input.status?.toUpperCase() || "ABERTO",
+        pixKey: input.pixKey || "",
+        pixOwner: input.pixOwner || ""
+      }
     });
 
     return ok({ pool }, 201);
