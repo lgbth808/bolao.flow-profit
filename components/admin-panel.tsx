@@ -1443,9 +1443,17 @@ export function AdminPanel({ initialData }: { initialData: AdminPoolData }) {
                     className="grid gap-2 rounded-lg border border-line bg-mist/40 px-3 py-2 sm:grid-cols-[1fr_auto] sm:items-center"
                   >
                     <div className="flex flex-wrap items-center gap-2 text-sm font-black text-ink">
-                      <span className="flex h-7 w-7 items-center justify-center rounded-md border border-line bg-white text-[0.6rem] font-black text-coal/50">
-                        LOGO
-                      </span>
+                      {event.logoUrl ? (
+                        <img
+                          src={event.logoUrl}
+                          alt={event.name}
+                          className="h-10 w-10 rounded-md border border-line bg-white object-contain"
+                        />
+                      ) : (
+                        <span className="flex h-10 w-10 items-center justify-center rounded-md border border-line bg-white text-[0.6rem] font-black text-coal/50">
+                          LOGO
+                        </span>
+                      )}
                       <span>•</span>
                       <span>{event.name}</span>
                       <span>•</span>
