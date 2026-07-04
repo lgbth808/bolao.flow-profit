@@ -1084,12 +1084,11 @@ export function AdminPanel({ initialData }: { initialData: AdminPoolData }) {
               priority
             />
             <div>
-              <h1 className="text-xl font-black text-ink sm:text-2xl">
-                bet <span className="text-field">BARÃO</span>{" "}
-                <span className="text-rose">admin</span>
-              </h1>
+              <h1 className="text-3xl font-black tracking-tight text-ink">
+              admin bets <span className="text-field">F.L.O.W</span>
+            </h1>
               <p className="mt-1 text-sm text-coal/70">
-                Bolões, jogos, placares, pagamentos, ocultação e conferências.
+                Painel administrativo da plataforma F.L.O.W.
               </p>
             </div>
           </div>
