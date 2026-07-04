@@ -1166,7 +1166,24 @@ export function AdminPanel({ initialData }: { initialData: AdminPoolData }) {
                     }
                     className="grid gap-1 text-left"
                   >
-                    <span className="text-sm font-black text-ink">{pool.name}</span>
+                    <span className="flex flex-wrap items-center gap-2 text-sm font-black text-ink">
+                      {pool.name}
+                      <span
+                        className={`rounded-full px-2 py-0.5 text-[0.68rem] font-black uppercase ${
+                          pool.status === "FECHADA"
+                            ? "bg-canary/30 text-coal"
+                            : pool.status === "ARQUIVADA"
+                              ? "bg-coal/10 text-coal/60"
+                              : "bg-green-100 text-green-800"
+                        }`}
+                      >
+                        {pool.status === "FECHADA"
+                          ? "Fechada"
+                          : pool.status === "ARQUIVADA"
+                            ? "Arquivada"
+                            : "Aberta"}
+                      </span>
+                    </span>
                     <span className="text-xs font-semibold text-coal/60">
                       Financeiro: {pool.pixOwner || "Não informado"} · PIX: {pool.pixKey || "Não informado"}
                     </span>
