@@ -3356,6 +3356,74 @@ export function AdminPanel({ initialData }: { initialData: AdminPoolData }) {
                   Valor, PIX, financeiro e regra específica pertencem à Publicação da Disputa por comunidade.
                   A Disputa herda o Evento e depois pode ser publicada em uma ou mais comunidades.
                 </div>
+
+                <div className="rounded-lg border border-line bg-white/80 p-3 md:col-span-2">
+                  <h3 className="text-sm font-black text-ink">
+                    Publicações por comunidade
+                  </h3>
+                  <p className="mt-1 text-xs font-semibold text-coal/60">
+                    Marque onde esta Disputa será publicada. Cada comunidade pode ter valor, PIX, financeiro e regra própria.
+                  </p>
+
+                  <div className="mt-3 grid gap-3">
+                    {(adminEvents.find((event) => event.id === newGameEventId)?.eventCommunities ?? []).map((eventCommunity) => {
+                      const pool = eventCommunity.pool;
+                      const fullPool = pool
+                        ? data.adminPools.find((adminPool) => adminPool.id === pool.id)
+                        : null;
+
+                      if (!pool) return null;
+
+                      return (
+                        <div key={pool.id} className="rounded-md border border-line bg-mist/40 p-3">
+                          <label className="flex items-center gap-2 text-sm font-black text-ink">
+                            <input
+                              name={`contestCommunity:${pool.id}`}
+                              type="checkbox"
+                              className="h-4 w-4 accent-field"
+                              defaultChecked
+                            />
+                            Publicar em {pool.name}
+                          </label>
+
+                          <div className="mt-3 grid gap-3 md:grid-cols-2">
+                            <Field label="Valor desta comunidade">
+                              <TextInput
+                                name={`contestEntryFee:${pool.id}`}
+                                placeholder="Ex.: 20,00"
+                                inputMode="decimal"
+                              />
+                            </Field>
+
+                            <Field label="PIX desta comunidade">
+                              <TextInput
+                                name={`contestPixKey:${pool.id}`}
+                                defaultValue={fullPool?.pixKey ?? ""}
+                                placeholder="Chave PIX"
+                              />
+                            </Field>
+
+                            <Field label="Financeiro desta comunidade">
+                              <TextInput
+                                name={`contestFinancialOwner:${pool.id}`}
+                                defaultValue={fullPool?.pixOwner ?? ""}
+                                placeholder="Responsável financeiro"
+                              />
+                            </Field>
+
+                            <Field label="Regra específica opcional" asLabel={false}>
+                              <textarea
+                                name={`contestPrizeRule:${pool.id}`}
+                                className="min-h-[72px] rounded-md border border-line px-3 py-2 text-sm font-normal text-ink outline-none transition focus:border-field focus:ring-2 focus:ring-field/15"
+                                placeholder="Se vazio, herda a regra do Evento."
+                              />
+                            </Field>
+                          </div>
+                        </div>
+                      );
+                    })}
+                  </div>
+                </div>
                 <div className="rounded-lg border border-field/15 bg-field/5 p-3 md:col-span-2">
                   <div className="flex flex-wrap items-start justify-between gap-3">
                     <div>
