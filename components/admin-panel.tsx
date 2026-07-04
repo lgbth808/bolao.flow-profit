@@ -528,7 +528,7 @@ export function AdminPanel({ initialData }: { initialData: AdminPoolData }) {
 
   async function handleCreateGame(event: FormEvent<HTMLFormElement>) {
     event.preventDefault();
-    await submitJson("/api/admin/games", "POST", gamePayload(event.currentTarget), "Jogo cadastrado.");
+    await submitJson("/api/admin/games", "POST", gamePayload(event.currentTarget), "Disputa cadastrada.");
     event.currentTarget.reset();
     resetNewGameFormState();
     setActiveModal(null);
@@ -1596,7 +1596,7 @@ export function AdminPanel({ initialData }: { initialData: AdminPoolData }) {
                   required
                 />
               </Field>
-              <Field label="Data do jogo">
+              <Field label="Data da disputa">
                 <TextInput name="date" type="date" />
               </Field>
               <button
@@ -1634,7 +1634,7 @@ export function AdminPanel({ initialData }: { initialData: AdminPoolData }) {
                         onClick={() => createGameFromFixture(fixture)}
                         className="h-9 rounded-md bg-field px-3 text-xs font-semibold text-white transition hover:bg-field/90 disabled:bg-coal/30"
                       >
-                        Cadastrar este jogo
+                        Cadastrar esta disputa
                       </button>
                     </div>
                   </div>
@@ -1933,7 +1933,11 @@ export function AdminPanel({ initialData }: { initialData: AdminPoolData }) {
                 className="mt-4"
               >
                 <div className="grid gap-3 md:grid-cols-2">
-                  <Field label="Exibir em qual bolão">
+                  <div className="rounded-md border border-canary/40 bg-canary/15 p-3 text-sm font-semibold text-ink md:col-span-2">
+                Nova arquitetura: a Disputa deve herdar padrões do Evento. Valor, PIX, financeiro e regras por comunidade serão personalizados apenas quando necessário.
+              </div>
+
+              <Field label="Comunidade temporária">
                     <SelectInput name="poolId" defaultValue={game.poolId ?? ""}>
                       <option value="">Sem bolão</option>
                       {data.adminPools.map((pool) => (
@@ -1955,14 +1959,14 @@ export function AdminPanel({ initialData }: { initialData: AdminPoolData }) {
                       required
                     />
                   </Field>
-                  <Field label="Valor do bolão">
+                  <Field label="Valor temporário">
                     <TextInput
                       name="valorBolao"
                       defaultValue={formatDecimalInput(game.valorBolao)}
                       inputMode="decimal"
                     />
                   </Field>
-                  <Field label="Fixture ID API-Football">
+                  <Field label="Fixture/API ID">
                     <TextInput
                       name="apiFootballFixtureId"
                       defaultValue={game.apiFootballFixtureId ?? ""}
@@ -2197,7 +2201,7 @@ export function AdminPanel({ initialData }: { initialData: AdminPoolData }) {
                 showCountryHint={false}
               />
             </Field>
-            <Field label="Exibir em qual bolão">
+            <Field label="Comunidade temporária">
               <SelectInput name="poolId" required>
                 {data.adminPools.length === 0 ? (
                   <option value="">Cadastre um bolão primeiro</option>
@@ -2850,7 +2854,7 @@ export function AdminPanel({ initialData }: { initialData: AdminPoolData }) {
                     required
                   />
                 </Field>
-                <Field label="Valor do bolão">
+                <Field label="Valor temporário">
                   <TextInput
                     name="valorBolao"
                     defaultValue="20,00"
@@ -2883,7 +2887,7 @@ export function AdminPanel({ initialData }: { initialData: AdminPoolData }) {
                   </div>
 
                   <div className="mt-3 grid gap-3 md:grid-cols-2">
-                    <Field label="Fixture ID API-Football">
+                    <Field label="Fixture/API ID">
                       <TextInput
                         name="apiFootballFixtureId"
                         value={newGameFixtureId}
