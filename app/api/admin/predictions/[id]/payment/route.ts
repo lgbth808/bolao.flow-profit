@@ -16,7 +16,8 @@ const paymentPlayerSelect = {
   poolId: true,
   pool: {
     select: {
-      name: true
+      name: true,
+      status: true
     }
   }
 } as const;
@@ -29,7 +30,8 @@ const paymentGameSelect = {
   kickoffAt: true,
   pool: {
     select: {
-      name: true
+      name: true,
+      status: true
     }
   }
 } as const;
@@ -60,6 +62,19 @@ export async function PATCH(
 
     if (!current) {
       return fail("Palpite não encontrado.", 404);
+    }
+    if (input.paid && current.game.pool?.status === "FECHADA") {
+      return fail(
+        "Esta comunidade está temporariamente fechada pelo administrador.",
+        403
+      );
+    }
+
+    if (input.paid && current.game.pool?.status === "ARQUIVADA") {
+      return fail(
+        "Esta comunidade não está mais disponível.",
+        404
+      );
     }
 
     const prediction = await prisma.prediction.update({

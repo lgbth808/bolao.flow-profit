@@ -93,6 +93,20 @@ export async function PATCH(
       return fail(`Bolão ${hostPool.poolName} não encontrado.`, 404);
     }
 
+    if (databasePool.status === "FECHADA") {
+      return fail(
+        "Esta comunidade está temporariamente fechada pelo administrador.",
+        403
+      );
+    }
+
+    if (databasePool.status === "ARQUIVADA") {
+      return fail(
+        "Esta comunidade não está mais disponível.",
+        404
+      );
+    }
+
     if (!prediction || prediction.game.poolId !== databasePool.id) {
       return fail("Palpite não encontrado para este jogador.", 404);
     }
@@ -170,6 +184,20 @@ export async function DELETE(
 
     if (!databasePool) {
       return fail(`Bolão ${hostPool.poolName} não encontrado.`, 404);
+    }
+
+    if (databasePool.status === "FECHADA") {
+      return fail(
+        "Esta comunidade está temporariamente fechada pelo administrador.",
+        403
+      );
+    }
+
+    if (databasePool.status === "ARQUIVADA") {
+      return fail(
+        "Esta comunidade não está mais disponível.",
+        404
+      );
     }
 
     if (!prediction || prediction.game.poolId !== databasePool.id) {

@@ -69,6 +69,20 @@ export async function POST(request: Request) {
       return fail(`Bolão ${hostPool.poolName} não encontrado.`, 404);
     }
 
+    if (databasePool.status === "FECHADA") {
+      return fail(
+        "Esta comunidade está temporariamente fechada pelo administrador.",
+        403
+      );
+    }
+
+    if (databasePool.status === "ARQUIVADA") {
+      return fail(
+        "Esta comunidade não está mais disponível.",
+        404
+      );
+    }
+
     if (!player) {
       return fail("Jogador não encontrado.", 404);
     }
