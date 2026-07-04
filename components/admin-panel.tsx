@@ -1128,9 +1128,7 @@ export function AdminPanel({ initialData }: { initialData: AdminPoolData }) {
             <div className="flex flex-wrap items-start justify-between gap-3">
               <div>
                 <h2 className="text-xl font-semibold text-ink">Comunidades</h2>
-                <p className="mt-1 text-sm text-coal/70">
-                  Cadastre cada bet com nome, logo, responsável financeiro e PIX padrão.
-                </p>
+
               </div>
 
               <button
@@ -1167,25 +1165,26 @@ export function AdminPanel({ initialData }: { initialData: AdminPoolData }) {
                     className="grid gap-1 text-left"
                   >
                     <span className="flex flex-wrap items-center gap-2 text-sm font-black text-ink">
-                      {pool.name}
+                      <span className="flex h-8 w-8 items-center justify-center rounded-md border border-line bg-white text-[0.6rem] text-coal/50">
+                        LOGO
+                      </span>
+                      <span>•</span>
+                      <span>{pool.name}</span>
+                      <span>•</span>
                       <span
                         className={`rounded-full px-2 py-0.5 text-[0.68rem] font-black uppercase ${
                           pool.status === "FECHADO"
                             ? "bg-red-100 text-red-800"
                             : pool.status === "ARQUIVADA"
                               ? "bg-coal/10 text-coal/60"
-                              : "bg-green-100 text-green-800"
+                              : "bg-blue-100 text-blue-800"
                         }`}
                       >
-                        {pool.status === "FECHADO"
-                          ? "Fechado"
-                          : pool.status === "ARQUIVADA"
-                            ? "Arquivada"
-                            : "Aberto"}
+                        {pool.status || "ABERTO"}
                       </span>
-                    </span>
-                    <span className="text-xs font-semibold text-coal/60">
-                      Financeiro: {pool.pixOwner || "Não informado"} · PIX: {pool.pixKey || "Não informado"}
+                      <span className="text-xs font-semibold text-coal/60">
+                        • Financeiro: {pool.pixOwner || "—"} • PIX: {pool.pixKey || "—"}
+                      </span>
                     </span>
                   </button>
 
@@ -1297,7 +1296,30 @@ export function AdminPanel({ initialData }: { initialData: AdminPoolData }) {
                             Cancelar
                           </button>
                           <button
-                            type="submit"
+                            type="button"
+                            onClick={async (clickEvent) => {
+                              const form = clickEvent.currentTarget.closest("form");
+                              if (!form) return;
+
+                              const formData = new FormData(form);
+
+                              await readApi(
+                                await fetch(`/api/admin/pools/${pool.id}`, {
+                                  method: "PUT",
+                                  headers: { "content-type": "application/json" },
+                                  body: JSON.stringify({
+                                    name: String(formData.get("name") ?? ""),
+                                    logoUrl: String(formData.get("logoUrl") ?? ""),
+                                    pixKey: String(formData.get("pixKey") ?? ""),
+                                    pixOwner: String(formData.get("pixOwner") ?? ""),
+                                    status: String(formData.get("status") ?? "ABERTO")
+                                  })
+                                })
+                              );
+
+                              alert("Comunidade salva com sucesso.");
+                              window.location.reload();
+                            }}
                             className="rounded-md bg-field px-4 py-2 text-sm font-black text-white"
                           >
                             Salvar alterações
@@ -1373,7 +1395,33 @@ export function AdminPanel({ initialData }: { initialData: AdminPoolData }) {
                   >
                     Cancelar
                   </button>
-                  <button type="submit" className="rounded-md bg-field px-4 py-2 text-sm font-black text-white">
+                  <button
+                    type="button"
+                    onClick={async (clickEvent) => {
+                      const form = clickEvent.currentTarget.closest("form");
+                      if (!form) return;
+
+                      const formData = new FormData(form);
+
+                      await readApi(
+                        await fetch("/api/admin/pools", {
+                          method: "POST",
+                          headers: { "content-type": "application/json" },
+                          body: JSON.stringify({
+                            name: String(formData.get("name") ?? ""),
+                            logoUrl: String(formData.get("logoUrl") ?? ""),
+                            pixKey: String(formData.get("pixKey") ?? ""),
+                            pixOwner: String(formData.get("pixOwner") ?? ""),
+                            status: "ABERTO"
+                          })
+                        })
+                      );
+
+                      alert("Comunidade criada com sucesso.");
+                      window.location.reload();
+                    }}
+                    className="rounded-md bg-field px-4 py-2 text-sm font-black text-white"
+                  >
                     Criar comunidade
                   </button>
                 </div>
