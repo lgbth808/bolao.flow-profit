@@ -304,6 +304,8 @@ function ScoreFields({ game }: { game?: AdminGame }) {
 type AdminEventRow = {
   id: string;
   name: string;
+  description?: string | null;
+  logoUrl?: string | null;
   category: string;
   type?: string | null;
   status: string;
@@ -1404,10 +1406,9 @@ export function AdminPanel({ initialData }: { initialData: AdminPoolData }) {
                           : "bg-canary/30 text-coal";
 
                 return (
-                  <button
+                  <article
                     key={event.id}
-                    type="button"
-                    className="grid gap-1 rounded-lg border border-line bg-mist/40 px-3 py-2 text-left transition hover:border-field hover:bg-white"
+                    className="grid gap-2 rounded-lg border border-line bg-mist/40 px-3 py-2 sm:grid-cols-[1fr_auto] sm:items-center"
                   >
                     <div className="flex flex-wrap items-center gap-2 text-sm font-black text-ink">
                       <span className="flex h-7 w-7 items-center justify-center rounded-md border border-line bg-white text-[0.6rem] font-black text-coal/50">
@@ -1423,7 +1424,159 @@ export function AdminPanel({ initialData }: { initialData: AdminPoolData }) {
                         • {event.category || "Sem categoria"} • {event.type || "Tipo não definido"} • {communities.length} comunidade{communities.length === 1 ? "" : "s"}
                       </span>
                     </div>
-                  </button>
+
+                    <div className="flex gap-2">
+                      <button
+                        type="button"
+                        onClick={() =>
+                          (document.getElementById(`modal-event-${event.id}`) as HTMLDialogElement | null)?.showModal()
+                        }
+                        className="rounded-md border border-field/30 bg-white px-3 py-1.5 text-xs font-black text-field"
+                      >
+                        Editar
+                      </button>
+                      <button
+                        type="button"
+                        onClick={async () => {
+                          if (!confirm("Excluir este evento?")) return;
+
+                          await readApi(
+                            await fetch(`/api/admin/events/${event.id}`, {
+                              method: "DELETE"
+                            })
+                          );
+
+                          window.location.reload();
+                        }}
+                        className="rounded-md border border-red-200 bg-red-50 px-3 py-1.5 text-xs font-black text-red-700"
+                      >
+                        Excluir
+                      </button>
+                    </div>
+
+                    <dialog
+                      id={`modal-event-${event.id}`}
+                      className="w-[min(94vw,760px)] rounded-xl border border-line bg-white p-0 shadow-panel backdrop:bg-ink/45"
+                    >
+                      <form
+                        className="grid max-h-[88vh] gap-4 overflow-y-auto p-4"
+                        onSubmit={async (submitEvent) => {
+                          submitEvent.preventDefault();
+
+                          const form = submitEvent.currentTarget;
+                          const formData = new FormData(form);
+
+                          await readApi(
+                            await fetch(`/api/admin/events/${event.id}`, {
+                              method: "PUT",
+                              headers: { "content-type": "application/json" },
+                              body: JSON.stringify({
+                                name: String(formData.get("eventName") ?? ""),
+                                description: String(formData.get("eventDescription") ?? ""),
+                                logoUrl: String(formData.get("eventLogoUrl") ?? ""),
+                                category: String(formData.get("eventCategory") ?? ""),
+                                type: String(formData.get("eventType") ?? ""),
+                                startsAt: String(formData.get("eventStartsAt") ?? ""),
+                                endsAt: String(formData.get("eventEndsAt") ?? ""),
+                                status: String(formData.get("eventStatus") ?? "")
+                              })
+                            })
+                          );
+
+                          window.location.reload();
+                        }}
+                      >
+                        <div>
+                          <h3 className="text-lg font-black text-ink">Editar evento</h3>
+                          <p className="mt-1 text-sm text-coal/65">
+                            Edite os dados globais do evento. Comunidades e regras específicas ficam na próxima etapa.
+                          </p>
+                        </div>
+
+                        <div className="grid gap-3 md:grid-cols-2">
+                          <div className="rounded-lg border border-line bg-white/90 p-3 md:row-span-2">
+                            <span className="text-sm font-black text-ink">Logo do evento</span>
+                            <div className="mt-3 flex min-h-[8rem] items-center justify-center rounded-md border border-dashed border-line bg-mist/70 text-center text-xs font-semibold text-coal/55">
+                              LOGO
+                            </div>
+                            <TextInput
+                              name="eventLogoUrl"
+                              defaultValue={event.logoUrl ?? ""}
+                              placeholder="/assets/events/world-cup-2026.png"
+                            />
+                          </div>
+
+                          <Field label="Nome do evento">
+                            <TextInput name="eventName" defaultValue={event.name} required />
+                          </Field>
+
+                          <Field label="Categoria">
+                            <SelectInput name="eventCategory" defaultValue={event.category || "ESPORTE"}>
+                              <option value="ESPORTE">Esporte</option>
+                              <option value="POLITICA">Política</option>
+                              <option value="PREDICAO">Predição</option>
+                              <option value="ENTRETENIMENTO">Entretenimento</option>
+                              <option value="ECONOMIA">Economia</option>
+                            </SelectInput>
+                          </Field>
+
+                          <Field label="Tipo">
+                            <SelectInput name="eventType" defaultValue={event.type || "Futebol"}>
+                              <option value="Futebol">Futebol</option>
+                              <option value="F1">F1</option>
+                              <option value="Tênis">Tênis</option>
+                              <option value="Vôlei">Vôlei</option>
+                              <option value="Atletismo">Atletismo</option>
+                              <option value="Eleições">Eleições</option>
+                              <option value="Variados">Variados</option>
+                              <option value="Predição manual">Predição manual</option>
+                            </SelectInput>
+                          </Field>
+
+                          <Field label="Status">
+                            <SelectInput name="eventStatus" defaultValue={event.status || "ATIVO"}>
+                              <option value="RASCUNHO">Rascunho</option>
+                              <option value="ATIVO">Aberto</option>
+                              <option value="EM_ANDAMENTO">Em andamento</option>
+                              <option value="ENCERRADO">Finalizado</option>
+                              <option value="ARQUIVADO">Arquivado</option>
+                            </SelectInput>
+                          </Field>
+
+                          <Field label="Data inicial">
+                            <TextInput name="eventStartsAt" type="date" defaultValue={event.startsAt?.slice(0, 10) ?? ""} />
+                          </Field>
+
+                          <Field label="Data final">
+                            <TextInput name="eventEndsAt" type="date" defaultValue={event.endsAt?.slice(0, 10) ?? ""} />
+                          </Field>
+
+                          <Field label="Descrição" asLabel={false}>
+                            <textarea
+                              name="eventDescription"
+                              defaultValue={event.description ?? ""}
+                              className="min-h-[72px] rounded-md border border-line px-3 py-2 text-sm font-normal text-ink outline-none transition focus:border-field focus:ring-2 focus:ring-field/15 md:col-span-2"
+                            />
+                          </Field>
+                        </div>
+
+                        <div className="flex justify-end gap-2 border-t border-line pt-3">
+                          <button
+                            type="button"
+                            onClick={(clickEvent) =>
+                              (clickEvent.currentTarget.closest("dialog") as HTMLDialogElement | null)?.close()
+                            }
+                            className="rounded-md border border-line bg-white px-4 py-2 text-sm font-black text-coal"
+                          >
+                            Cancelar
+                          </button>
+                          <button type="submit" className="rounded-md bg-field px-4 py-2 text-sm font-black text-white">
+                            Salvar alterações
+                          </button>
+                        </div>
+                      </form>
+                    </dialog>
+                  </article>
                 );
               })}
             </div>
