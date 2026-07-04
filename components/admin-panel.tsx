@@ -58,6 +58,7 @@ type AdminSection =
   | "communities"
   | "events"
   | "contestTypes"
+  | "archived"
   | "api"
   | "whatsapp"
   | "games"
@@ -1092,7 +1093,7 @@ export function AdminPanel({ initialData }: { initialData: AdminPoolData }) {
         </div>
         <nav className="mx-auto grid max-w-7xl grid-cols-1 gap-2 px-4 pb-4 text-sm font-semibold sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-6 lg:px-6">
           {[
-            ["Estrutura", [["communities", "Comunidades"], ["events", "Eventos"], ["games", "Disputas"], ["contestTypes", "Tipos"]]],
+            ["Estrutura", [["communities", "Comunidades"], ["events", "Eventos"], ["games", "Disputas"], ["contestTypes", "Tipos"], ["archived", "Itens arquivados"]]],
             ["Operação", [["players", "Palpiteiros"], ["predictions", "Palpites"]]],
             ["Financeiro", [["finance", "Financeiro"]]],
             ["Auditoria", [["audit", "Auditoria"]]],
@@ -1175,9 +1176,13 @@ export function AdminPanel({ initialData }: { initialData: AdminPoolData }) {
                         className={`rounded-full px-2 py-0.5 text-[0.68rem] font-black uppercase ${
                           pool.status === "FECHADO"
                             ? "bg-red-100 text-red-800"
-                            : pool.status === "ARQUIVADA"
-                              ? "bg-coal/10 text-coal/60"
-                              : "bg-blue-100 text-blue-800"
+                            : pool.status === "ARQUIVADO"
+                              ? "bg-black text-white"
+                              : pool.status === "EM ANDAMENTO"
+                                ? "bg-green-100 text-green-800"
+                                : pool.status === "FINALIZADO"
+                                  ? "bg-fuchsia-900 text-white"
+                                  : "bg-blue-100 text-blue-800"
                         }`}
                       >
                         {pool.status || "ABERTO"}
@@ -1262,7 +1267,7 @@ export function AdminPanel({ initialData }: { initialData: AdminPoolData }) {
                         >
                           <option value="ABERTO">Aberto</option>
                           <option value="FECHADO">Fechado</option>
-                          <option value="ARQUIVADA">Arquivada</option>
+                          <option value="ARQUIVADO">Arquivado</option>
                         </SelectInput>
                       </Field>
 
@@ -1941,6 +1946,54 @@ export function AdminPanel({ initialData }: { initialData: AdminPoolData }) {
 
             <div className="mt-5 rounded-md border border-dashed border-line bg-white/80 p-3 text-sm text-coal/70">
               Próximo passo: transformar estes modelos em configuração persistida e fazer o formulário de Disputas mudar conforme o tipo escolhido.
+            </div>
+          </section>
+        ) : null}
+
+        {activeSection === "archived" ? (
+          <section id="admin-arquivados" className="rounded-lg border border-line bg-white p-4 shadow-panel lg:col-span-2">
+            <h2 className="text-xl font-semibold text-ink">Itens arquivados</h2>
+            <p className="mt-1 text-sm text-coal/70">
+              Itens arquivados não aparecem para usuários nem nas listas principais. Eles poderão ser reabertos futuramente.
+            </p>
+
+            <div className="mt-5 grid gap-3">
+              <div className="rounded-lg border border-line bg-mist/40 p-3">
+                <h3 className="text-sm font-black text-ink">Comunidades arquivadas</h3>
+                <div className="mt-3 grid gap-2">
+                  {data.adminPools.filter((pool) => pool.status === "ARQUIVADO").length === 0 ? (
+                    <p className="text-sm font-semibold text-coal/60">Nenhuma comunidade arquivada.</p>
+                  ) : null}
+
+                  {data.adminPools
+                    .filter((pool) => pool.status === "ARQUIVADO")
+                    .map((pool) => (
+                      <article
+                        key={pool.id}
+                        className="flex flex-wrap items-center justify-between gap-2 rounded-md border border-line bg-white px-3 py-2"
+                      >
+                        <span className="text-sm font-black text-ink">{pool.name}</span>
+                        <span className="rounded-full bg-black px-2 py-0.5 text-[0.68rem] font-black uppercase text-white">
+                          ARQUIVADO
+                        </span>
+                      </article>
+                    ))}
+                </div>
+              </div>
+
+              <div className="rounded-lg border border-line bg-mist/40 p-3">
+                <h3 className="text-sm font-black text-ink">Eventos arquivados</h3>
+                <p className="mt-3 text-sm font-semibold text-coal/60">
+                  A listagem de eventos arquivados será conectada na próxima etapa.
+                </p>
+              </div>
+
+              <div className="rounded-lg border border-line bg-mist/40 p-3">
+                <h3 className="text-sm font-black text-ink">Disputas arquivadas</h3>
+                <p className="mt-3 text-sm font-semibold text-coal/60">
+                  A listagem de disputas arquivadas será conectada na próxima etapa.
+                </p>
+              </div>
             </div>
           </section>
         ) : null}
