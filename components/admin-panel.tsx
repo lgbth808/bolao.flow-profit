@@ -1187,7 +1187,7 @@ export function AdminPanel({ initialData }: { initialData: AdminPoolData }) {
             </div>
 
             <div className="mt-5 grid gap-2">
-              <div className="hidden grid-cols-[56px_minmax(240px,1.4fr)_120px_minmax(220px,1fr)_minmax(190px,1fr)_150px] items-center gap-3 px-3 text-[0.68rem] font-bold uppercase tracking-[0.10em] text-coal/45 md:grid">
+              <div className="hidden grid-cols-[96px_minmax(240px,1.4fr)_120px_minmax(220px,1fr)_minmax(190px,1fr)_150px] items-center gap-3 px-3 text-[0.68rem] font-bold uppercase tracking-[0.10em] text-coal/45 md:grid">
                 <span>Logo</span>
                 <span>Comunidade</span>
                 <span>Status</span>
@@ -1214,8 +1214,8 @@ export function AdminPanel({ initialData }: { initialData: AdminPoolData }) {
                     }
                     className="grid gap-1 text-left"
                   >
-                    <span className="grid w-full grid-cols-[56px_minmax(240px,1.4fr)_120px_minmax(220px,1fr)_minmax(190px,1fr)] items-center gap-3 text-sm text-ink">
-                      <span className="relative flex h-9 w-9 items-center justify-center rounded-md border border-line bg-white text-[0.55rem] font-bold text-coal/45">
+                    <span className="grid w-full grid-cols-[96px_minmax(240px,1.4fr)_120px_minmax(220px,1fr)_minmax(190px,1fr)] items-center gap-3 text-sm text-ink">
+                      <span className="relative flex h-10 w-16 items-center justify-center rounded-md border border-line bg-white text-[0.55rem] font-bold text-coal/45">
                         {pool.logoUrl ? (
                           <img
                             src={pool.logoUrl}
@@ -1280,7 +1280,7 @@ export function AdminPanel({ initialData }: { initialData: AdminPoolData }) {
                         alert("Comunidade arquivada.");
                         window.location.reload();
                       }}
-                      className="inline-flex min-w-[76px] items-center justify-center rounded-xl border border-neutral-700 bg-neutral-800 px-3 py-2 text-xs font-bold text-white shadow-sm transition hover:bg-neutral-950"
+                      className="inline-flex min-w-[86px] items-center justify-center rounded-xl border border-black bg-black px-3 py-2 text-xs font-bold text-white shadow-sm transition hover:bg-neutral-800"
                     >
                       Arquivar
                     </button>
@@ -3506,7 +3506,7 @@ export function AdminPanel({ initialData }: { initialData: AdminPoolData }) {
                   resetNewGameFormState();
                   setActiveModal(null);
                 }}
-                className="flex h-9 w-9 items-center justify-center rounded-md border border-line text-lg font-semibold text-coal transition hover:border-field hover:text-field"
+                className="flex h-10 w-16 items-center justify-center rounded-md border border-line text-lg font-semibold text-coal transition hover:border-field hover:text-field"
                 aria-label="Fechar cadastro"
               >
                 ×
