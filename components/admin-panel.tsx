@@ -1081,7 +1081,7 @@ export function AdminPanel({ initialData }: { initialData: AdminPoolData }) {
         <section id="admin-boloes" className="rounded-lg border border-line bg-white p-4 shadow-panel lg:col-span-2">
           <h2 className="text-xl font-semibold text-ink">Comunidades</h2>
           <p className="mt-1 text-sm text-coal/70">
-            Cadastre comunidades, identidade visual, domínio, logos e PIX padrão.
+            Cadastre cada bet com nome, logo, responsável financeiro e PIX padrão.
           </p>
 
             <button
@@ -1109,13 +1109,13 @@ export function AdminPanel({ initialData }: { initialData: AdminPoolData }) {
                 className="mt-3"
               >
                 <div className="grid gap-3">
-                  <Field label="Nome">
+                  <Field label="Nome da bet">
                     <TextInput name="name" defaultValue={pool.name} required />
                   </Field>
                   <Field label="PIX">
                     <TextInput name="pixKey" defaultValue={pool.pixKey} required />
                   </Field>
-                  <Field label="Titular">
+                  <Field label="Financeiro padrão">
                     <TextInput
                       name="pixOwner"
                       defaultValue={pool.pixOwner}
@@ -1128,7 +1128,7 @@ export function AdminPanel({ initialData }: { initialData: AdminPoolData }) {
                     disabled={isBusy}
                     className="h-9 rounded-md bg-ink px-3 text-xs font-semibold text-white transition hover:bg-ink/90 disabled:bg-coal/30"
                   >
-                    Salvar bolão
+                    Salvar comunidade
                   </button>
                   <button
                     type="button"
@@ -1136,7 +1136,7 @@ export function AdminPanel({ initialData }: { initialData: AdminPoolData }) {
                     onClick={() => deletePool(pool.id)}
                     className="h-9 rounded-md border border-red-200 bg-red-50 px-3 text-xs font-semibold text-red-700 transition hover:bg-red-100 disabled:text-red-300"
                   >
-                    Excluir bolão
+                    Excluir comunidade
                   </button>
                 </div>
               </form>
@@ -2813,7 +2813,7 @@ export function AdminPanel({ initialData }: { initialData: AdminPoolData }) {
                   disabled={isBusy}
                   className="h-11 rounded-md bg-field px-4 text-sm font-semibold text-white transition hover:bg-field/90 disabled:bg-coal/30"
                 >
-                  Salvar bolão
+                  Salvar comunidade
                 </button>
               </form>
             ) : null}

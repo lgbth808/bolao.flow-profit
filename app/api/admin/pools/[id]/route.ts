@@ -6,6 +6,7 @@ export const dynamic = "force-dynamic";
 
 const poolUpdateSchema = z.object({
   name: z.string().trim().min(2).optional(),
+  logoUrl: z.string().trim().optional(),
   pixKey: z.string().trim().min(2).optional(),
   pixOwner: z.string().trim().min(2).optional()
 });
