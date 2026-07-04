@@ -1297,14 +1297,20 @@ export function AdminPanel({ initialData }: { initialData: AdminPoolData }) {
 
                         const form = event.currentTarget;
                         const formData = new FormData(form);
+                        const logoFile = formData.get("logoFile");
+                        let logoUrl = String(formData.get("logoUrl") ?? pool.logoUrl ?? "");
 
-                        const result = await readApi(
+                        if (logoFile instanceof File && logoFile.size > 0) {
+                          logoUrl = await uploadCommunityLogo(pool.id, logoFile);
+                        }
+
+                        await readApi(
                           await fetch(`/api/admin/pools/${pool.id}`, {
                             method: "PUT",
                             headers: { "content-type": "application/json" },
                             body: JSON.stringify({
                               name: String(formData.get("name") ?? ""),
-                              logoUrl: String(formData.get("logoUrl") ?? ""),
+                              logoUrl,
                               pixKey: String(formData.get("pixKey") ?? ""),
                               pixOwner: String(formData.get("pixOwner") ?? ""),
                               status: String(formData.get("status") ?? "ABERTO")
