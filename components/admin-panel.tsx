@@ -1187,7 +1187,7 @@ export function AdminPanel({ initialData }: { initialData: AdminPoolData }) {
             </div>
 
             <div className="mt-5 grid gap-2">
-              <div className="hidden grid-cols-[96px_minmax(240px,1.4fr)_120px_minmax(220px,1fr)_minmax(190px,1fr)_150px] items-center gap-3 px-3 text-[0.68rem] font-bold uppercase tracking-[0.10em] text-coal/45 md:grid">
+              <div className="hidden grid-cols-[88px_minmax(240px,1.35fr)_120px_minmax(210px,1fr)_minmax(180px,1fr)_190px] items-center gap-3 px-3 text-[0.68rem] font-bold uppercase tracking-[0.10em] text-coal/45 md:grid">
                 <span>Logo</span>
                 <span>Comunidade</span>
                 <span>Status</span>
@@ -1205,7 +1205,7 @@ export function AdminPanel({ initialData }: { initialData: AdminPoolData }) {
               {data.adminPools.map((pool) => (
                 <article
                   key={pool.id}
-                  className="grid gap-3 rounded-2xl border border-sky-500/20 bg-white/90 px-4 py-3 shadow-sm transition hover:bg-white md:grid-cols-[1fr_136px] md:items-center"
+                  className="grid gap-3 rounded-2xl border border-sky-500/20 bg-white/90 px-4 py-3 shadow-sm transition hover:bg-white md:grid-cols-[1fr_180px] md:items-center"
                 >
                   <button
                     type="button"
@@ -1214,8 +1214,8 @@ export function AdminPanel({ initialData }: { initialData: AdminPoolData }) {
                     }
                     className="grid gap-1 text-left"
                   >
-                    <span className="grid w-full grid-cols-[96px_minmax(240px,1.4fr)_120px_minmax(220px,1fr)_minmax(190px,1fr)] items-center gap-3 text-sm text-ink">
-                      <span className="relative flex h-10 w-16 items-center justify-center rounded-md border border-line bg-white text-[0.55rem] font-bold text-coal/45">
+                    <span className="grid w-full grid-cols-[88px_minmax(240px,1.35fr)_120px_minmax(210px,1fr)_minmax(180px,1fr)] items-center gap-3 text-sm text-ink">
+                      <span className="relative flex h-11 w-11 items-center justify-center rounded-md border border-line bg-white text-[0.55rem] font-bold text-coal/45">
                         {pool.logoUrl ? (
                           <img
                             src={pool.logoUrl}
@@ -1248,7 +1248,7 @@ export function AdminPanel({ initialData }: { initialData: AdminPoolData }) {
                     </span>
                   </button>
 
-                  <div className="flex gap-2">
+                  <div className="flex justify-end gap-2">
                     <button
                       type="button"
                       onClick={() =>
@@ -1375,7 +1375,7 @@ export function AdminPanel({ initialData }: { initialData: AdminPoolData }) {
                           Excluir comunidade
                         </button>
 
-                        <div className="flex gap-2">
+                        <div className="flex justify-end gap-2">
                           <button
                             type="button"
                             onClick={(event) =>
@@ -1627,7 +1627,7 @@ export function AdminPanel({ initialData }: { initialData: AdminPoolData }) {
                       </span>
                     </div>
 
-                    <div className="flex gap-2">
+                    <div className="flex justify-end gap-2">
                       <button
                         type="button"
                         onClick={() =>
@@ -3506,7 +3506,7 @@ export function AdminPanel({ initialData }: { initialData: AdminPoolData }) {
                   resetNewGameFormState();
                   setActiveModal(null);
                 }}
-                className="flex h-10 w-16 items-center justify-center rounded-md border border-line text-lg font-semibold text-coal transition hover:border-field hover:text-field"
+                className="flex h-11 w-11 items-center justify-center rounded-md border border-line text-lg font-semibold text-coal transition hover:border-field hover:text-field"
                 aria-label="Fechar cadastro"
               >
                 ×
