@@ -1166,24 +1166,23 @@ export function AdminPanel({ initialData }: { initialData: AdminPoolData }) {
                     className="grid gap-1 text-left"
                   >
                     <span className="grid w-full grid-cols-[44px_minmax(190px,1.4fr)_120px_minmax(190px,1fr)_minmax(160px,1fr)] items-center gap-3 text-sm text-ink">
-                      <span className="flex h-9 w-9 items-center justify-center rounded-md border border-line bg-white text-[0.55rem] font-black text-coal/45">
-                        LOGO
-                      </span>
+                      {pool.logoUrl ? (
+                        <img
+                          src={pool.logoUrl}
+                          alt={pool.name}
+                          className="h-9 w-9 rounded-md border border-line bg-white object-contain"
+                        />
+                      ) : (
+                        <span className="flex h-9 w-9 items-center justify-center rounded-md border border-line bg-white text-[0.55rem] font-black text-coal/45">
+                          LOGO
+                        </span>
+                      )}
 
                       <span className="font-black">{pool.name}</span>
 
                       <span
-                        className={`w-fit rounded-md px-3 py-1 text-[0.68rem] font-black uppercase tracking-[0.08em] ${
-                          pool.status === "FECHADO"
-                            ? "bg-red-600 text-white"
-                            : pool.status === "ARQUIVADO"
-                              ? "bg-black text-white"
-                              : pool.status === "EM ANDAMENTO"
-                                ? "bg-green-600 text-white"
-                                : pool.status === "FINALIZADO"
-                                  ? "bg-fuchsia-800 text-white"
-                                  : "bg-blue-600 text-white"
-                        }`}
+                        className="rounded-md px-3 py-1 text-[0.68rem] font-black uppercase tracking-[0.08em]"
+                        style={statusBadgeStyle(pool.status)}
                       >
                         {pool.status || "ABERTO"}
                       </span>
