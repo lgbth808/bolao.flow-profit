@@ -321,6 +321,22 @@ type AdminEventRow = {
   }>;
 };
 
+function statusBadgeStyle(status?: string | null) {
+  switch (status) {
+    case "FECHADO":
+      return { backgroundColor: "#dc2626", color: "#ffffff" };
+    case "EM ANDAMENTO":
+      return { backgroundColor: "#16a34a", color: "#ffffff" };
+    case "FINALIZADO":
+      return { backgroundColor: "#86198f", color: "#ffffff" };
+    case "ARQUIVADO":
+      return { backgroundColor: "#000000", color: "#ffffff" };
+    case "ABERTO":
+    default:
+      return { backgroundColor: "#2563eb", color: "#ffffff" };
+  }
+}
+
 export function AdminPanel({ initialData }: { initialData: AdminPoolData }) {
   const [data, setData] = useState(initialData);
   const [activeSection, setActiveSection] = useState<AdminSection>("communities");
