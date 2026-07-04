@@ -300,9 +300,49 @@ function ScoreFields({ game }: { game?: AdminGame }) {
   );
 }
 
+
+type AdminEventRow = {
+  id: string;
+  name: string;
+  category: string;
+  status: string;
+  startsAt?: string | null;
+  endsAt?: string | null;
+  eventCommunities?: Array<{
+    pool?: {
+      id: string;
+      name: string;
+    } | null;
+  }>;
+};
+
 export function AdminPanel({ initialData }: { initialData: AdminPoolData }) {
   const [data, setData] = useState(initialData);
   const [activeSection, setActiveSection] = useState<AdminSection>("communities");
+  const [adminEvents, setAdminEvents] = useState<AdminEventRow[]>([]);
+
+  useEffect(() => {
+    if (activeSection !== "events") return;
+
+    let cancelled = false;
+
+    fetch("/api/admin/events")
+      .then((response) => response.json())
+      .then((payload) => {
+        if (!cancelled && payload?.events) {
+          setAdminEvents(payload.events);
+        }
+      })
+      .catch(() => {
+        if (!cancelled) setAdminEvents([]);
+      });
+
+    return () => {
+      cancelled = true;
+    };
+  }, [activeSection]);
+
+
   const [activeModal, setActiveModal] = useState<AdminModal>(null);
   const [apiKey, setApiKey] = useState("");
   const [fixtureCandidates, setFixtureCandidates] = useState<FixtureCandidate[]>([]);
@@ -1311,7 +1351,78 @@ export function AdminPanel({ initialData }: { initialData: AdminPoolData }) {
               Crie o evento global e publique nas comunidades com financeiro, PIX, valor e regra específica por comunidade.
             </p>
 
+            <div className="mt-5 flex flex-wrap items-center justify-between gap-3">
+              <h3 className="text-base font-black text-ink">Eventos</h3>
+              <button
+                type="button"
+                onClick={() =>
+                  document
+                    .getElementById("admin-eventos-form")
+                    ?.scrollIntoView({ behavior: "smooth", block: "start" })
+                }
+                className="rounded-md bg-field px-4 py-2 text-sm font-black text-white shadow-sm transition hover:-translate-y-0.5 hover:shadow-panel"
+              >
+                + Novo evento
+              </button>
+            </div>
+
+            <div className="mt-3 grid gap-2">
+              {adminEvents.length === 0 ? (
+                <div className="rounded-md border border-dashed border-line bg-mist/60 p-3 text-sm text-coal/70">
+                  Nenhum evento cadastrado.
+                </div>
+              ) : null}
+
+              {adminEvents.map((event) => {
+                const status = event.status || "RASCUNHO";
+                const statusLabel =
+                  status === "ATIVO"
+                    ? "Aberto"
+                    : status === "EM_ANDAMENTO"
+                      ? "Em andamento"
+                      : status === "ENCERRADO"
+                        ? "Finalizado"
+                        : status;
+
+                const statusColor =
+                  status === "EM_ANDAMENTO"
+                    ? "bg-green-100 text-green-800"
+                    : status === "ATIVO"
+                      ? "bg-blue-100 text-blue-800"
+                      : status === "ENCERRADO"
+                        ? "bg-coal/10 text-coal/70"
+                        : "bg-canary/30 text-coal";
+
+                const communities =
+                  event.eventCommunities
+                    ?.map((community) => community.pool?.name)
+                    .filter(Boolean) ?? [];
+
+                return (
+                  <button
+                    key={event.id}
+                    type="button"
+                    className="grid gap-1 rounded-lg border border-line bg-mist/40 px-3 py-2 text-left transition hover:border-field hover:bg-white"
+                  >
+                    <div className="flex flex-wrap items-center gap-2 text-sm font-black text-ink">
+                      <span>{event.name}</span>
+                      <span className={`rounded-full px-2 py-0.5 text-[0.68rem] font-black uppercase ${statusColor}`}>
+                        {statusLabel}
+                      </span>
+                      <span className="text-xs font-semibold text-coal/60">
+                        • {event.category || "Sem categoria"} • Tipo não definido • {communities.length} comunidade{communities.length === 1 ? "" : "s"}
+                      </span>
+                    </div>
+                    <div className="text-xs font-semibold text-coal/55">
+                      Comunidades: {communities.length ? communities.join(", ") : "nenhuma"}
+                    </div>
+                  </button>
+                );
+              })}
+            </div>
+
             <form
+              id="admin-eventos-form"
               className="mt-5 grid gap-5"
               onSubmit={async (event) => {
                 event.preventDefault();
