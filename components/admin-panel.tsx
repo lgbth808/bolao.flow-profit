@@ -305,6 +305,7 @@ type AdminEventRow = {
   id: string;
   name: string;
   category: string;
+  type?: string | null;
   status: string;
   startsAt?: string | null;
   endsAt?: string | null;
@@ -1403,16 +1404,18 @@ export function AdminPanel({ initialData }: { initialData: AdminPoolData }) {
                     className="grid gap-1 rounded-lg border border-line bg-mist/40 px-3 py-2 text-left transition hover:border-field hover:bg-white"
                   >
                     <div className="flex flex-wrap items-center gap-2 text-sm font-black text-ink">
+                      <span className="flex h-7 w-7 items-center justify-center rounded-md border border-line bg-white text-[0.6rem] font-black text-coal/50">
+                        LOGO
+                      </span>
+                      <span>•</span>
                       <span>{event.name}</span>
+                      <span>•</span>
                       <span className={`rounded-full px-2 py-0.5 text-[0.68rem] font-black uppercase ${statusColor}`}>
                         {statusLabel}
                       </span>
                       <span className="text-xs font-semibold text-coal/60">
-                        • {event.category || "Sem categoria"} • Tipo não definido • {communities.length} comunidade{communities.length === 1 ? "" : "s"}
+                        • {event.category || "Sem categoria"} • {event.type || "Tipo não definido"} • {communities.length} comunidade{communities.length === 1 ? "" : "s"}
                       </span>
-                    </div>
-                    <div className="text-xs font-semibold text-coal/55">
-                      Comunidades: {communities.length ? communities.join(", ") : "nenhuma"}
                     </div>
                   </button>
                 );
@@ -1450,6 +1453,7 @@ export function AdminPanel({ initialData }: { initialData: AdminPoolData }) {
                       description: String(formData.get("eventDescription") ?? ""),
                       logoUrl: String(formData.get("eventLogoUrl") ?? ""),
                       category: String(formData.get("eventCategory") ?? "ESPORTE"),
+                      type: String(formData.get("eventType") ?? ""),
                       startsAt: String(formData.get("eventStartsAt") ?? ""),
                       endsAt: String(formData.get("eventEndsAt") ?? ""),
                       status: String(formData.get("eventStatus") ?? "ATIVO"),
@@ -1482,13 +1486,26 @@ export function AdminPanel({ initialData }: { initialData: AdminPoolData }) {
                     <TextInput name="eventName" placeholder="Ex.: World Cup 2026" required />
                   </Field>
 
-                  <Field label="Tipo/Categoria do evento">
+                  <Field label="Categoria">
                     <SelectInput name="eventCategory" defaultValue="ESPORTE">
                       <option value="ESPORTE">Esporte</option>
                       <option value="POLITICA">Política</option>
                       <option value="PREDICAO">Predição</option>
                       <option value="ENTRETENIMENTO">Entretenimento</option>
                       <option value="ECONOMIA">Economia</option>
+                    </SelectInput>
+                  </Field>
+
+                  <Field label="Tipo">
+                    <SelectInput name="eventType" defaultValue="Futebol">
+                      <option value="Futebol">Futebol</option>
+                      <option value="F1">F1</option>
+                      <option value="Tênis">Tênis</option>
+                      <option value="Vôlei">Vôlei</option>
+                      <option value="Atletismo">Atletismo</option>
+                      <option value="Eleições">Eleições</option>
+                      <option value="Variados">Variados</option>
+                      <option value="Predição manual">Predição manual</option>
                     </SelectInput>
                   </Field>
 

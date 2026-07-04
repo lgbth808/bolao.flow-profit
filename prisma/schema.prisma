@@ -46,6 +46,7 @@ model Event {
   description String?
   logoUrl     String?
   category    String   @default("ESPORTE")
+  type        String?
   startsAt    DateTime?
   endsAt      DateTime?
   status      String   @default("ATIVO")
