@@ -1149,7 +1149,7 @@ export function AdminPanel({ initialData }: { initialData: AdminPoolData }) {
               {data.adminPools.map((pool) => (
                 <article
                   key={pool.id}
-                  className="grid gap-3 rounded-lg border border-line bg-mist/40 p-3 md:grid-cols-[1fr_120px] md:items-center"
+                  className="grid gap-3 rounded-xl border border-line bg-white/70 px-3 py-2 shadow-sm md:grid-cols-[1fr_136px] md:items-center"
                 >
                   <button
                     type="button"
@@ -1198,7 +1198,7 @@ export function AdminPanel({ initialData }: { initialData: AdminPoolData }) {
                       onClick={() =>
                         (document.getElementById(`modal-community-${pool.id}`) as HTMLDialogElement | null)?.showModal()
                       }
-                      className="rounded-md border border-field/30 bg-white px-3 py-2 text-xs font-black text-field"
+                      className="rounded-lg border border-field/25 bg-white px-3 py-2 text-xs font-black text-field shadow-sm"
                     >
                       Editar
                     </button>
@@ -1224,7 +1224,7 @@ export function AdminPanel({ initialData }: { initialData: AdminPoolData }) {
                         alert("Comunidade arquivada.");
                         window.location.reload();
                       }}
-                      className="rounded-md border border-black/20 bg-black px-3 py-2 text-xs font-black text-white"
+                      className="rounded-lg border border-neutral-700 bg-neutral-900 px-3 py-2 text-xs font-black text-white shadow-sm"
                     >
                       Arquivar
                     </button>
