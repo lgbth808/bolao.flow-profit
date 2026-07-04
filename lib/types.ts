@@ -44,6 +44,7 @@ export type PublicGame = {
 export type PublicPool = {
   id: string;
   name: string;
+  logoUrl: string | null;
   pixKey: string;
   pixOwner: string;
 };

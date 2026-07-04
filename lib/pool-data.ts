@@ -96,6 +96,7 @@ const predictionGameSummarySelect = {
 const poolPublicSelect = {
   id: true,
   name: true,
+  logoUrl: true,
   pixKey: true,
   pixOwner: true
 } satisfies Prisma.PoolSelect;
@@ -743,6 +744,7 @@ export async function getPublicPoolData(
     pools: visiblePools.map((pool) => ({
       id: pool.id,
       name: pool.name,
+      logoUrl: pool.logoUrl,
       pixKey: pool.pixKey,
       pixOwner: pool.pixOwner
     })),
@@ -843,6 +845,7 @@ export async function getAdminPoolData(): Promise<AdminPoolData> {
     adminPools: pools.map((pool) => ({
       id: pool.id,
       name: pool.name,
+      logoUrl: pool.logoUrl,
       pixKey: pool.pixKey,
       pixOwner: pool.pixOwner
     })),

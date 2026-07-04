@@ -26,6 +26,7 @@ model Player {
 model Pool {
   id        String   @id @default(cuid())
   name      String   @unique
+  logoUrl   String?
   pixKey    String   @default("91 98258-5313")
   pixOwner  String   @default("Rosely Silva")
   players   Player[]

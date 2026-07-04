@@ -1044,7 +1044,7 @@ export function AdminPanel({ initialData }: { initialData: AdminPoolData }) {
             </form>
           </div>
         </div>
-        <nav className="mx-auto grid max-w-7xl gap-3 overflow-x-auto px-4 pb-4 text-sm font-semibold lg:px-6">
+        <nav className="mx-auto grid max-w-7xl gap-3 px-4 pb-4 text-sm font-semibold lg:px-6">
           {[
             ["Estrutura", [["communities", "Comunidades"], ["events", "Eventos"], ["games", "Disputas"], ["contestTypes", "Tipos"]]],
             ["Operação", [["players", "Palpiteiros"], ["predictions", "Palpites"]]],
@@ -1053,7 +1053,7 @@ export function AdminPanel({ initialData }: { initialData: AdminPoolData }) {
             ["Comunicação", [["whatsapp", "WhatsApp"]]],
             ["Integrações", [["api", "API-Football"]]]
           ].map(([group, items]) => (
-            <div key={group as string} className="flex shrink-0 items-center gap-2">
+            <div key={group as string} className="grid gap-2 rounded-lg border border-line bg-white/80 p-3 shadow-sm">
               <span className="rounded-md bg-white/80 px-2 py-1 text-xs font-black uppercase tracking-[0.08em] text-coal/55">
                 {group as string}
               </span>
@@ -1078,72 +1078,230 @@ export function AdminPanel({ initialData }: { initialData: AdminPoolData }) {
 
       <div className="mx-auto grid max-w-7xl gap-5 px-4 py-6 lg:grid-cols-[0.95fr_1.35fr] lg:px-6">
         {activeSection === "communities" ? (
-        <section id="admin-boloes" className="rounded-lg border border-line bg-white p-4 shadow-panel lg:col-span-2">
-          <h2 className="text-xl font-semibold text-ink">Comunidades</h2>
-          <p className="mt-1 text-sm text-coal/70">
-            Cadastre cada bet com nome, logo, responsável financeiro e PIX padrão.
-          </p>
-
-            <button
-              type="button"
-              disabled={isBusy}
-              onClick={() => setActiveModal("pool")}
-              className="h-11 rounded-md bg-field px-4 text-sm font-semibold text-white transition hover:bg-field/90 disabled:bg-coal/30"
-            >
-              Cadastrar comunidade
-            </button>
-
-          <div className="mt-5 grid gap-3">
-            {data.adminPools.length === 0 ? (
-              <div className="rounded-md border border-line bg-mist/70 p-3 text-sm text-coal/70">
-                Nenhuma comunidade cadastrada.
+          <section id="admin-comunidades" className="rounded-lg border border-line bg-white p-4 shadow-panel lg:col-span-2">
+            <div className="flex flex-wrap items-start justify-between gap-3">
+              <div>
+                <h2 className="text-xl font-semibold text-ink">Comunidades</h2>
+                <p className="mt-1 text-sm text-coal/70">
+                  Cadastre cada bet com nome, logo, responsável financeiro e PIX padrão.
+                </p>
               </div>
-            ) : null}
-            {data.adminPools.map((pool) => (
-              <details key={pool.id} className="rounded-md border border-line p-3">
-                <summary className="cursor-pointer text-sm font-semibold text-ink">
-                  {pool.name}
-                </summary>
-              <form
-                onSubmit={(event) => handleUpdatePool(event, pool.id)}
-                className="mt-3"
+
+              <button
+                type="button"
+                onClick={() => {
+                  document
+                    .getElementById("modal-create-community")
+                    ?.dispatchEvent(new Event("open-modal", { bubbles: true }));
+                  (document.getElementById("modal-create-community") as HTMLDialogElement | null)?.showModal();
+                }}
+                className="rounded-md bg-field px-4 py-2 text-sm font-black text-white shadow-sm transition hover:-translate-y-0.5 hover:shadow-panel"
               >
-                <div className="grid gap-3">
-                  <Field label="Nome da bet">
-                    <TextInput name="name" defaultValue={pool.name} required />
-                  </Field>
-                  <Field label="PIX">
-                    <TextInput name="pixKey" defaultValue={pool.pixKey} required />
-                  </Field>
-                  <Field label="Financeiro padrão">
-                    <TextInput
-                      name="pixOwner"
-                      defaultValue={pool.pixOwner}
-                      required
-                    />
-                  </Field>
+                + Nova comunidade
+              </button>
+            </div>
+
+            <div className="mt-5 grid gap-2">
+              {data.adminPools.length === 0 ? (
+                <div className="rounded-md border border-dashed border-line bg-mist/60 p-3 text-sm text-coal/70">
+                  Nenhuma comunidade cadastrada.
                 </div>
-                <div className="mt-3 flex flex-wrap gap-2">
-                  <button
-                    disabled={isBusy}
-                    className="h-9 rounded-md bg-ink px-3 text-xs font-semibold text-white transition hover:bg-ink/90 disabled:bg-coal/30"
-                  >
-                    Salvar comunidade
-                  </button>
+              ) : null}
+
+              {data.adminPools.map((pool) => (
+                <article
+                  key={pool.id}
+                  className="grid gap-2 rounded-lg border border-line bg-mist/40 p-3 sm:grid-cols-[1fr_auto] sm:items-center"
+                >
                   <button
                     type="button"
-                    disabled={isBusy}
-                    onClick={() => deletePool(pool.id)}
-                    className="h-9 rounded-md border border-red-200 bg-red-50 px-3 text-xs font-semibold text-red-700 transition hover:bg-red-100 disabled:text-red-300"
+                    onClick={() =>
+                      (document.getElementById(`modal-community-${pool.id}`) as HTMLDialogElement | null)?.showModal()
+                    }
+                    className="grid gap-1 text-left"
                   >
-                    Excluir comunidade
+                    <span className="text-sm font-black text-ink">{pool.name}</span>
+                    <span className="text-xs font-semibold text-coal/60">
+                      Financeiro: {pool.pixOwner || "Não informado"} · PIX: {pool.pixKey || "Não informado"}
+                    </span>
+                  </button>
+
+                  <button
+                    type="button"
+                    onClick={() =>
+                      (document.getElementById(`modal-community-${pool.id}`) as HTMLDialogElement | null)?.showModal()
+                    }
+                    className="rounded-md border border-field/30 bg-white px-3 py-2 text-xs font-black text-field"
+                  >
+                    Editar
+                  </button>
+
+                  <dialog
+                    id={`modal-community-${pool.id}`}
+                    className="w-[min(92vw,560px)] rounded-xl border border-line bg-white p-0 shadow-panel backdrop:bg-ink/45"
+                  >
+                    <form
+                      className="grid gap-4 p-4"
+                      onSubmit={async (event) => {
+                        event.preventDefault();
+
+                        const form = event.currentTarget;
+                        const formData = new FormData(form);
+
+                        await readApi(
+                          await fetch(`/api/admin/pools/${pool.id}`, {
+                            method: "PUT",
+                            headers: { "content-type": "application/json" },
+                            body: JSON.stringify({
+                              name: String(formData.get("name") ?? ""),
+                              logoUrl: String(formData.get("logoUrl") ?? ""),
+                              pixKey: String(formData.get("pixKey") ?? ""),
+                              pixOwner: String(formData.get("pixOwner") ?? "")
+                            })
+                          })
+                        );
+
+                        window.location.reload();
+                      }}
+                    >
+                      <div>
+                        <h3 className="text-lg font-black text-ink">Editar comunidade</h3>
+                        <p className="mt-1 text-sm text-coal/65">
+                          Nome da bet, logo, financeiro padrão e PIX padrão.
+                        </p>
+                      </div>
+
+                      <Field label="Nome da bet">
+                        <TextInput name="name" defaultValue={pool.name} required />
+                      </Field>
+
+                      <Field label="Logo da bet">
+                        <TextInput
+                          name="logoUrl"
+                          defaultValue={pool.logoUrl ?? ""}
+                          placeholder="/assets/brand/sua-bet/logo.png"
+                        />
+                      </Field>
+
+                      <Field label="Financeiro padrão">
+                        <TextInput name="pixOwner" defaultValue={pool.pixOwner} required />
+                      </Field>
+
+                      <Field label="PIX padrão">
+                        <TextInput name="pixKey" defaultValue={pool.pixKey} required />
+                      </Field>
+
+                      <div className="flex flex-wrap justify-between gap-2 border-t border-line pt-3">
+                        <button
+                          type="button"
+                          onClick={async () => {
+                            if (!confirm("Excluir esta comunidade?")) return;
+
+                            await readApi(
+                              await fetch(`/api/admin/pools/${pool.id}`, {
+                                method: "DELETE"
+                              })
+                            );
+
+                            window.location.reload();
+                          }}
+                          className="rounded-md border border-red-200 bg-red-50 px-4 py-2 text-sm font-black text-red-700"
+                        >
+                          Excluir comunidade
+                        </button>
+
+                        <div className="flex gap-2">
+                          <button
+                            type="button"
+                            onClick={(event) =>
+                              (event.currentTarget.closest("dialog") as HTMLDialogElement | null)?.close()
+                            }
+                            className="rounded-md border border-line bg-white px-4 py-2 text-sm font-black text-coal"
+                          >
+                            Cancelar
+                          </button>
+                          <button
+                            type="submit"
+                            className="rounded-md bg-field px-4 py-2 text-sm font-black text-white"
+                          >
+                            Salvar alterações
+                          </button>
+                        </div>
+                      </div>
+                    </form>
+                  </dialog>
+                </article>
+              ))}
+            </div>
+
+            <dialog
+              id="modal-create-community"
+              className="w-[min(92vw,560px)] rounded-xl border border-line bg-white p-0 shadow-panel backdrop:bg-ink/45"
+            >
+              <form
+                className="grid gap-4 p-4"
+                onSubmit={async (event) => {
+                  event.preventDefault();
+
+                  const form = event.currentTarget;
+                  const formData = new FormData(form);
+
+                  await readApi(
+                    await fetch("/api/admin/pools", {
+                      method: "POST",
+                      headers: { "content-type": "application/json" },
+                      body: JSON.stringify({
+                        name: String(formData.get("name") ?? ""),
+                        logoUrl: String(formData.get("logoUrl") ?? ""),
+                        pixKey: String(formData.get("pixKey") ?? ""),
+                        pixOwner: String(formData.get("pixOwner") ?? "")
+                      })
+                    })
+                  );
+
+                  window.location.reload();
+                }}
+              >
+                <div>
+                  <h3 className="text-lg font-black text-ink">Nova comunidade</h3>
+                  <p className="mt-1 text-sm text-coal/65">
+                    Cadastre uma bet com financeiro e PIX padrão.
+                  </p>
+                </div>
+
+                <Field label="Nome da bet">
+                  <TextInput name="name" placeholder="Ex.: bet Amigos SóDoidos" required />
+                </Field>
+
+                <Field label="Logo da bet">
+                  <TextInput name="logoUrl" placeholder="/assets/brand/sua-bet/logo.png" />
+                </Field>
+
+                <Field label="Financeiro padrão">
+                  <TextInput name="pixOwner" placeholder="Nome do responsável" required />
+                </Field>
+
+                <Field label="PIX padrão">
+                  <TextInput name="pixKey" placeholder="Chave PIX" required />
+                </Field>
+
+                <div className="flex justify-end gap-2 border-t border-line pt-3">
+                  <button
+                    type="button"
+                    onClick={(event) =>
+                      (event.currentTarget.closest("dialog") as HTMLDialogElement | null)?.close()
+                    }
+                    className="rounded-md border border-line bg-white px-4 py-2 text-sm font-black text-coal"
+                  >
+                    Cancelar
+                  </button>
+                  <button type="submit" className="rounded-md bg-field px-4 py-2 text-sm font-black text-white">
+                    Criar comunidade
                   </button>
                 </div>
               </form>
-              </details>
-            ))}
-          </div>
-        </section>
+            </dialog>
+          </section>
         ) : null}
 
         {activeSection === "events" ? (
