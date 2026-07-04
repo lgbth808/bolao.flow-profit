@@ -63,7 +63,7 @@ export async function PATCH(
     if (!current) {
       return fail("Palpite não encontrado.", 404);
     }
-    if (input.paid && current.game.pool?.status === "FECHADA") {
+    if (input.paid && current.game.pool?.status === "FECHADO") {
       return fail(
         "Esta comunidade está temporariamente fechada pelo administrador.",
         403

@@ -1170,18 +1170,18 @@ export function AdminPanel({ initialData }: { initialData: AdminPoolData }) {
                       {pool.name}
                       <span
                         className={`rounded-full px-2 py-0.5 text-[0.68rem] font-black uppercase ${
-                          pool.status === "FECHADA"
-                            ? "bg-canary/30 text-coal"
+                          pool.status === "FECHADO"
+                            ? "bg-red-100 text-red-800"
                             : pool.status === "ARQUIVADA"
                               ? "bg-coal/10 text-coal/60"
                               : "bg-green-100 text-green-800"
                         }`}
                       >
-                        {pool.status === "FECHADA"
-                          ? "Fechada"
+                        {pool.status === "FECHADO"
+                          ? "Fechado"
                           : pool.status === "ARQUIVADA"
                             ? "Arquivada"
-                            : "Aberta"}
+                            : "Aberto"}
                       </span>
                     </span>
                     <span className="text-xs font-semibold text-coal/60">
@@ -1220,7 +1220,7 @@ export function AdminPanel({ initialData }: { initialData: AdminPoolData }) {
                               logoUrl: String(formData.get("logoUrl") ?? ""),
                               pixKey: String(formData.get("pixKey") ?? ""),
                               pixOwner: String(formData.get("pixOwner") ?? ""),
-                              status: String(formData.get("status") ?? "ABERTA")
+                              status: String(formData.get("status") ?? "ABERTO")
                             })
                           })
                         );
@@ -1259,10 +1259,10 @@ export function AdminPanel({ initialData }: { initialData: AdminPoolData }) {
                       <Field label="Status">
                         <SelectInput
                           name="status"
-                          defaultValue={pool.status ?? "ABERTA"}
+                          defaultValue={pool.status ?? "ABERTO"}
                         >
-                          <option value="ABERTA">Aberta</option>
-                          <option value="FECHADA">Fechada</option>
+                          <option value="ABERTO">Aberto</option>
+                          <option value="FECHADO">Fechado</option>
                           <option value="ARQUIVADA">Arquivada</option>
                         </SelectInput>
                       </Field>
@@ -1331,7 +1331,7 @@ export function AdminPanel({ initialData }: { initialData: AdminPoolData }) {
                         logoUrl: String(formData.get("logoUrl") ?? ""),
                         pixKey: String(formData.get("pixKey") ?? ""),
                         pixOwner: String(formData.get("pixOwner") ?? ""),
-                        status: "ABERTA"
+                        status: "ABERTO"
                       })
                     })
                   );
@@ -1438,7 +1438,7 @@ export function AdminPanel({ initialData }: { initialData: AdminPoolData }) {
                         ? "bg-coal/10 text-coal/70"
                         : status === "ENCERRADO"
                           ? "bg-coal/10 text-coal/70"
-                          : "bg-canary/30 text-coal";
+                          : "bg-red-100 text-red-800";
 
                 return (
                   <article

@@ -93,7 +93,7 @@ export async function PATCH(
       return fail(`Bolão ${hostPool.poolName} não encontrado.`, 404);
     }
 
-    if (databasePool.status === "FECHADA") {
+    if (databasePool.status === "FECHADO") {
       return fail(
         "Esta comunidade está temporariamente fechada pelo administrador.",
         403
@@ -186,7 +186,7 @@ export async function DELETE(
       return fail(`Bolão ${hostPool.poolName} não encontrado.`, 404);
     }
 
-    if (databasePool.status === "FECHADA") {
+    if (databasePool.status === "FECHADO") {
       return fail(
         "Esta comunidade está temporariamente fechada pelo administrador.",
         403

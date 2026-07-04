@@ -35,7 +35,7 @@ export async function POST(request: Request) {
       request.headers
     );
 
-    if (databasePool?.status === "FECHADA") {
+    if (databasePool?.status === "FECHADO") {
       return fail(
         "Esta comunidade está temporariamente fechada pelo administrador.",
         403
