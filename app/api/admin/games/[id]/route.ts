@@ -14,6 +14,7 @@ export const dynamic = "force-dynamic";
 
 const gameUpdateSchema = z.object({
   poolId: z.string().trim().optional(),
+  eventId: z.string().optional(),
   opponent: z.string().trim().min(2).optional(),
   phase: z.string().trim().min(2).optional(),
   kickoffAt: z.string().trim().min(1).optional(),

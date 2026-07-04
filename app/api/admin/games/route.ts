@@ -17,6 +17,7 @@ const DEFAULT_PREDICTION_RULE =
 
 const gameSchema = z.object({
   poolId: z.string().trim().optional(),
+  eventId: z.string().optional(),
   opponent: z.string().trim().min(2),
   phase: z.string().trim().min(2),
   kickoffAt: z.string().trim().min(1),
@@ -68,6 +69,7 @@ export async function POST(request: Request) {
     let game = await prisma.game.create({
       data: {
         poolId: normalizeOptionalText(input.poolId),
+        eventId: normalizeOptionalText(input.eventId),
         opponent: input.opponent,
         opponentFlag: getOpponentFlag(input.opponent),
         phase: input.phase,

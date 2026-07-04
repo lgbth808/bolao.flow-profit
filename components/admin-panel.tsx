@@ -121,6 +121,7 @@ function gamePayload(form: HTMLFormElement) {
 
   return {
     poolId: String(formData.get("poolId") ?? ""),
+    eventId: String(formData.get("eventId") ?? ""),
     opponent: String(formData.get("opponent") ?? ""),
     phase: String(formData.get("phase") ?? ""),
     kickoffAt: String(formData.get("kickoffAt") ?? ""),
@@ -325,7 +326,7 @@ export function AdminPanel({ initialData }: { initialData: AdminPoolData }) {
   const [adminEvents, setAdminEvents] = useState<AdminEventRow[]>([]);
 
   useEffect(() => {
-    if (activeSection !== "events") return;
+    if (activeSection !== "events" && activeSection !== "games") return;
 
     let cancelled = false;
 
@@ -365,6 +366,7 @@ export function AdminPanel({ initialData }: { initialData: AdminPoolData }) {
   );
   const [fixtureValue, setFixtureValue] = useState("20,00");
   const [newGameOpponent, setNewGameOpponent] = useState("");
+  const [newGameEventId, setNewGameEventId] = useState("");
   const [newGamePhase, setNewGamePhase] = useState("");
   const [newGameKickoffAt, setNewGameKickoffAt] = useState("");
   const [newGameFixtureId, setNewGameFixtureId] = useState("");
@@ -746,6 +748,7 @@ export function AdminPanel({ initialData }: { initialData: AdminPoolData }) {
 
   function resetNewGameFormState() {
     setNewGameOpponent("");
+    setNewGameEventId("");
     setNewGamePhase("");
     setNewGameKickoffAt("");
     setNewGameFixtureId("");
@@ -3299,18 +3302,32 @@ export function AdminPanel({ initialData }: { initialData: AdminPoolData }) {
 
             {activeModal === "game" ? (
               <form onSubmit={handleCreateGame} className="mt-5 grid gap-3 md:grid-cols-2">
-                <Field label="Comunidade">
-                  <SelectInput name="poolId" required>
-                    {data.adminPools.length === 0 ? (
-                      <option value="">Cadastre um bolão primeiro</option>
+                <Field label="Evento">
+                  <SelectInput
+                    name="eventId"
+                    required
+                    value={newGameEventId}
+                    onChange={(event) => setNewGameEventId(event.target.value)}
+                  >
+                    {adminEvents.length === 0 ? (
+                      <option value="">Cadastre um evento primeiro</option>
                     ) : null}
-                    {data.adminPools.map((pool) => (
-                      <option key={pool.id} value={pool.id}>
-                        {pool.name}
+                    {adminEvents.map((event) => (
+                      <option key={event.id} value={event.id}>
+                        {event.name} · {event.category || "Sem categoria"} · {event.type || "Tipo não definido"}
                       </option>
                     ))}
                   </SelectInput>
                 </Field>
+
+                <input
+                  type="hidden"
+                  name="poolId"
+                  value={
+                    adminEvents.find((event) => event.id === newGameEventId)
+                      ?.eventCommunities?.[0]?.pool?.id ?? ""
+                  }
+                />
                 <OpponentField
                   value={newGameOpponent}
                   onValueChange={setNewGameOpponent}
@@ -3333,21 +3350,20 @@ export function AdminPanel({ initialData }: { initialData: AdminPoolData }) {
                     required
                   />
                 </Field>
-                <Field label="Valor temporário">
-                  <TextInput
-                    name="valorBolao"
-                    defaultValue="20,00"
-                    inputMode="decimal"
-                  />
-                </Field>
+                <input type="hidden" name="valorBolao" value="0" />
+
+                <div className="rounded-md border border-canary/40 bg-canary/15 p-3 text-sm font-semibold text-ink md:col-span-2">
+                  Valor, PIX, financeiro e regra específica pertencem à Publicação da Disputa por comunidade.
+                  A Disputa herda o Evento e depois pode ser publicada em uma ou mais comunidades.
+                </div>
                 <div className="rounded-lg border border-field/15 bg-field/5 p-3 md:col-span-2">
                   <div className="flex flex-wrap items-start justify-between gap-3">
                     <div>
                       <p className="text-sm font-semibold text-ink">
-                        Dados API-Football
+                        Integração/API da disputa
                       </p>
                       <p className="mt-1 text-xs font-semibold text-coal/60">
-                        Usa a API Key já salva na aba API-Football. O Fixture ID
+                        A disputa pode herdar a API do Evento, mas atualização manual continua permitida. O Fixture/API ID
                         é o número que fica gravado no jogo para atualizar o
                         placar automaticamente.
                       </p>
