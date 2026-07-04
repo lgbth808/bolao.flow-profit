@@ -1,4 +1,5 @@
 import { z } from "zod";
+
 import { fail, ok, readJson } from "@/lib/api";
 import { prisma } from "@/lib/prisma";
 
@@ -18,15 +19,18 @@ export async function PUT(
 ) {
   try {
     const input = poolUpdateSchema.parse(await readJson(request));
+
+    const data: Record<string, string | null> = {};
+
+    if ("name" in input) data.name = input.name ?? "";
+    if ("logoUrl" in input) data.logoUrl = input.logoUrl || null;
+    if ("status" in input) data.status = input.status?.toUpperCase() ?? "ABERTO";
+    if ("pixKey" in input) data.pixKey = input.pixKey ?? "";
+    if ("pixOwner" in input) data.pixOwner = input.pixOwner ?? "";
+
     const pool = await prisma.pool.update({
       where: { id: params.id },
-      data: {
-        name: input.name,
-        logoUrl: input.logoUrl || null,
-        status: input.status?.toUpperCase(),
-        pixKey: input.pixKey ?? "",
-        pixOwner: input.pixOwner ?? ""
-      }
+      data
     });
 
     return ok({ pool });
@@ -40,17 +44,13 @@ export async function DELETE(
   { params }: { params: { id: string } }
 ) {
   try {
-    await prisma.$transaction([
-      prisma.game.deleteMany({
-        where: { poolId: params.id }
-      }),
-      prisma.pool.delete({
-        where: { id: params.id }
-      })
-    ]);
+    await prisma.pool.update({
+      where: { id: params.id },
+      data: { status: "ARQUIVADO" }
+    });
 
-    return ok({ deleted: true });
+    return ok({ archived: true });
   } catch (error) {
-    return fail(error instanceof Error ? error.message : "Erro ao excluir comunidade.", 400);
+    return fail(error instanceof Error ? error.message : "Erro ao arquivar comunidade.", 400);
   }
 }
