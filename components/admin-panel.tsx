@@ -1344,10 +1344,33 @@ export function AdminPanel({ initialData }: { initialData: AdminPoolData }) {
           <section id="admin-tipos-disputa" className="rounded-lg border border-line bg-white p-4 shadow-panel lg:col-span-2">
             <h2 className="text-xl font-semibold text-ink">Tipos de disputa</h2>
             <p className="mt-1 text-sm text-coal/70">
-              Categorias genéricas para futebol, corrida, atletismo, política, predição e outros formatos.
+              Cada tipo define quais campos a Disputa deve exibir. A edição manual sempre continua disponível, mesmo com API ligada.
             </p>
-            <div className="mt-5 rounded-md border border-dashed border-line bg-mist/60 p-3 text-sm text-coal/70">
-              Estrutura visual criada. Próximo passo: cadastro de tipos.
+
+            <div className="mt-5 grid gap-3 md:grid-cols-2 xl:grid-cols-3">
+              {[
+                ["Futebol", "Mandante, visitante, placar, fixture ID, liga e temporada.", "API-Football"],
+                ["Vôlei", "Time A, time B, sets, competição e rodada.", "Manual / futura API"],
+                ["Tênis", "Jogador A, jogador B, torneio, fase e melhor de sets.", "Manual / futura API"],
+                ["F1", "Corrida, circuito, piloto/equipe, posição e volta.", "Manual / futura API"],
+                ["Atletismo", "Modalidade, atleta(s), tempo, distância ou pontos.", "Manual"],
+                ["Política", "Pergunta, opções, data limite e fonte oficial.", "Manual"],
+                ["Predição manual", "Pergunta livre, opções e regra de apuração.", "Manual"]
+              ].map(([name, fields, api]) => (
+                <article key={name} className="rounded-lg border border-canary/70 bg-mist/40 p-3">
+                  <h3 className="text-sm font-black text-ink">{name}</h3>
+                  <p className="mt-2 text-xs font-semibold leading-relaxed text-coal/70">
+                    {fields}
+                  </p>
+                  <div className="mt-3 rounded-md bg-white/80 px-2 py-1 text-xs font-black text-field">
+                    API: {api}
+                  </div>
+                </article>
+              ))}
+            </div>
+
+            <div className="mt-5 rounded-md border border-dashed border-line bg-white/80 p-3 text-sm text-coal/70">
+              Próximo passo: transformar estes modelos em configuração persistida e fazer o formulário de Disputas mudar conforme o tipo escolhido.
             </div>
           </section>
         ) : null}
