@@ -1373,7 +1373,14 @@ export function AdminPanel({ initialData }: { initialData: AdminPoolData }) {
               ) : null}
 
               {adminEvents.map((event) => {
-                const status = event.status || "RASCUNHO";
+                const communities =
+                  event.eventCommunities
+                    ?.map((community) => community.pool?.name)
+                    .filter(Boolean) ?? [];
+
+                const rawStatus = event.status || "RASCUNHO";
+                const status = communities.length === 0 ? "FECHADO" : rawStatus;
+
                 const statusLabel =
                   status === "ATIVO"
                     ? "Aberto"
@@ -1381,21 +1388,20 @@ export function AdminPanel({ initialData }: { initialData: AdminPoolData }) {
                       ? "Em andamento"
                       : status === "ENCERRADO"
                         ? "Finalizado"
-                        : status;
+                        : status === "FECHADO"
+                          ? "Fechado"
+                          : status;
 
                 const statusColor =
                   status === "EM_ANDAMENTO"
                     ? "bg-green-100 text-green-800"
                     : status === "ATIVO"
                       ? "bg-blue-100 text-blue-800"
-                      : status === "ENCERRADO"
+                      : status === "FECHADO"
                         ? "bg-coal/10 text-coal/70"
-                        : "bg-canary/30 text-coal";
-
-                const communities =
-                  event.eventCommunities
-                    ?.map((community) => community.pool?.name)
-                    .filter(Boolean) ?? [];
+                        : status === "ENCERRADO"
+                          ? "bg-coal/10 text-coal/70"
+                          : "bg-canary/30 text-coal";
 
                 return (
                   <button
