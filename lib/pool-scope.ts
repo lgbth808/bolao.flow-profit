@@ -13,7 +13,8 @@ type HeaderReader = {
 
 const scopedPoolSelect = {
   id: true,
-  name: true
+  name: true,
+  status: true
 } as const;
 
 export async function getDatabasePoolForHost(hostPool: PoolHostResolution) {

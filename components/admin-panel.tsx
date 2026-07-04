@@ -1202,7 +1202,8 @@ export function AdminPanel({ initialData }: { initialData: AdminPoolData }) {
                               name: String(formData.get("name") ?? ""),
                               logoUrl: String(formData.get("logoUrl") ?? ""),
                               pixKey: String(formData.get("pixKey") ?? ""),
-                              pixOwner: String(formData.get("pixOwner") ?? "")
+                              pixOwner: String(formData.get("pixOwner") ?? ""),
+                              status: String(formData.get("status") ?? "ABERTA")
                             })
                           })
                         );
@@ -1235,6 +1236,17 @@ export function AdminPanel({ initialData }: { initialData: AdminPoolData }) {
 
                       <Field label="PIX padrão">
                         <TextInput name="pixKey" defaultValue={pool.pixKey} required />
+                      </Field>
+
+                      <Field label="Status">
+                        <SelectInput
+                          name="status"
+                          defaultValue={pool.status ?? "ABERTA"}
+                        >
+                          <option value="ABERTA">Aberta</option>
+                          <option value="FECHADA">Fechada</option>
+                          <option value="ARQUIVADA">Arquivada</option>
+                        </SelectInput>
                       </Field>
 
                       <div className="flex flex-wrap justify-between gap-2 border-t border-line pt-3">

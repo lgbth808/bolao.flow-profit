@@ -34,6 +34,20 @@ export async function POST(request: Request) {
     const { databasePool, hostPool } = await getPoolScopeFromHeaders(
       request.headers
     );
+
+    if (databasePool?.status === "FECHADA") {
+      return fail(
+        "Esta comunidade está temporariamente fechada pelo administrador.",
+        403
+      );
+    }
+
+    if (databasePool?.status === "ARQUIVADA") {
+      return fail(
+        "Esta comunidade não está mais disponível.",
+        404
+      );
+    }
     const input = identifySchema.parse(await readJson(request));
     const whatsapp = normalizeWhatsapp(input.whatsapp);
     const pin = normalizePlayerPin(input.pin);
