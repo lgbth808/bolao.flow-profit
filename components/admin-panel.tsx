@@ -1072,70 +1072,39 @@ export function AdminPanel({ initialData }: { initialData: AdminPoolData }) {
     <main
       className="admin-brand-bg min-h-screen bg-fixed"
     >
-      <header className="border-b border-canary/70 bg-white/95 backdrop-blur">
-        <div className="mx-auto grid max-w-7xl gap-3 px-3 py-3 text-center lg:px-4">
-          <div className="grid justify-items-center gap-2">
-            <Image
+      <header className="border-b border-canary/50 bg-white/95 backdrop-blur">
+        <div className="mx-auto grid max-w-7xl grid-cols-1 items-center gap-4 px-4 py-3 lg:grid-cols-[320px_1fr_320px] lg:px-6">
+          <div className="flex justify-center lg:justify-start">
+            <img
               src="/brand/logos/logo_flowbets.png"
               alt="FLOW bets"
-              width={320}
-              height={160}
-              className="h-16 w-auto object-contain sm:h-20"
-              priority
+              className="h-24 w-auto rounded-2xl object-contain sm:h-28"
             />
-            <div>
-              <h1 className="text-3xl font-black tracking-tight text-ink">
-              admin bets <span className="text-field">F.L.O.W</span>
-            </h1>
-              <p className="mt-1 text-sm text-coal/70">
-                Painel administrativo da plataforma F.L.O.W.
-              </p>
-            </div>
           </div>
-          <div className="flex flex-wrap justify-center gap-2">
+
+          <div className="text-center">
+            <p className="text-base font-semibold text-coal/75">
+              Painel administrativo da plataforma F.L.O.W. bets
+            </p>
+          </div>
+
+          <div className="flex justify-center gap-2 lg:justify-end">
             <a
               href="/"
-              className="inline-flex h-10 items-center justify-center rounded-md border border-line bg-white px-4 text-sm font-semibold text-ink transition hover:border-field hover:text-field"
+              className="rounded-md border border-canary bg-white px-4 py-2 text-sm font-black text-ink transition hover:-translate-y-0.5 hover:shadow-panel"
             >
               Página pública
             </a>
             <form action="/api/admin/logout" method="post">
-              <button className="h-10 rounded-md border border-red-200 bg-red-50 px-4 text-sm font-semibold text-red-700 transition hover:border-red-300 hover:bg-red-100">
+              <button
+                type="submit"
+                className="rounded-md border border-pink-400 bg-white px-4 py-2 text-sm font-black text-pink-600 transition hover:-translate-y-0.5 hover:shadow-panel"
+              >
                 Sair
               </button>
             </form>
           </div>
         </div>
-        <nav className="mx-auto grid max-w-7xl grid-cols-1 gap-2 px-3 pb-3 text-sm font-semibold sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-6 lg:px-4">
-          {[
-            ["Estrutura", [["communities", "Comunidades"], ["events", "Eventos"], ["games", "Disputas"], ["contestTypes", "Tipos"], ["archived", "Itens arquivados"]]],
-            ["Operação", [["players", "Palpiteiros"], ["predictions", "Palpites"]]],
-            ["Financeiro", [["finance", "Financeiro"]]],
-            ["Auditoria", [["audit", "Auditoria"]]],
-            ["Comunicação", [["whatsapp", "WhatsApp"]]],
-            ["Integrações", [["api", "API-Football"]]]
-          ].map(([group, items]) => (
-            <div key={group as string} className="grid gap-1">
-              <span className="px-1 text-[0.68rem] font-black uppercase tracking-[0.12em] text-coal/55">
-                {group as string}
-              </span>
-              {(items as string[][]).map(([section, label]) => (
-            <button
-              key={section}
-              type="button"
-              onClick={() => setActiveSection(section as AdminSection)}
-              className={`shrink-0 rounded-md border px-3 py-2 transition ${
-                activeSection === section
-                  ? "border-field bg-field text-white"
-                  : "border-line bg-mist text-ink hover:border-field hover:text-field"
-              }`}
-            >
-              {label}
-            </button>
-              ))}
-            </div>
-          ))}
-        </nav>
       </header>
 
       <div className="mx-auto grid max-w-7xl gap-5 px-4 py-6 lg:grid-cols-[0.95fr_1.35fr] lg:px-6">
