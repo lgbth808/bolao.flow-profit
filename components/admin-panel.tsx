@@ -347,13 +347,15 @@ async function uploadCommunityLogo(poolId: string, file: File) {
       method: "POST",
       body: formData
     })
-  ) as { logoUrl?: string };
+  ) as any;
 
-  if (!payload.logoUrl) {
+  const logoUrl = payload?.logoUrl ?? payload?.data?.logoUrl ?? payload?.result?.logoUrl;
+
+  if (!logoUrl) {
     throw new Error("Upload não retornou logoUrl.");
   }
 
-  return payload.logoUrl;
+  return String(logoUrl);
 }
 
 export function AdminPanel({ initialData }: { initialData: AdminPoolData }) {
@@ -1411,7 +1413,7 @@ export function AdminPanel({ initialData }: { initialData: AdminPoolData }) {
                                   headers: { "content-type": "application/json" },
                                   body: JSON.stringify({
                                     name: String(formData.get("name") ?? ""),
-                                    logoUrl: String(formData.get("logoUrl") ?? ""),
+                                    logoUrl,
                                     pixKey: String(formData.get("pixKey") ?? ""),
                                     pixOwner: String(formData.get("pixOwner") ?? ""),
                                     status: String(formData.get("status") ?? "ABERTO")

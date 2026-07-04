@@ -1,6 +1,7 @@
 import { randomUUID } from "crypto";
 
 import { fail, ok } from "@/lib/api";
+import { prisma } from "@/lib/prisma";
 
 export const dynamic = "force-dynamic";
 
@@ -49,10 +50,14 @@ export async function POST(request: Request) {
       return fail(`Erro no upload da logo: ${await upload.text()}`, 500);
     }
 
-    return ok({
-      path,
-      logoUrl: `${supabaseUrl}/storage/v1/object/public/${BUCKET}/${path}`
+    const logoUrl = `${supabaseUrl}/storage/v1/object/public/${BUCKET}/${path}`;
+
+    const pool = await prisma.pool.update({
+      where: { id: poolId },
+      data: { logoUrl }
     });
+
+    return ok({ path, logoUrl, pool });
   } catch (error) {
     return fail(error instanceof Error ? error.message : "Erro ao enviar logo.", 500);
   }
