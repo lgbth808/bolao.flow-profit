@@ -2798,7 +2798,7 @@ export function AdminPanel({ initialData }: { initialData: AdminPoolData }) {
                 </h2>
                 <p className="mt-1 text-sm text-coal/70">
                   {activeModal === "pool"
-                    ? "Defina o grupo e o PIX que aparece para os palpiteiros."
+                    ? "Defina a bet, logo, financeiro padrão e PIX padrão."
                     : "Cadastre o jogo dentro de um bolão e informe o valor por palpite."}
                 </p>
               </div>
@@ -2817,14 +2817,14 @@ export function AdminPanel({ initialData }: { initialData: AdminPoolData }) {
 
             {activeModal === "pool" ? (
               <form onSubmit={handleCreatePool} className="mt-5 grid gap-3">
-                <Field label="Nome do bolão">
+                <Field label="Nome da bet">
                   <TextInput
                     name="name"
                     placeholder="bet Barão by d. Rosa"
                     required
                   />
                 </Field>
-                <Field label="PIX para depósito">
+                <Field label="PIX padrão">
                   <TextInput
                     name="pixKey"
                     placeholder="91 98258-5313"
@@ -2832,7 +2832,7 @@ export function AdminPanel({ initialData }: { initialData: AdminPoolData }) {
                     required
                   />
                 </Field>
-                <Field label="Titular do PIX">
+                <Field label="Financeiro padrão">
                   <TextInput
                     name="pixOwner"
                     placeholder="Rosely Silva"
