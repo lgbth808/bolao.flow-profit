@@ -1211,7 +1211,7 @@ export function AdminPanel({ initialData }: { initialData: AdminPoolData }) {
                         const form = event.currentTarget;
                         const formData = new FormData(form);
 
-                        await readApi(
+                        const result = await readApi(
                           await fetch(`/api/admin/pools/${pool.id}`, {
                             method: "PUT",
                             headers: { "content-type": "application/json" },
@@ -1225,6 +1225,7 @@ export function AdminPanel({ initialData }: { initialData: AdminPoolData }) {
                           })
                         );
 
+                        alert("Comunidade salva com sucesso.");
                         window.location.reload();
                       }}
                     >
@@ -1329,11 +1330,13 @@ export function AdminPanel({ initialData }: { initialData: AdminPoolData }) {
                         name: String(formData.get("name") ?? ""),
                         logoUrl: String(formData.get("logoUrl") ?? ""),
                         pixKey: String(formData.get("pixKey") ?? ""),
-                        pixOwner: String(formData.get("pixOwner") ?? "")
+                        pixOwner: String(formData.get("pixOwner") ?? ""),
+                        status: "ABERTA"
                       })
                     })
                   );
 
+                  alert("Comunidade criada com sucesso.");
                   window.location.reload();
                 }}
               >
