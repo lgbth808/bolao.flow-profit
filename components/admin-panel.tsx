@@ -3788,10 +3788,10 @@ export function AdminPanel({ initialData }: { initialData: AdminPoolData }) {
           </div>
         </div>
       ) : null}
-    </main>
       <footer className="mt-8 border-t border-blue-700 bg-white/80 px-4 py-3 text-right text-xs font-semibold text-coal/60">
         Made by F.L.O.W since 2025
       </footer>
+    </main>
 
   );
 }
