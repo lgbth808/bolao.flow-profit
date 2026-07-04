@@ -1356,9 +1356,7 @@ export function AdminPanel({ initialData }: { initialData: AdminPoolData }) {
               <button
                 type="button"
                 onClick={() =>
-                  document
-                    .getElementById("admin-eventos-form")
-                    ?.scrollIntoView({ behavior: "smooth", block: "start" })
+                  (document.getElementById("modal-create-event") as HTMLDialogElement | null)?.showModal()
                 }
                 className="rounded-md bg-field px-4 py-2 text-sm font-black text-white shadow-sm transition hover:-translate-y-0.5 hover:shadow-panel"
               >
@@ -1421,9 +1419,13 @@ export function AdminPanel({ initialData }: { initialData: AdminPoolData }) {
               })}
             </div>
 
-            <form
-              id="admin-eventos-form"
-              className="mt-5 grid gap-5"
+            <dialog
+              id="modal-create-event"
+              className="w-[min(94vw,860px)] rounded-xl border border-line bg-white p-0 shadow-panel backdrop:bg-ink/45"
+            >
+              <form
+                id="admin-eventos-form"
+                className="max-h-[88vh] overflow-y-auto p-4 grid gap-5"
               onSubmit={async (event) => {
                 event.preventDefault();
 
@@ -1637,6 +1639,7 @@ export function AdminPanel({ initialData }: { initialData: AdminPoolData }) {
                 Criar evento
               </button>
             </form>
+            </dialog>
           </section>
         ) : null}
 
