@@ -1165,30 +1165,35 @@ export function AdminPanel({ initialData }: { initialData: AdminPoolData }) {
                     }
                     className="grid gap-1 text-left"
                   >
-                    <span className="flex flex-wrap items-center gap-2 text-sm font-black text-ink">
-                      <span className="flex h-8 w-8 items-center justify-center rounded-md border border-line bg-white text-[0.6rem] text-coal/50">
+                    <span className="grid w-full grid-cols-[44px_minmax(190px,1.4fr)_120px_minmax(190px,1fr)_minmax(160px,1fr)] items-center gap-3 text-sm text-ink">
+                      <span className="flex h-9 w-9 items-center justify-center rounded-md border border-line bg-white text-[0.55rem] font-black text-coal/45">
                         LOGO
                       </span>
-                      <span>•</span>
-                      <span>{pool.name}</span>
-                      <span>•</span>
+
+                      <span className="font-black">{pool.name}</span>
+
                       <span
-                        className={`rounded-full px-2 py-0.5 text-[0.68rem] font-black uppercase ${
+                        className={`w-fit rounded-md px-3 py-1 text-[0.68rem] font-black uppercase tracking-[0.08em] ${
                           pool.status === "FECHADO"
-                            ? "bg-red-100 text-red-800"
+                            ? "bg-red-600 text-white"
                             : pool.status === "ARQUIVADO"
                               ? "bg-black text-white"
                               : pool.status === "EM ANDAMENTO"
-                                ? "bg-green-100 text-green-800"
+                                ? "bg-green-600 text-white"
                                 : pool.status === "FINALIZADO"
-                                  ? "bg-fuchsia-900 text-white"
-                                  : "bg-blue-100 text-blue-800"
+                                  ? "bg-fuchsia-800 text-white"
+                                  : "bg-blue-600 text-white"
                         }`}
                       >
                         {pool.status || "ABERTO"}
                       </span>
-                      <span className="text-xs font-semibold text-coal/60">
-                        • Financeiro: {pool.pixOwner || "—"} • PIX: {pool.pixKey || "—"}
+
+                      <span className="text-xs font-semibold text-coal/65">
+                        Financeiro: {pool.pixOwner || "—"}
+                      </span>
+
+                      <span className="text-xs font-semibold text-coal/65">
+                        PIX: {pool.pixKey || "—"}
                       </span>
                     </span>
                   </button>
