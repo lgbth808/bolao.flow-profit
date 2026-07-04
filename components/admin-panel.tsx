@@ -1073,12 +1073,12 @@ export function AdminPanel({ initialData }: { initialData: AdminPoolData }) {
       className="admin-brand-bg min-h-screen bg-fixed"
     >
       <header className="border-b border-canary/50 bg-white/95 backdrop-blur">
-        <div className="mx-auto grid max-w-7xl grid-cols-1 items-center gap-4 px-4 py-3 lg:grid-cols-[320px_1fr_320px] lg:px-6">
+        <div className="mx-auto grid max-w-7xl grid-cols-1 items-center gap-4 px-4 py-4 lg:grid-cols-[300px_1fr_300px] lg:px-6">
           <div className="flex justify-center lg:justify-start">
             <img
               src="/brand/logos/logo_flowbets.png"
               alt="FLOW bets"
-              className="h-24 w-auto rounded-2xl object-contain sm:h-28"
+              className="h-28 w-auto rounded-[1.35rem] object-contain shadow-sm sm:h-32"
             />
           </div>
 
@@ -1109,7 +1109,7 @@ export function AdminPanel({ initialData }: { initialData: AdminPoolData }) {
 
       <div className="mx-auto grid max-w-7xl gap-5 px-4 py-6 lg:grid-cols-[0.95fr_1.35fr] lg:px-6">
         {activeSection === "communities" ? (
-          <section id="admin-comunidades" className="rounded-lg border border-line bg-white p-4 shadow-panel lg:col-span-2">
+          <section id="admin-comunidades" className="rounded-2xl border border-line/80 bg-white/90 p-5 shadow-panel backdrop-blur lg:col-span-2">
             <div className="flex flex-wrap items-start justify-between gap-3">
               <div>
                 <h2 className="text-xl font-semibold text-ink">Comunidades</h2>
@@ -1149,7 +1149,7 @@ export function AdminPanel({ initialData }: { initialData: AdminPoolData }) {
               {data.adminPools.map((pool) => (
                 <article
                   key={pool.id}
-                  className="grid gap-3 rounded-xl border border-line bg-white/70 px-3 py-2 shadow-sm md:grid-cols-[1fr_136px] md:items-center"
+                  className="grid gap-3 rounded-xl border border-line bg-white/80 px-4 py-3 shadow-sm transition hover:bg-white md:grid-cols-[1fr_136px] md:items-center"
                 >
                   <button
                     type="button"
@@ -1176,7 +1176,7 @@ export function AdminPanel({ initialData }: { initialData: AdminPoolData }) {
                       <span className="font-black">{pool.name}</span>
 
                       <span
-                        className="rounded-md px-2 py-0.5 text-[0.62rem] font-black uppercase tracking-[0.08em]"
+                        className="rounded-full px-2.5 py-0.5 text-[0.60rem] font-black uppercase tracking-[0.08em] shadow-sm"
                         style={statusBadgeStyle(pool.status)}
                       >
                         {pool.status || "ABERTO"}
@@ -1198,7 +1198,7 @@ export function AdminPanel({ initialData }: { initialData: AdminPoolData }) {
                       onClick={() =>
                         (document.getElementById(`modal-community-${pool.id}`) as HTMLDialogElement | null)?.showModal()
                       }
-                      className="rounded-lg border border-field/25 bg-white px-3 py-2 text-xs font-black text-field shadow-sm"
+                      className="rounded-xl border border-field/20 bg-white px-3 py-2 text-xs font-black text-field shadow-sm transition hover:bg-mist"
                     >
                       Editar
                     </button>
@@ -1224,7 +1224,7 @@ export function AdminPanel({ initialData }: { initialData: AdminPoolData }) {
                         alert("Comunidade arquivada.");
                         window.location.reload();
                       }}
-                      className="rounded-lg border border-neutral-700 bg-neutral-900 px-3 py-2 text-xs font-black text-white shadow-sm"
+                      className="rounded-xl border border-neutral-700 bg-neutral-900 px-3 py-2 text-xs font-black text-white shadow-sm transition hover:bg-black"
                     >
                       Arquivar
                     </button>
@@ -1463,7 +1463,7 @@ export function AdminPanel({ initialData }: { initialData: AdminPoolData }) {
         ) : null}
 
         {activeSection === "events" ? (
-          <section id="admin-eventos" className="rounded-lg border border-line bg-white p-4 shadow-panel lg:col-span-2">
+          <section id="admin-eventos" className="rounded-2xl border border-line/80 bg-white/90 p-5 shadow-panel backdrop-blur lg:col-span-2">
             <h2 className="text-xl font-semibold text-ink">Eventos</h2>
             <p className="mt-1 text-sm text-coal/70">
               Crie o evento global e publique nas comunidades com financeiro, PIX, valor e regra específica por comunidade.
@@ -1943,7 +1943,7 @@ export function AdminPanel({ initialData }: { initialData: AdminPoolData }) {
         ) : null}
 
         {activeSection === "contestTypes" ? (
-          <section id="admin-tipos-disputa" className="rounded-lg border border-line bg-white p-4 shadow-panel lg:col-span-2">
+          <section id="admin-tipos-disputa" className="rounded-2xl border border-line/80 bg-white/90 p-5 shadow-panel backdrop-blur lg:col-span-2">
             <h2 className="text-xl font-semibold text-ink">Tipos de disputa</h2>
             <p className="mt-1 text-sm text-coal/70">
               Cada tipo define quais campos a Disputa deve exibir. A edição manual sempre continua disponível, mesmo com API ligada.
@@ -1978,7 +1978,7 @@ export function AdminPanel({ initialData }: { initialData: AdminPoolData }) {
         ) : null}
 
         {activeSection === "archived" ? (
-          <section id="admin-arquivados" className="rounded-lg border border-line bg-white p-4 shadow-panel lg:col-span-2">
+          <section id="admin-arquivados" className="rounded-2xl border border-line/80 bg-white/90 p-5 shadow-panel backdrop-blur lg:col-span-2">
             <h2 className="text-xl font-semibold text-ink">Itens arquivados</h2>
             <p className="mt-1 text-sm text-coal/70">
               Itens arquivados não aparecem para usuários nem nas listas principais. Eles poderão ser reabertos futuramente.
@@ -2026,7 +2026,7 @@ export function AdminPanel({ initialData }: { initialData: AdminPoolData }) {
         ) : null}
 
         {activeSection === "api" ? (
-        <section id="admin-api" className="rounded-lg border border-line bg-white p-4 shadow-panel lg:col-span-2">
+        <section id="admin-api" className="rounded-2xl border border-line/80 bg-white/90 p-5 shadow-panel backdrop-blur lg:col-span-2">
           <h2 className="text-xl font-semibold text-ink">API-Football</h2>
           <p className="mt-1 text-sm text-coal/70">
             A chave fica salva no MVP local. Em produção, use backend/serverless
@@ -2315,7 +2315,7 @@ export function AdminPanel({ initialData }: { initialData: AdminPoolData }) {
         ) : null}
 
         {activeSection === "whatsapp" ? (
-        <section id="admin-whatsapp" className="rounded-lg border border-line bg-white p-4 shadow-panel lg:col-span-2">
+        <section id="admin-whatsapp" className="rounded-2xl border border-line/80 bg-white/90 p-5 shadow-panel backdrop-blur lg:col-span-2">
           <h2 className="text-xl font-semibold text-ink">
             WhatsApp / Evolution API
           </h2>
@@ -2528,7 +2528,7 @@ export function AdminPanel({ initialData }: { initialData: AdminPoolData }) {
         ) : null}
 
         {activeSection === "games" ? (
-        <section id="admin-jogos" className="rounded-lg border border-line bg-white p-4 shadow-panel lg:col-span-2">
+        <section id="admin-jogos" className="rounded-2xl border border-line/80 bg-white/90 p-5 shadow-panel backdrop-blur lg:col-span-2">
           <div className="flex flex-col gap-1">
             <h2 className="text-xl font-semibold text-ink">Disputas</h2>
             <p className="text-sm text-coal/70">
@@ -2828,7 +2828,7 @@ export function AdminPanel({ initialData }: { initialData: AdminPoolData }) {
         ) : null}
 
         {activeSection === "players" ? (
-        <section id="admin-jogadores" className="rounded-lg border border-line bg-white p-4 shadow-panel lg:col-span-2">
+        <section id="admin-jogadores" className="rounded-2xl border border-line/80 bg-white/90 p-5 shadow-panel backdrop-blur lg:col-span-2">
           <div className="flex flex-col gap-1">
             <h2 className="text-xl font-semibold text-ink">Palpiteiros</h2>
             <p className="text-sm text-coal/70">
@@ -3032,7 +3032,7 @@ export function AdminPanel({ initialData }: { initialData: AdminPoolData }) {
         ) : null}
 
         {activeSection === "finance" ? (
-        <section id="admin-financeiro" className="rounded-lg border border-line bg-white p-4 shadow-panel lg:col-span-2">
+        <section id="admin-financeiro" className="rounded-2xl border border-line/80 bg-white/90 p-5 shadow-panel backdrop-blur lg:col-span-2">
           <div className="flex flex-col gap-1">
             <h2 className="text-xl font-semibold text-ink">Financeiro por aposta</h2>
             <p className="text-sm text-coal/70">
@@ -3177,7 +3177,7 @@ export function AdminPanel({ initialData }: { initialData: AdminPoolData }) {
         ) : null}
 
         {activeSection === "predictions" ? (
-        <section id="admin-palpites" className="rounded-lg border border-line bg-white p-4 shadow-panel lg:col-span-2">
+        <section id="admin-palpites" className="rounded-2xl border border-line/80 bg-white/90 p-5 shadow-panel backdrop-blur lg:col-span-2">
           <div className="flex flex-col gap-1">
             <h2 className="text-xl font-semibold text-ink">Todos os palpites</h2>
             <p className="text-sm text-coal/70">
@@ -3326,7 +3326,7 @@ export function AdminPanel({ initialData }: { initialData: AdminPoolData }) {
         ) : null}
 
         {activeSection === "audit" ? (
-        <section id="admin-auditoria" className="rounded-lg border border-line bg-white p-4 shadow-panel lg:col-span-2">
+        <section id="admin-auditoria" className="rounded-2xl border border-line/80 bg-white/90 p-5 shadow-panel backdrop-blur lg:col-span-2">
           <div className="flex flex-col gap-1">
             <h2 className="text-xl font-semibold text-ink">Trilha de auditoria dos palpites</h2>
             <p className="text-sm text-coal/70">
