@@ -1269,7 +1269,7 @@ export function AdminPanel({ initialData }: { initialData: AdminPoolData }) {
                             headers: { "content-type": "application/json" },
                             body: JSON.stringify({
                               name: pool.name,
-                              logoUrl,
+                              logoUrl: pool.logoUrl ?? "",
                               pixKey: pool.pixKey ?? "",
                               pixOwner: pool.pixOwner ?? "",
                               status: "ARQUIVADO"
