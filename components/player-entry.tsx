@@ -48,7 +48,14 @@ function LoginBrandMark({ hostPool }: { hostPool: PoolHostResolution }) {
   );
 }
 
-export function PlayerEntry({ hostPool }: { hostPool: PoolHostResolution }) {
+export function PlayerEntry({
+
+  useEffect(() => {
+    if (communityName) {
+      document.title = `${communityName} | F.L.O.W bets`;
+    }
+  }, [communityName]);
+ hostPool }: { hostPool: PoolHostResolution }) {
   const [name, setName] = useState("");
   const [whatsapp, setWhatsapp] = useState(DEFAULT_WHATSAPP_PREFIX);
   const [pin, setPin] = useState("");
@@ -161,16 +168,31 @@ export function PlayerEntry({ hostPool }: { hostPool: PoolHostResolution }) {
       className="login-brand-bg flex min-h-[100svh] items-start px-4 pb-[calc(1rem+env(safe-area-inset-bottom))] pt-24 sm:min-h-screen sm:items-center sm:py-8"
     >
       <section className="mx-auto flex w-full max-w-6xl justify-center sm:min-h-[calc(100vh-3rem)] sm:items-center lg:justify-end">
-        <div className="w-full max-w-sm rounded-lg border border-canary/80 bg-white p-4 shadow-panel sm:max-w-md sm:bg-white/95 sm:p-7 lg:translate-y-8">
+        <div className="relative w-full max-w-sm rounded-lg border border-canary/80 bg-white p-4 shadow-panel sm:max-w-md sm:bg-white/95 sm:p-7 lg:translate-y-8">
+          <div className="pointer-events-none absolute right-4 top-4 z-10 rounded-lg border border-sky-500/25 bg-white/70 px-2 py-1 text-right text-[0.48rem] font-bold uppercase leading-tight tracking-[0.10em] text-sky-700/60 shadow-sm backdrop-blur">
+            Made by F.L.O.W<br />since 2025
+          </div>
+
           <div className="text-center">
-            <div className="mb-4 flex justify-center">
-              <LoginBrandMark hostPool={hostPool} />
+            <div className="mb-3 flex justify-center">
+              {communityLogoUrl ? (
+                <img
+                  src={communityLogoUrl}
+                  alt={communityName ?? hostPool.poolName}
+                  className="h-28 w-28 rounded-2xl border border-sky-500/20 bg-white object-contain shadow-sm"
+                  onError={(event) => {
+                    event.currentTarget.style.display = "none";
+                  }}
+                />
+              ) : (
+                <LoginBrandMark hostPool={hostPool} />
+              )}
             </div>
             <h1 className="mt-2 text-2xl font-black leading-tight text-ink sm:text-4xl">
               Acesso do palpiteiro
             </h1>
             <p className="mt-2 text-sm font-semibold leading-snug text-coal/70 sm:text-base">
-              Digite seu WhatsApp e sua senha de 4 números.
+              Informe seu WhatsApp e um PIN de 4 números.
             </p>
             <p className="mt-1 rounded-md border border-canary/45 bg-mist/90 px-3 py-2 text-[11px] font-semibold text-coal/75 whitespace-nowrap overflow-hidden text-ellipsis">
               Se ainda não tiver cadastro, sua conta será criada automaticamente.
