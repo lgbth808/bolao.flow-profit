@@ -171,7 +171,7 @@ const [name, setName] = useState("");
       <section className="mx-auto flex w-full max-w-6xl justify-center sm:min-h-[calc(100vh-3rem)] sm:items-center lg:justify-end">
         <div className="relative w-full max-w-sm rounded-lg border border-canary/80 bg-white p-4 shadow-panel sm:max-w-md sm:bg-white/95 sm:p-7 lg:translate-y-8">
           <img
-            src="/brand/selo_madebyflow.jpeg"
+            src="/brand/selo_madebyflow.png"
             alt="Made by F.L.O.W since 2025"
             className="pointer-events-none absolute right-4 top-4 z-10 h-auto w-24 opacity-80"
           />
