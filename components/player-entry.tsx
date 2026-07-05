@@ -166,9 +166,6 @@ export function PlayerEntry({ hostPool }: { hostPool: PoolHostResolution }) {
             <div className="mb-4 flex justify-center">
               <LoginBrandMark hostPool={hostPool} />
             </div>
-            <p className="text-[0.68rem] font-black uppercase leading-tight text-field sm:text-xs">
-              {hostPool.key === "amigos-sodoido" ? "bet — Bolão dos Amigos" : hostPool.loginEyebrow}
-            </p>
             <h1 className="mt-2 text-2xl font-black leading-tight text-ink sm:text-4xl">
               Acesso do palpiteiro
             </h1>
@@ -179,12 +176,12 @@ export function PlayerEntry({ hostPool }: { hostPool: PoolHostResolution }) {
               O Brasil (+55) já vem preenchido. Se o número for de outro país,
               toque em “País” ou digite o DDI correto.
             </p>
-            <p className="mt-2 rounded-md border border-canary/45 bg-mist/90 px-3 py-2 text-xs font-semibold leading-snug text-coal/75 sm:text-sm">
+            <p className="mt-1 rounded-md border border-canary/45 bg-mist/90 px-3 py-2 text-[11px] font-semibold text-coal/75 whitespace-nowrap overflow-hidden text-ellipsis">
               Se ainda não tiver cadastro, sua conta será criada automaticamente.
             </p>
           </div>
 
-          <form onSubmit={handleIdentify} className="mt-4 grid gap-3 sm:mt-6 sm:gap-4">
+          <form onSubmit={handleIdentify} className="mt-2 grid gap-2 sm:mt-3 sm:gap-3">
             <div className="grid gap-1 text-sm font-semibold text-coal">
               <span>WhatsApp</span>
               <WhatsappInput

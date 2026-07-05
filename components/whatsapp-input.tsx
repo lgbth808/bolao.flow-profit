@@ -174,12 +174,7 @@ export function WhatsappInput({
           className="h-10 min-w-0 rounded-md border border-line px-3 text-base font-normal text-ink outline-none transition focus:border-field focus:ring-2 focus:ring-field/15 disabled:bg-mist disabled:text-coal/45 sm:h-11 sm:text-sm"
         />
       </div>
-      {showCountryHint ? (
-        <p className="text-[11px] font-semibold text-coal/55">
-          País selecionado: {currentCountry.name} (+{currentCountry.dialCode}).
-          Para outro país, toque no código.
-        </p>
-      ) : null}
+      
 
       {countryModalOpen ? (
         <div
