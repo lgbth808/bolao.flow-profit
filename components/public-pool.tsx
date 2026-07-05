@@ -875,10 +875,10 @@ export function PublicPool({ initialData }: { initialData: PublicPoolData }) {
                 </div>
               </div>
 
-              {data.pool.logoUrl ? (
+              {selectedPool?.logoUrl ? (
               <img
-                src={data.pool.logoUrl}
-                alt={data.pool.name}
+                src={selectedPool?.logoUrl}
+                alt={selectedPool?.name ?? 'Comunidade'}
                 className="mx-auto mb-4 h-40 w-40 rounded-2xl border border-sky-500/20 bg-white object-contain shadow-sm"
                 onError={(event) => {
                   event.currentTarget.style.display = "none";
