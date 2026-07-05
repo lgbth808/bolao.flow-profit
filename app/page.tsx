@@ -1,31 +1,48 @@
 import { PlayerEntry } from "@/components/player-entry";
 import { getPoolByHeaders } from "@/lib/pool-host";
 import { getPublicPoolData } from "@/lib/pool-data";
+import { prisma } from "@/lib/prisma";
 import { headers } from "next/headers";
 
 export const dynamic = "force-dynamic";
+
+function normalize(value: string) {
+  return value
+    .toLowerCase()
+    .normalize("NFD")
+    .replace(/[\u0300-\u036f]/g, "");
+}
 
 export default async function HomePage() {
   const hostPool = getPoolByHeaders(headers());
   const data = await getPublicPoolData(undefined, { hostPool });
 
-  let selectedPool =
-    hostPool.key === "amigos-sodoido"
-      ? data.pools.find((pool) => pool.name.toLowerCase().includes("amigos")) ??
-        data.pools.find((pool) => pool.logoUrl) ??
-        data.pools.find((pool) => pool.id === data.selectedPoolId) ??
-        data.pools[0] ??
-        null
-      : data.pools.find((pool) => pool.name.toLowerCase().includes("barão")) ??
-        data.pools.find((pool) => pool.id === data.selectedPoolId) ??
-        data.pools[0] ??
-        null;
+  let selectedPool: { id: string; name: string; logoUrl: string | null } | null =
+    data.pools.find((pool) => pool.id === data.selectedPoolId) ??
+    data.pools[0] ??
+    null;
+
+  if (!selectedPool) {
+    const pools = await prisma.pool.findMany({
+      select: {
+        id: true,
+        name: true,
+        logoUrl: true,
+        status: true
+      }
+    });
+
+    selectedPool =
+      hostPool.key === "amigos-sodoido"
+        ? pools.find((pool) => normalize(pool.name).includes("amigos")) ?? null
+        : pools.find((pool) => normalize(pool.name).includes("barao")) ?? pools[0] ?? null;
+  }
 
   return (
     <PlayerEntry
       hostPool={hostPool}
       communityLogoUrl={selectedPool?.logoUrl ?? null}
-      communityName={selectedPool?.name ?? null}
+      communityName={selectedPool?.name ?? hostPool.displayName}
     />
   );
 }
