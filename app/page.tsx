@@ -2,7 +2,6 @@ import { PlayerEntry } from "@/components/player-entry";
 import { getPoolByHeaders } from "@/lib/pool-host";
 import { getPublicPoolData } from "@/lib/pool-data";
 import { headers } from "next/headers";
-import { prisma } from "@/lib/prisma";
 
 export const dynamic = "force-dynamic";
 
@@ -21,24 +20,6 @@ export default async function HomePage() {
         data.pools.find((pool) => pool.id === data.selectedPoolId) ??
         data.pools[0] ??
         null;
-
-  if (!selectedPool && hostPool.key === "amigos-sodoido") {
-    selectedPool = await prisma.pool.findFirst({
-      where: {
-        name: {
-          contains: "Amigos"
-        },
-        NOT: {
-          status: "ARQUIVADO"
-        }
-      },
-      select: {
-        id: true,
-        name: true,
-        logoUrl: true
-      }
-    });
-  }
 
   return (
     <PlayerEntry
