@@ -28,12 +28,17 @@ const SELECTED_POOL_STORAGE_KEY = "bolao-d-rosa-do-brassssillll-pool";
 const SWITCH_PLAYER_STORAGE_KEY = "bolao-d-rosa-switch-player";
 
 function LoginBrandMark({ hostPool }: { hostPool: PoolHostResolution }) {
-  const isAmigos = hostPool.key === "amigos-sodoido";
+  useEffect(() => {
+    if (communityName) {
+      document.title = `${communityName} | F.L.O.W bets`;
+    }
+  }, [communityName]);
+
+const isAmigos = hostPool.key === "amigos-sodoido";
   const logoSrc = isAmigos
     ? "/assets/brand/sodoidos/logo/vertical/logo-sodoidos-vertical-v3.png"
     : "/brand/logos/logo_principal.png";
   const logoAlt = isAmigos ? "bet Amigos SóDoidos" : "bet Barão by d. Rosa";
-
   return (
     <div className="relative h-[8.5rem] w-[8.5rem] max-w-[60vw]">
       <Image
@@ -171,9 +176,11 @@ const [name, setName] = useState("");
     >
       <section className="mx-auto flex w-full max-w-6xl justify-center sm:min-h-[calc(100vh-3rem)] sm:items-center lg:justify-end">
         <div className="relative w-full max-w-sm rounded-lg border border-canary/80 bg-white p-4 shadow-panel sm:max-w-md sm:bg-white/95 sm:p-7 lg:translate-y-8">
-          <div className="pointer-events-none absolute right-4 top-4 z-10 rounded-lg border border-sky-500/25 bg-white/70 px-2 py-1 text-right text-[0.48rem] font-bold uppercase leading-tight tracking-[0.10em] text-sky-700/60 shadow-sm backdrop-blur">
-            Made by F.L.O.W<br />since 2025
-          </div>
+          <img
+            src="/brand/selo_madebyflow.jpeg"
+            alt="Made by F.L.O.W since 2025"
+            className="pointer-events-none absolute right-4 top-4 z-10 h-auto w-24 opacity-80"
+          />
 
           <div className="text-center">
             <div className="mb-3 flex justify-center">
@@ -181,7 +188,7 @@ const [name, setName] = useState("");
                 <img
                   src={communityLogoUrl}
                   alt={communityName ?? hostPool.poolName}
-                  className="h-28 w-28 rounded-2xl border border-sky-500/20 bg-white object-contain shadow-sm"
+                  className="h-36 w-36 object-contain"
                   onError={(event) => {
                     event.currentTarget.style.display = "none";
                   }}
@@ -211,7 +218,7 @@ const [name, setName] = useState("");
               />
             </div>
             <label className="grid gap-1 text-sm font-semibold text-coal">
-              Senha de 4 números
+              PIN de 4 números
               <input
                 value={pin}
                 onChange={(event) =>
