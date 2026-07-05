@@ -1,8 +1,10 @@
-import { PlayerEntry } from "@/components/player-entry";
-import { getPoolByHeaders } from "@/lib/pool-host";
-import { getPublicPoolData } from "@/lib/pool-data";
-import { prisma } from "@/lib/prisma";
+import type { Metadata } from "next";
 import { headers } from "next/headers";
+
+import { PlayerEntry } from "@/components/player-entry";
+import { getPublicPoolData } from "@/lib/pool-data";
+import { getPoolByHeaders } from "@/lib/pool-host";
+import { prisma } from "@/lib/prisma";
 
 export const dynamic = "force-dynamic";
 
@@ -13,7 +15,7 @@ function normalize(value: string) {
     .replace(/[\u0300-\u036f]/g, "");
 }
 
-export default async function HomePage() {
+async function getLoginBranding() {
   const hostPool = getPoolByHeaders(headers());
   const data = await getPublicPoolData(undefined, { hostPool });
 
@@ -27,8 +29,7 @@ export default async function HomePage() {
       select: {
         id: true,
         name: true,
-        logoUrl: true,
-        status: true
+        logoUrl: true
       }
     });
 
@@ -37,6 +38,20 @@ export default async function HomePage() {
         ? pools.find((pool) => normalize(pool.name).includes("amigos")) ?? null
         : pools.find((pool) => normalize(pool.name).includes("barao")) ?? pools[0] ?? null;
   }
+
+  return { hostPool, selectedPool };
+}
+
+export async function generateMetadata(): Promise<Metadata> {
+  const { hostPool, selectedPool } = await getLoginBranding();
+
+  return {
+    title: `${selectedPool?.name ?? hostPool.displayName} | F.L.O.W bets`
+  };
+}
+
+export default async function HomePage() {
+  const { hostPool, selectedPool } = await getLoginBranding();
 
   return (
     <PlayerEntry

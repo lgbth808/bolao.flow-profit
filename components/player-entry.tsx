@@ -28,12 +28,6 @@ const SELECTED_POOL_STORAGE_KEY = "bolao-d-rosa-do-brassssillll-pool";
 const SWITCH_PLAYER_STORAGE_KEY = "bolao-d-rosa-switch-player";
 
 function LoginBrandMark({ hostPool }: { hostPool: PoolHostResolution }) {
-  useEffect(() => {
-    if (communityName) {
-      document.title = `${communityName} | F.L.O.W bets`;
-    }
-  }, [communityName]);
-
 const isAmigos = hostPool.key === "amigos-sodoido";
   const logoSrc = isAmigos
     ? "/assets/brand/sodoidos/logo/vertical/logo-sodoidos-vertical-v3.png"
