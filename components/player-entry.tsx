@@ -49,14 +49,16 @@ function LoginBrandMark({ hostPool }: { hostPool: PoolHostResolution }) {
 }
 
 export function PlayerEntry({
+  hostPool,
+  communityLogoUrl,
+  communityName
+}: {
+  hostPool: PoolHostResolution;
+  communityLogoUrl?: string | null;
+  communityName?: string | null;
+}) {
 
-  useEffect(() => {
-    if (communityName) {
-      document.title = `${communityName} | F.L.O.W bets`;
-    }
-  }, [communityName]);
- hostPool }: { hostPool: PoolHostResolution }) {
-  const [name, setName] = useState("");
+const [name, setName] = useState("");
   const [whatsapp, setWhatsapp] = useState(DEFAULT_WHATSAPP_PREFIX);
   const [pin, setPin] = useState("");
   const [message, setMessage] = useState("");
