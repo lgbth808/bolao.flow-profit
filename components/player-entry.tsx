@@ -172,10 +172,6 @@ export function PlayerEntry({ hostPool }: { hostPool: PoolHostResolution }) {
             <p className="mt-2 text-sm font-semibold leading-snug text-coal/70 sm:text-base">
               Digite seu WhatsApp e sua senha de 4 números.
             </p>
-            <p className="mt-1 text-xs font-semibold leading-snug text-coal/55">
-              O Brasil (+55) já vem preenchido. Se o número for de outro país,
-              toque em “País” ou digite o DDI correto.
-            </p>
             <p className="mt-1 rounded-md border border-canary/45 bg-mist/90 px-3 py-2 text-[11px] font-semibold text-coal/75 whitespace-nowrap overflow-hidden text-ellipsis">
               Se ainda não tiver cadastro, sua conta será criada automaticamente.
             </p>
