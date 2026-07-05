@@ -875,7 +875,17 @@ export function PublicPool({ initialData }: { initialData: PublicPoolData }) {
                 </div>
               </div>
 
-              <form onSubmit={handlePrediction} className="mt-5 grid gap-4">
+              {data.pool.logoUrl ? (
+              <img
+                src={data.pool.logoUrl}
+                alt={data.pool.name}
+                className="mx-auto mb-4 h-20 w-20 rounded-2xl border border-sky-500/20 bg-white object-contain shadow-sm"
+                onError={(event) => {
+                  event.currentTarget.style.display = "none";
+                }}
+              />
+            ) : null}
+<form onSubmit={handlePrediction} className="mt-5 grid gap-4">
                 {data.games.length === 0 ? (
                   <div className="flex items-center gap-3 rounded-md border border-line bg-mist px-3 py-3 text-sm text-coal/70">
                     <BrandIcon {...brandIcon} />
