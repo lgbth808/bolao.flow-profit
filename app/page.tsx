@@ -10,7 +10,16 @@ export default async function HomePage() {
   const data = await getPublicPoolData(undefined, { hostPool });
 
   const selectedPool =
-    data.pools.find((pool) => pool.id === data.selectedPoolId) ?? data.pools[0] ?? null;
+    hostPool.key === "amigos-sodoido"
+      ? data.pools.find((pool) => pool.name.toLowerCase().includes("amigos")) ??
+        data.pools.find((pool) => pool.logoUrl) ??
+        data.pools.find((pool) => pool.id === data.selectedPoolId) ??
+        data.pools[0] ??
+        null
+      : data.pools.find((pool) => pool.name.toLowerCase().includes("barão")) ??
+        data.pools.find((pool) => pool.id === data.selectedPoolId) ??
+        data.pools[0] ??
+        null;
 
   return (
     <PlayerEntry
