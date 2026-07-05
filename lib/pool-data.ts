@@ -483,7 +483,7 @@ export async function getPublicPoolData(
           : pools[0]?.id ?? null;
   const scopedCurrentPlayer = playerBelongsToPublicScope(
     currentPlayer,
-    selectedPoolId: effectiveSelectedPoolId,
+    selectedPoolId,
     options
   )
     ? currentPlayer
