@@ -483,7 +483,7 @@ export async function getPublicPoolData(
           : pools[0]?.id ?? null;
   const scopedCurrentPlayer = playerBelongsToPublicScope(
     currentPlayer,
-    selectedPoolId,
+    selectedPoolId: effectiveSelectedPoolId,
     options
   )
     ? currentPlayer
@@ -739,10 +739,22 @@ export async function getPublicPoolData(
       };
     });
 
+  const effectiveVisiblePools =
+    visiblePools.length > 0
+      ? visiblePools
+      : pools.filter((pool) =>
+          publicHostPool.key === "amigos-sodoido"
+            ? isAmigosPoolName(pool.name)
+            : !isAmigosPoolName(pool.name)
+        );
+
+  const effectiveSelectedPoolId =
+    selectedPoolId ?? effectiveVisiblePools[0]?.id ?? null;
+
   return {
     brandKey: publicHostPool.key,
     brandName: publicHostPool.displayName,
-    pools: visiblePools.map((pool) => ({
+    pools: effectiveVisiblePools.map((pool) => ({
       id: pool.id,
       name: pool.name,
       logoUrl: pool.logoUrl,
