@@ -240,7 +240,7 @@ function ScorePicker({
   onStep: (delta: number) => void;
 }) {
   return (
-    <div className="rounded-lg border border-line bg-white p-3 shadow-sm">
+    <div className="relative rounded-lg border border-line bg-white p-3 shadow-sm">
       <div className="flex items-center gap-3">
         <span
           aria-hidden="true"
@@ -821,7 +821,7 @@ export function PublicPool({ initialData }: { initialData: PublicPoolData }) {
                                 : "border-line"
                             }`}
                           >
-                            <span className="relative block h-24 w-24">
+                            <span className="relative block h-40 w-40">
                               <img
                                 src={communityLogoPath(community.brandKey)}
                                 alt={community.brandName}
@@ -879,7 +879,7 @@ export function PublicPool({ initialData }: { initialData: PublicPoolData }) {
               <img
                 src={data.pool.logoUrl}
                 alt={data.pool.name}
-                className="mx-auto mb-4 h-20 w-20 rounded-2xl border border-sky-500/20 bg-white object-contain shadow-sm"
+                className="mx-auto mb-4 h-40 w-40 rounded-2xl border border-sky-500/20 bg-white object-contain shadow-sm"
                 onError={(event) => {
                   event.currentTarget.style.display = "none";
                 }}
@@ -1271,6 +1271,12 @@ export function PublicPool({ initialData }: { initialData: PublicPoolData }) {
                   );
                 })}
               </form>
+
+            <div className="pointer-events-none absolute bottom-4 right-5 rounded-lg border border-sky-500/40 px-2 py-1 text-right text-[0.55rem] font-bold uppercase tracking-[0.12em] text-sky-600/70">
+              Made by<br />
+              <span className="text-[0.72rem]">F.L.O.W</span><br />
+              since 2025
+            </div>
             </>
           ) : null}
 
